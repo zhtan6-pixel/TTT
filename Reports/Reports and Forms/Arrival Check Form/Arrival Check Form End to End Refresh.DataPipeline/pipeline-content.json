@@ -1,0 +1,190 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "0155ce2e-b335-4aca-915e-8d3b1afd31cf",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Vendors",
+                "dependsOn": []
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "a4f4228f-9b7a-4ec2-b773-f5665d6bca1c",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Item Arrival",
+                "dependsOn": [
+                    {
+                        "activity": "Vendors",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "50172d16-19b0-42d8-b1a9-adceefb3217c",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Voyage",
+                "dependsOn": [
+                    {
+                        "activity": "Item Arrival",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "a47d1525-167d-42f7-ba40-7619daea48f0",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Purchase Orders",
+                "dependsOn": [
+                    {
+                        "activity": "Voyage",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "fa544791-35a8-93e5-4b7a-6742573210a4",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Arrival Check Form PROD",
+                "dependsOn": [
+                    {
+                        "activity": "Products UPC",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "PBISemanticModelRefresh",
+                "typeProperties": {
+                    "method": "POST",
+                    "groupId": "40954703-5d4a-4ba0-a4b5-284c8857d90f",
+                    "datasetId": "dd31d7b1-cce9-4333-9302-37ea91e0ab8f",
+                    "commitMode": "Transactional",
+                    "waitOnCompletion": true,
+                    "operationType": "SemanticModelRefresh"
+                },
+                "externalReferences": {
+                    "connection": "12c82587-ff68-4262-ae55-858e18f7692a"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Arrival Check Form PROD Semantic",
+                "dependsOn": [
+                    {
+                        "activity": "Arrival Check Form PROD",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "df4446b2-fa5b-433d-88d1-28477b0f670c",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Inventory Batches",
+                "dependsOn": [
+                    {
+                        "activity": "Purchase Orders",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "a8683d53-f5ca-451c-810b-452c742430a0",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Products UPC",
+                "dependsOn": [
+                    {
+                        "activity": "Inventory Batches",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

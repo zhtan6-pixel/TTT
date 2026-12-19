@@ -1,0 +1,128 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "ca11ea420bf785c3614a",
+    "position": {
+        "x": 0,
+        "y": 138.02281368821292,
+        "z": 5000,
+        "height": 312.54752851711027,
+        "width": 511.0266159695817,
+        "tabOrder": 5000
+    },
+    "visual": {
+        "visualType": "donutChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                        }
+                                    },
+                                    "Property": "LocationType"
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.LocationType",
+                            "nativeQueryRef": "LocationType",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryAgingReportInventoryOnHand"
+                                                }
+                                            },
+                                            "Property": "OnHandCost"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "CountNonNull(InventoryAgingReportInventoryOnHand.OnHandCost)",
+                            "nativeQueryRef": "OnHandValue",
+                            "displayName": "OnHandValue"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Aggregation": {
+                                "Expression": {
+                                    "Column": {
+                                        "Expression": {
+                                            "SourceRef": {
+                                                "Entity": "InventoryAgingReportInventoryOnHand"
+                                            }
+                                        },
+                                        "Property": "OnHandCost"
+                                    }
+                                },
+                                "Function": 0
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "labels": [
+                {
+                    "properties": {
+                        "labelStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Category, percent of total'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "legend": [
+                {
+                    "properties": {
+                        "showTitle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

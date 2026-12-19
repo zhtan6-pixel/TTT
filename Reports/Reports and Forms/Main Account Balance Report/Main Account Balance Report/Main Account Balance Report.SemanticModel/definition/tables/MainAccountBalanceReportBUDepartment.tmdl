@@ -1,0 +1,195 @@
+table MainAccountBalanceReportBUDepartment
+	lineageTag: 80343244-6196-4af7-8bea-63b75a79ecb6
+	sourceLineageTag: [master].[MainAccountBalanceReportBUDepartment]
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: bf0aef2f-c792-4cc8-a00c-1cf868b08fdc
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 311ca243-5c39-428c-9246-c5c6ed6b2b28
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: none
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 61421cc1-0afd-4b51-951b-f96800b7e70a
+		sourceLineageTag: EndDate
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column AccountCategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 458df8a9-b512-4759-ae6c-649c46f04dcd
+		sourceLineageTag: AccountCategory
+		summarizeBy: none
+		sourceColumn: AccountCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountCategoryName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 518c1bbe-f9d6-4600-8e94-8cb0b0160dc4
+		sourceLineageTag: AccountCategoryName
+		summarizeBy: none
+		sourceColumn: AccountCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MainAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5a7c41d1-d16c-4e74-85f2-29380d830dd6
+		sourceLineageTag: MainAccount
+		summarizeBy: none
+		sourceColumn: MainAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LedgerKey
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f5399ac8-3571-405f-8b49-d8a69d3949f8
+		sourceLineageTag: LedgerKey
+		summarizeBy: none
+		sourceColumn: LedgerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a17bc34a-0287-481f-9e84-2d9745a729fa
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1cc6ef61-6c18-4c8f-a1da-ecb2513db2bb
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Opening
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 252d27e0-e656-48ec-8627-b1b1473af17c
+		sourceLineageTag: Opening
+		summarizeBy: sum
+		sourceColumn: Opening
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Debit
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2c0bc9f3-83b0-4c9e-ad92-d6f7f7385ebd
+		sourceLineageTag: Debit
+		summarizeBy: sum
+		sourceColumn: Debit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Credit
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8a1dc938-587a-4550-8d2c-fe4b5e3103d2
+		sourceLineageTag: Credit
+		summarizeBy: sum
+		sourceColumn: Credit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Closing
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 033f48f8-7e3c-4e54-9b78-b3f554d1db4d
+		sourceLineageTag: Closing
+		summarizeBy: sum
+		sourceColumn: Closing
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Difference
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ffabda4e-c6e0-46f8-b0d1-7629a6854071
+		sourceLineageTag: Difference
+		summarizeBy: sum
+		sourceColumn: Difference
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b587e250-6d53-4f54-9fe3-1e732c24da3d
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	partition MainAccountBalanceReportBUDepartment = entity
+		mode: directLake
+		source
+			entityName: MainAccountBalanceReportBUDepartment
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

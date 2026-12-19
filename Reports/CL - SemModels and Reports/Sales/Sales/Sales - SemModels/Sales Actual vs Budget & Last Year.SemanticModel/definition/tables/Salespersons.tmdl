@@ -1,0 +1,47 @@
+table Salespersons
+	lineageTag: 39be0fac-86af-4e1d-8059-e338012a04a2
+	sourceLineageTag: [datamart].[Salespersons]
+
+	column Salesperson
+		dataType: string
+		lineageTag: 83f2fa62-ed45-4c93-803e-a75399d6a025
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 4e33e894-d9bc-4da0-b681-2dc33c39dc68
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 6b71c3ad-3406-4561-b087-ac68e2297bb7
+		sourceLineageTag: ID
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: c8f9f52d-1512-4e52-b7ae-a2725ab34bb0
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Salespersons = entity
+		mode: directLake
+		source
+			entityName: Salespersons
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

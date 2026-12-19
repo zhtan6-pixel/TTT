@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "27ff945f0d212746e121",
+    "position": {
+        "x": 0,
+        "y": 0,
+        "z": 6000,
+        "height": 71.37954701441318,
+        "width": 151.5442690459849,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationCustomers"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "CustomerInformationCustomers.Site",
+                            "nativeQueryRef": "Site",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

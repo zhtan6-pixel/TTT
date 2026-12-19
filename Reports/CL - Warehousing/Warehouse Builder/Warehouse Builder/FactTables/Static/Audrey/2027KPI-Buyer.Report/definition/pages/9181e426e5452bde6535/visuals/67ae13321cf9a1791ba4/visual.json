@@ -1,0 +1,64 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name": "67ae13321cf9a1791ba4",
+    "position": {
+        "x": 1277.9170056956875,
+        "y": 40.618388934092756,
+        "z": 4000,
+        "height": 98.42148087876322,
+        "width": 279.64198535394627,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "DimFiscalPeriod"
+                                        }
+                                    },
+                                    "Property": "fiscalmonth"
+                                }
+                            },
+                            "queryRef": "DimFiscalPeriod.fiscalmonth",
+                            "nativeQueryRef": "fiscalmonth",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "fiscalmonth",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

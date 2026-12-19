@@ -1,0 +1,64 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "e39d47e5738684f23166",
+    "position": {
+        "x": 316.2483487450462,
+        "y": 0,
+        "z": 20000,
+        "height": 64.2007926023778,
+        "width": 159.3130779392338,
+        "tabOrder": 20000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportDemand"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportDemand.Site",
+                            "nativeQueryRef": "Site",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "Site1",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

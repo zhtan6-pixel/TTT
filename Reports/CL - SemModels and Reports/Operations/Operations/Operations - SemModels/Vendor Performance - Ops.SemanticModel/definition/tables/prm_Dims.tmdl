@@ -1,0 +1,69 @@
+table prm_Dims
+	lineageTag: 4d505bbc-15e6-4a22-a39c-5c28c6733009
+
+	column prm_Dims
+		lineageTag: 93f5899e-e812-4752-8565-92fc72d43d01
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Dims Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Dims Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims Fields'
+		isHidden
+		lineageTag: de22d24f-0383-4eaf-8d7b-72ebd3c78f3f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Dims Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims Order'
+		isHidden
+		formatString: 0
+		lineageTag: e07a9ec9-782b-4059-a4c8-327301c0041e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dims =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Dims'[prm_Dims], "Vendor"), "Vendor",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims], "Site"), "Site",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims], "Location"), "Location",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims], "Brand"), "Brand",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims], "Category"), "Category",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims], "Item"), "Item",
+			    BLANK()
+			)
+		lineageTag: 9153792c-aec9-4ce6-ba44-3a23a0586168
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Dims = calculated
+		mode: import
+		source =
+				{
+				    ("Vendor", NAMEOF('Vendors'[VendorInfo]), 0),
+				    ("Site", NAMEOF('Sites'[Site]), 1),
+				    ("Location", NAMEOF('Locations'[Location]), 2),
+				    ("Brand", NAMEOF('Items'[Brand]), 3),
+				    ("Category", NAMEOF('Items'[Category]), 4),
+				    ("Item", NAMEOF('Items'[ItemInfo]), 5)
+				}
+
+	annotation PBI_Id = ab840fc66d0640449ff1213bd871de8d
+

@@ -1,0 +1,97 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "fdd77adb1f6f26815352",
+    "displayName": "New Item Performance",
+    "displayOption": "FitToPage",
+    "height": 720,
+    "width": 1280,
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "1ea2fd44b023d2fa60d6",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Metrics_Tbl"
+                            }
+                        },
+                        "Property": "Metrics"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "m",
+                            "Entity": "Metrics_Tbl",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "m"
+                                                            }
+                                                        },
+                                                        "Property": "Metrics"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Avg Unit Price'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Customer Count'"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "pageBinding": {
+        "name": "8f8b2de7f67ebadfa685",
+        "type": "Default",
+        "parameters": []
+    }
+}

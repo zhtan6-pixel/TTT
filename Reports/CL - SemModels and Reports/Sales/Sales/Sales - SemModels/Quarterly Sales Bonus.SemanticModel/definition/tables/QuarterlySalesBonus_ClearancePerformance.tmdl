@@ -1,0 +1,127 @@
+table QuarterlySalesBonus_ClearancePerformance
+	lineageTag: 6bfc05fb-9bc4-4d88-acf2-e49cade17f0c
+	sourceLineageTag: [datamart].[QuarterlySalesBonus_ClearancePerformance]
+
+	measure 'Clearance Bonus' = ```
+			
+			VAR ClearancePct = MAX('QuarterlySalesBonus_ClearancePerformance'[Clearance Cogs Perfomance])
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    ClearancePct >= 0.8, 500,
+			    ClearancePct >= 0.7, 300,
+			    ClearancePct >= 0.6, 250,
+			    0
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4cc71ee2-96bc-4f6a-a3c8-a5fbb095e5e8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(24)
+		lineageTag: 7a33dcec-1aa6-4329-ab0b-79274fcff296
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3fec777f-af29-4e1e-b268-64d4ccfcc3a3
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d99a23d3-5f89-4838-a722-4f0a37be52c2
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Sold'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 57f81d86-0b80-4df9-a7fa-18a65a7e53a6
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Clearance Qty'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8d0666b1-ff21-4b17-99a0-1062f3a7b832
+		sourceLineageTag: Total Clearance Qty
+		summarizeBy: sum
+		sourceColumn: Total Clearance Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cogs
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4834b661-dfe0-430b-9d40-b4c2ca01c30a
+		sourceLineageTag: Cogs
+		summarizeBy: sum
+		sourceColumn: Cogs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Clearance Cogs Target'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: af6601fa-607c-42a8-8e2b-c6f22a298792
+		sourceLineageTag: Clearance Cogs Target
+		summarizeBy: sum
+		sourceColumn: Clearance Cogs Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Clearance Cogs Perfomance'
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: ecf6559e-8949-4fcf-9f8a-9523b3601218
+		sourceLineageTag: Clearance Cogs Perfomance
+		summarizeBy: sum
+		sourceColumn: Clearance Cogs Perfomance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition QuarterlySalesBonus_ClearancePerformance = entity
+		mode: directLake
+		source
+			entityName: QuarterlySalesBonus_ClearancePerformance
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

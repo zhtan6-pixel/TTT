@@ -1,0 +1,60 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+    "name": "bfd11f3383978ee6b222",
+    "position": {
+        "x": 182.23429014740108,
+        "y": 0,
+        "z": 2000,
+        "height": 69.12335143522111,
+        "width": 257.64158262218774,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WireTransferRequestFormBankAcct"
+                                        }
+                                    },
+                                    "Property": "FirstTimePaym"
+                                }
+                            },
+                            "queryRef": "WireTransferRequestFormBankAcct.FirstTimePaym",
+                            "nativeQueryRef": "FirstTimePayment (1=Yes)",
+                            "active": true,
+                            "displayName": "FirstTimePayment (1=Yes)"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

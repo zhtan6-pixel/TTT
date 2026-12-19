@@ -1,0 +1,1056 @@
+table SalesAndGPAnalysis
+	lineageTag: ca0d323e-7380-48d2-a09e-64b495e4be61
+	sourceLineageTag: [master].[SalesAndGPAnalysis]
+
+	measure 'Gross Sales' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Sales"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 65d70dac-5596-4904-9be3-4b507bc22f24
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Gross COGS' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Cost of Goods Sold"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: d71cb7ee-581b-4010-b06b-a700b6b3ff14
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Gross GP' = [Gross Sales] + [Gross COGS]
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 6ad279d8-1d39-472f-8db8-6018dceb272b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Net Sales' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Section] = "Sales"
+			)
+		lineageTag: 85caa9c3-808d-4e48-b4b6-4921a9203a71
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross GP%' = DIVIDE([Gross GP],[Net Sales],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: eac6f05b-f656-4e38-b51a-86449fbacb59
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Net COGS' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Section] = "Cost of Goods Sold"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 987977d1-c8d6-4ccf-a414-2c697676b53b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Net GP' = [Net Sales] + [Net COGS]
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: e357326b-d498-4bdf-a5d0-51e363fbcedf
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Net GP%' = DIVIDE([Net GP],[Net Sales],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5dab442c-8544-4cae-bf83-f9ab1c4138f7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Rebate =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Rebate"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 69d82ed4-0d3b-4eb6-81ca-dd54356d7489
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Deal Sheet & Discount' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Deal Sheet & Discount"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 12a95230-48dd-4c9c-afa0-32b55d150e91
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Freight & Loading' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Freight & Loading"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 0adc744d-bf72-4c45-a3c8-b94c78e98635
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Expired Goods & Discard' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Expired Goods & Discard"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 7eafed23-4af2-4563-9546-2c9c9e5454a9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Inventory Adjustment' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Inventory Adjustment"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 702841db-0923-4585-996a-9472f317a7a7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Cost Variance' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Cost Variance"
+			)
+		formatString: #,##0.00;(#,##0.00);""
+		lineageTag: ca467779-c5eb-401f-80bb-485d82160eeb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Rebate %' =
+			
+			DIVIDE([Rebate],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1022bb11-2d47-4257-a780-8f376ca609d8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Deal Sheet & Discount %' = DIVIDE([Deal Sheet & Discount],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a6dff67b-cfae-4852-bb3c-839c92d73f27
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Freight & Loading %' = DIVIDE([Freight & Loading],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 52f2de41-3fe1-442b-9ac0-640079ebbf4a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Expired Goods & Discard %' = DiVIDE([Expired Goods & Discard],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cc49ef24-da37-4fd6-bdb2-e684f89ee8c4
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Cost Variance %' = DIVIDE([Cost Variance],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ddf93a21-e9ac-444b-b216-c9869ed88abb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure MMBC =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "MMBC"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 550b0f45-b08a-49cb-8852-c99770f78bb4
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'MMBC %' = DIVIDE([MMBC],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3bbce633-eb73-4258-b8ff-1b4bf1f52104
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Inventory Adjustment %' = DIVIDE([Inventory Adjustment],[Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cb2fa73c-2996-4eb6-93ea-b97a4b4d629f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'This Period' = ```
+			
+			 SELECTEDVALUE(SalesAndGPAnalysis[FiscalPeriod])
+			```
+		lineageTag: f843f61c-97b3-4e81-9465-e62b8e2932b0
+
+		changedProperty = Name
+
+	measure 'Last Period' =
+			
+			VAR SelectedPeriod = SELECTEDVALUE(SalesAndGPAnalysis[FiscalPeriod])
+			VAR YearCurr = VALUE(LEFT(SelectedPeriod, 4))
+			VAR PeriodCurr = VALUE(RIGHT(SelectedPeriod, LEN(SelectedPeriod) - 5))
+			
+			VAR LastPeriodYear = IF(PeriodCurr = 1, YearCurr-1, YearCurr)
+			VAR LastPeriod = IF(PeriodCurr = 1, 13, PeriodCurr - 1)
+			
+			VAR LastFiscalPeriod = LastPeriodYear & "-" & FORMAT(LastPeriod, "00")
+			
+			RETURN
+			LastFiscalPeriod
+		lineageTag: cef6f091-2a82-4b27-9202-3963321d934c
+
+		changedProperty = Name
+
+	measure Growth = SUM(SalesAndGPAnalysis[Amount]) - [Last Period Amount]
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: b23ef978-4ce8-4294-8bf4-aac5c623b41f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Growth %' = DIVIDE((SUM(SalesAndGPAnalysis[Amount]) - [Last Period Amount]),[Last Period Amount],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 69e597c9-b4d3-4903-800a-2943638679d7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Actual =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[AmountType] = "Actual"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 32f3bfd3-3ff1-406e-8b84-fcd5a2624ab7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure Budget =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[AmountType] = "Budget"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 251c28b7-8736-4e53-9cc0-13797c1403cb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Sales' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Sales",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: de87a9e7-863d-4c60-9e49-293443b29f32
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Cost of Goods Sold' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Cost of Goods Sold",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 2f6a068e-c8ad-477b-866b-25320024ce94
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Gross GP' = [Actual Sales] + [Actual Cost of Goods Sold]
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: a5d59bf2-7e39-4f13-8013-98f6c7fa1675
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Gross GP%' = DIVIDE([Actual Gross GP],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 23eaab79-fdfe-443d-9aa4-ec9bc9f4ca8f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Net Sales' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Section] = "Sales",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 9f1fb2e7-5b4f-4001-b6c2-12efa8713b44
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Budget Net Sales' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Section] = "Sales",
+			    SalesAndGPAnalysis[AmountType]="Budget"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 2092c365-8d7d-432c-aa16-074de14548a6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Budget Gross GP%' = DIVIDE([Budget Gross GP],[Budget Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b765178f-d097-4ad8-b09b-239bd5093d79
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Budget Sales' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Sales",
+			    SalesAndGPAnalysis[AmountType]="Budget"
+			)
+		lineageTag: 1ac7b102-f315-4b35-9a99-b984be07995d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Cost of Goods Sold' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Cost of Goods Sold",
+			    SalesAndGPAnalysis[AmountType]="Budget"
+			)
+		lineageTag: c2fb09d2-aacb-4848-bc11-330f0c827b2b
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Gross GP' = [Budget Sales] + [Budget Cost of Goods Sold]
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 1e150c7f-8d40-419b-a03d-7175b47fbbec
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Variance Gross GP%' =
+			IF(
+			    ISBLANK([Actual Gross GP%]),
+			    BLANK(),
+			    [Actual Gross GP%] - [Budget Gross GP%]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6c3b94e5-f2c2-4816-9a18-137f24c8cdcd
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'ACH.% Gross GP' = ```
+			IF(
+			    ISBLANK([Actual Gross GP]),
+			    BLANK(),
+			    DIVIDE([Actual Gross GP],[Budget Gross GP],BLANK())
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d84f85fc-3512-4172-9b3f-791d4e53ea81
+
+	measure 'Gross GP Actual' = [Actual Sales]+ [Actual Cost of Goods Sold]
+		lineageTag: e645e234-45ea-4079-82ce-a2617ad11838
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ACH.% Sales' =
+			IF(
+			    ISBLANK([Actual Sales]),
+			    BLANK(),
+			    DIVIDE([Actual Sales],[Budget Sales],BLANK())
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0ebbfe1-2b8c-4d30-a1c8-7484dd23d287
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'ACH.% Cost of Goods Sold' =
+			IF(
+			    ISBLANK([Actual Cost of Goods Sold]),
+			    BLANK(),
+			    DIVIDE([Actual Cost of Goods Sold],[Budget Cost of Goods Sold],BLANK())
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3b885f9a-c52a-409f-a669-21891bbe52a4
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Net COGS' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Section] = "Cost of Goods Sold",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 7f06ebef-3a69-40b9-b434-a85b39e5b011
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Budget Net COGS' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Section] = "Cost of Goods Sold",
+			    SalesAndGPAnalysis[AmountType]="Budget"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: f013292b-f2c2-4799-a0c8-2eace672eccc
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Net GP' = [Actual Net Sales] + [Actual Net COGS]
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 8c0d6ec6-e730-45ec-9b20-915a39d64e22
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Budget Net GP' = [Budget Net Sales] + [Budget Net COGS]
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 27994795-2dd3-4616-a8d9-b62493882eaf
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Net GP%' = DIVIDE([Actual Net GP],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0ae05e1c-185d-457a-b0fa-5906b34a5257
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Budget Net GP%' = DIVIDE([Budget Net GP],[Budget Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 00830039-6420-4060-b53c-8e409d7227da
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Variance Net GP%' =
+			IF(
+			    ISBLANK([Actual Net GP%]),
+			    BLANK(),
+			    [Actual Net GP%] - [Budget Net GP%]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bd61894d-9940-490a-8e5c-9d9a37a51bf1
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'ACH.% Net GP' =
+			IF(
+			    ISBLANK([Actual Net GP]),
+			    BLANK(),
+			    DIVIDE([Actual Net GP],[Budget Net GP],BLANK())
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7e92cbda-7f47-4364-a89d-c725fb5a190d
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Rebate' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Rebate",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 50406b7b-0b92-48f6-bdf7-010b1fed2b5a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Deal Sheet & Discount' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Deal Sheet & Discount",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 602bb072-8a8f-4525-b826-e78cf1cb4338
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Expired Goods & Discard' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Expired Goods & Discard",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 3e0e67f7-40e8-49d6-a6ed-d70e0c058248
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Freight & Loading' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Freight & Loading",
+			    SalesAndGPAnalysis[AmountType] = "Actual"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: b85fb85c-9c77-4490-8521-3471652f9297
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual MMBC' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "MMBC",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		lineageTag: ee411764-88f1-41fb-b764-30bd516ab658
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Inventory Adjustment' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Inventory Adjustment",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 6e3af0d4-0d8b-4291-b913-e21768493797
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Cost Variance' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Category] = "Cost Variance",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 0521a46c-46d1-454a-ac24-24c5a7d91d20
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Adjustment' =
+			
+			CALCULATE(
+			    SUM(SalesAndGPAnalysis[Amount]),
+			    SalesAndGPAnalysis[Part] = "Adjustment",
+			    SalesAndGPAnalysis[AmountType]="Actual"
+			)
+		formatString: " #,##0.00;(#,##0.00);"""""
+		lineageTag: 00f3ed93-e3c8-4ca7-9a6e-84de0b4ad2de
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Rebate %' =
+			
+			DIVIDE([Actual Rebate],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a0bef197-0cdb-4d7d-b195-9614a1ad1439
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Deal Sheet & Discount %' = DIVIDE([Actual Deal Sheet & Discount],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3b16d435-da39-4784-a109-aa2a547dfd4e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Freight & Loading %' = DIVIDE([Actual Freight & Loading],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0fb3b79-aec8-44f5-8924-64a941fff3dd
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Expired Goods & Discard %' = DiVIDE([Actual Expired Goods & Discard],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c582b01a-f04b-4084-8e18-fe55c6d89d0d
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Inventory Adjustment %' = DIVIDE([Actual Inventory Adjustment],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 156a51e8-2ef3-42ad-b800-119ead1c263e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Cost Variance %' = DIVIDE([Actual Cost Variance],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 47b11a06-e350-4e11-a033-783916b917db
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual MMBC %' = DIVIDE([Actual MMBC],[Actual Net Sales],BLANK())
+		lineageTag: 4c122ce0-a554-46f9-8f6c-fc5d27d828ad
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Actual Adjustment %' =
+			
+			DIVIDE([Actual Adjustment],[Actual Net Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: aebf9bd0-5feb-4655-82dd-5073a90474d2
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Gross GP (After Rebate)' = [Actual Sales] + [Actual Cost of Goods Sold] + [Actual Rebate]
+		formatString: "  #,##0.00;(#,##0.00);"""""
+		lineageTag: 69cf826d-c0e9-4aa2-815b-1ce996984978
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Actual Gross GP% (After Rebate)' = DIVIDE([Actual Gross GP (After Rebate)],[Actual Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a339d0a5-92a0-4e89-b106-fd47897ac800
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Gross GP / Sales' = DIVIDE([Actual Gross GP],[Actual Sales],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 38c6cf5b-eac4-4e1e-9687-aeb3339c545c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0dd919f7-2e11-49d6-8404-e78c3bd2bd89
+		sourceLineageTag: FiscalYear
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a18d099b-8e28-4d2d-9ad3-44b01a7e055e
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeek
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2b47d492-e767-4faa-808c-16a90a36522c
+		sourceLineageTag: FiscalWeek
+		summarizeBy: none
+		sourceColumn: FiscalWeek
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column WeekDesc
+		dataType: string
+		sourceProviderType: varchar(48)
+		lineageTag: b197d7d8-a32f-420e-bae8-ad483738cdfd
+		sourceLineageTag: WeekDesc
+		summarizeBy: none
+		sourceColumn: WeekDesc
+		sortByColumn: FiscalWeek
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		sourceProviderType: varchar(18)
+		lineageTag: 0b325b8e-1500-4260-bc1a-db098f6790aa
+		sourceLineageTag: Section
+		summarizeBy: none
+		sourceColumn: Section
+		sortByColumn: SectionOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Part
+		dataType: string
+		sourceProviderType: varchar(18)
+		lineageTag: 60083144-d8a6-4543-a0f2-f55950e2e78f
+		sourceLineageTag: Part
+		summarizeBy: none
+		sourceColumn: Part
+		sortByColumn: PartOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(23)
+		lineageTag: 5baa29dd-a291-4798-962f-fa1e62224835
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: CategoryOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MainAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6decd6db-4a08-497e-af08-a5530e78cea7
+		sourceLineageTag: MainAccount
+		summarizeBy: none
+		sourceColumn: MainAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);""
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 20b11889-13fb-4c83-87dc-e5692d69469a
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column DateAsOf
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: d941a6c9-a33d-4c91-8083-4448e81f4109
+		sourceLineageTag: DateAsOf
+		summarizeBy: none
+		sourceColumn: DateAsOf
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectionOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5350ec1f-5133-4996-8965-15499456d6ba
+		sourceLineageTag: SectionOrder
+		summarizeBy: sum
+		sourceColumn: SectionOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 07b47241-992c-4b7e-88d6-149a9ec52a3e
+		sourceLineageTag: PartOrder
+		summarizeBy: sum
+		sourceColumn: PartOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 688b0028-4123-4d54-afcd-1e71cbdc2940
+		sourceLineageTag: CategoryOrder
+		summarizeBy: sum
+		sourceColumn: CategoryOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Part2
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 358ac819-afce-4ddc-9423-a1cd7c0d0d2c
+		sourceLineageTag: Part2
+		summarizeBy: none
+		sourceColumn: Part2
+		sortByColumn: PartOrder2
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column PartOrder2
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ae6b890b-54d2-473b-a141-6a8dcdd48fda
+		sourceLineageTag: PartOrder2
+		summarizeBy: sum
+		sourceColumn: PartOrder2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountType
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 036b638f-3685-4b18-a904-d0493dbf78ac
+		sourceLineageTag: AmountType
+		summarizeBy: none
+		sourceColumn: AmountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 004f8b0c-41d1-4fd8-b4c0-ed1ce992ff7a
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0b0e502-0ed9-47a3-8f46-3f1124f93505
+		sourceLineageTag: ItemGroup
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesAndGPAnalysis = entity
+		mode: directLake
+		source
+			entityName: SalesAndGPAnalysis
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

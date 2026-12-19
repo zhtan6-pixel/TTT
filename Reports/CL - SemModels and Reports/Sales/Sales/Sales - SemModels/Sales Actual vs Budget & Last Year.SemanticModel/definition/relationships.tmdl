@@ -1,0 +1,72 @@
+relationship 4d8276d5-fcd5-a77b-cc0a-8f4fede7cb91
+	fromColumn: SalesByItemCustomerTeam.'Customer Account'
+	toColumn: Customers.'Customer Account'
+
+relationship d540451b-4c83-0be4-7132-bb7f505030ad
+	fromColumn: BudgetSalesByCustomerTeam.'Customer Account'
+	toColumn: Customers.'Customer Account'
+
+relationship f11cf7f7-3541-fc94-f88a-d80791575aae
+	fromColumn: BudgetSalesByCustomerTeam.Key
+	toColumn: Calendar.Key
+
+relationship 6bd67283-d5dd-c78a-e094-f63485a13967
+	fromColumn: SalesByItemCustomerTeam.Key
+	toColumn: Calendar.Key
+
+relationship 82c7e53f-ec26-3d23-70d1-13e0e8cabab5
+	fromColumn: SalesByItemCustomerTeam.Item
+	toColumn: Items.Item
+
+relationship 7d0ea764-08b3-392d-ff0d-640cd8b0617b
+	fromColumn: BudgetSalesByCustomerTeam.Salesperson
+	toColumn: Salespersons.Salesperson
+
+relationship 5def8d47-141f-4055-f664-fa0b665a51cf
+	fromColumn: SalesByItemCustomerTeam.'Sales Manager'
+	toColumn: SalesManagers.'Sales Manager'
+
+relationship a54631f3-174c-304e-5f95-e79b9e59d08f
+	fromColumn: BudgetSalesByCustomerTeam.'Sales Manager'
+	toColumn: SalesManagers.'Sales Manager'
+
+relationship d1e9c124-7d78-81bb-f785-f3b77ec56455
+	fromColumn: SalesByItemCustomerTeam.Salesperson
+	toColumn: Salespersons.Salesperson
+
+relationship d9679f32-8713-3975-365e-725c0a7e0e08
+	fromColumn: BudgetSalesByCustomerTeam.Division
+	toColumn: Divisions.Division
+
+relationship 62e4836a-c1b9-e27a-917a-5999a0f133ef
+	fromColumn: SalesByItemCustomerTeam.Division
+	toColumn: Divisions.Division
+
+relationship 79e1a7d6-703f-7787-963a-1194385c809b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_LYMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship c176c49e-d877-56b9-7a7b-f5f381adf658
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_CYMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 301d8afe-dc8d-2eb4-600f-22426229dfd6
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_Budget.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 0f4cf7ad-3b0a-a107-3e14-a4556db5fe35
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_ActvsBud.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship a9f8c897-d5cf-f36e-d5b4-9f3076c1aa8c
+	fromColumn: prm_LYvsCY.Metrics
+	toColumn: Metrics_Tbl.Metrics
+

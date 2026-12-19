@@ -1,0 +1,81 @@
+{
+    "config": "{\"version\":\"5.72\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY26SU04\",\"type\":2,\"version\":{\"visual\":\"2.8.0\",\"report\":\"3.2.0\",\"page\":\"2.3.1\"}}},\"activeSectionIndex\":1,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+    "layoutOptimization": 0,
+    "resourcePackages": [
+        {
+            "resourcePackage": {
+                "disabled": false,
+                "items": [
+                    {
+                        "name": "CY26SU04",
+                        "path": "BaseThemes/CY26SU04.json",
+                        "type": 202
+                    }
+                ],
+                "name": "SharedResources",
+                "type": 2
+            }
+        }
+    ],
+    "sections": [
+        {
+            "config": "{}",
+            "displayName": "Return Rebate Summary",
+            "displayOption": 1,
+            "filters": "[]",
+            "height": 720.0,
+            "name": "09af9cfe06c96c285b93",
+            "visualContainers": [
+                {
+                    "config": "{\"name\":\"41efaf8694733cd87890\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":40.713731574864234,\"z\":1000,\"width\":322.73079906904576,\"height\":679.2242048099301,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Values\":[{\"queryRef\":\"Sum(ReturnSORebate.RebateReturn)\"},{\"queryRef\":\"Min(ReturnSORebate.InvoiceNum)\"}],\"Rows\":[{\"queryRef\":\"ReturnSORebate.FiscalPeriod\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"ReturnSORebate\",\"Type\":0}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"RebateReturn\"}},\"Function\":0},\"Name\":\"Sum(ReturnSORebate.RebateReturn)\",\"NativeReferenceName\":\"RebateReturn\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"FiscalPeriod\"},\"Name\":\"ReturnSORebate.FiscalPeriod\",\"NativeReferenceName\":\"FiscalPeriod\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"InvoiceNum\"}},\"Function\":5},\"Name\":\"Min(ReturnSORebate.InvoiceNum)\",\"NativeReferenceName\":\"Lines of Transactions\"}]},\"columnProperties\":{\"Sum(ReturnSORebate.RebateReturn)\":{\"displayName\":\"RebateReturn\"},\"Min(ReturnSORebate.InvoiceNum)\":{\"displayName\":\"Lines of Transactions\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"70.92319627618309D\"}}}},\"selector\":{\"metadata\":\"Sum(ReturnSORebate.LineAmt)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"105.28626504483614D\"}}}},\"selector\":{\"metadata\":\"Min(ReturnSORebate.InvoiceNum)\"}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}},\"outlineStyle\":{\"expr\":{\"Literal\":{\"Value\":\"15D\"}}}}}],\"columnHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"rowHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'BoldHeader'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 679.22,
+                    "width": 322.73,
+                    "x": 0.0,
+                    "y": 40.71,
+                    "z": 1000.0
+                },
+                {
+                    "config": "{\"name\":\"89d862f10e888d828030\",\"layouts\":[{\"id\":0,\"position\":{\"x\":347.55624515128005,\"y\":40.713731574864234,\"z\":0,\"width\":932.4437548487199,\"height\":679.2242048099301,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"pivotTable\",\"projections\":{\"Rows\":[{\"queryRef\":\"ReturnSORebate.RebateGrp\",\"active\":true}],\"Columns\":[{\"queryRef\":\"ReturnSORebate.FiscalPeriod\",\"active\":true}],\"Values\":[{\"queryRef\":\"Sum(ReturnSORebate.RebateReturn)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"ReturnSORebate\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"RebateGrp\"},\"Name\":\"ReturnSORebate.RebateGrp\",\"NativeReferenceName\":\"RebateGrp\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"FiscalPeriod\"},\"Name\":\"ReturnSORebate.FiscalPeriod\",\"NativeReferenceName\":\"FiscalPeriod\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"RebateReturn\"}},\"Function\":0},\"Name\":\"Sum(ReturnSORebate.RebateReturn)\",\"NativeReferenceName\":\"RebateReturn\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"70.92319627618309D\"}}}},\"selector\":{\"metadata\":\"Sum(ReturnSORebate.LineAmt)\"}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}},\"outlineStyle\":{\"expr\":{\"Literal\":{\"Value\":\"15D\"}}}}}],\"columnHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"rowHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'BoldHeader'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 679.22,
+                    "width": 932.44,
+                    "x": 347.56,
+                    "y": 40.71,
+                    "z": 0.0
+                }
+            ],
+            "width": 1280.0
+        },
+        {
+            "config": "{}",
+            "displayName": "Return Rebate",
+            "displayOption": 1,
+            "filters": "[]",
+            "height": 720.0,
+            "name": "344bdd6e0ba3d45208bc",
+            "ordinal": 1,
+            "visualContainers": [
+                {
+                    "config": "{\"name\":\"c32ebd8f90bd05e7c18e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":65.53917765709852,\"z\":0,\"width\":1280,\"height\":654.3987587276958,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"ReturnSORebate.FiscalPeriod\"},{\"queryRef\":\"ReturnSORebate.InvDate\"},{\"queryRef\":\"ReturnSORebate.InvoiceNum\"},{\"queryRef\":\"ReturnSORebate.ReturnOrder\"},{\"queryRef\":\"ReturnSORebate.OrderCustomer\"},{\"queryRef\":\"ReturnSORebate.InvoiceCustomer\"},{\"queryRef\":\"ReturnSORebate.ItemNo\"},{\"queryRef\":\"ReturnSORebate.ItemDesc\"},{\"queryRef\":\"Sum(ReturnSORebate.Qty)\"},{\"queryRef\":\"ReturnSORebate.Unit\"},{\"queryRef\":\"Sum(ReturnSORebate.LineAmt)\"},{\"queryRef\":\"ReturnSORebate.RebateGrp\"},{\"queryRef\":\"Sum(ReturnSORebate.RebateRate)\"},{\"queryRef\":\"ReturnSORebate.Description\"},{\"queryRef\":\"Sum(ReturnSORebate.RebateReturn)\"},{\"queryRef\":\"ReturnSORebate.Account\"},{\"queryRef\":\"ReturnSORebate.OffsetAccount\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"ReturnSORebate\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"InvDate\"},\"Name\":\"ReturnSORebate.InvDate\",\"NativeReferenceName\":\"InvDate\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"InvoiceNum\"},\"Name\":\"ReturnSORebate.InvoiceNum\",\"NativeReferenceName\":\"InvoiceNum\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"ReturnOrder\"},\"Name\":\"ReturnSORebate.ReturnOrder\",\"NativeReferenceName\":\"ReturnOrder\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"OrderCustomer\"},\"Name\":\"ReturnSORebate.OrderCustomer\",\"NativeReferenceName\":\"OrderCustomer\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"InvoiceCustomer\"},\"Name\":\"ReturnSORebate.InvoiceCustomer\",\"NativeReferenceName\":\"InvoiceCustomer\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"ItemNo\"},\"Name\":\"ReturnSORebate.ItemNo\",\"NativeReferenceName\":\"ItemNo\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"ItemDesc\"},\"Name\":\"ReturnSORebate.ItemDesc\",\"NativeReferenceName\":\"ItemDesc\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Qty\"},\"Name\":\"Sum(ReturnSORebate.Qty)\",\"NativeReferenceName\":\"Qty\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Unit\"},\"Name\":\"ReturnSORebate.Unit\",\"NativeReferenceName\":\"Unit\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"LineAmt\"},\"Name\":\"Sum(ReturnSORebate.LineAmt)\",\"NativeReferenceName\":\"LineAmt\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"RebateGrp\"},\"Name\":\"ReturnSORebate.RebateGrp\",\"NativeReferenceName\":\"RebateGrp\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"RebateRate\"},\"Name\":\"Sum(ReturnSORebate.RebateRate)\",\"NativeReferenceName\":\"RebateRate\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"RebateReturn\"},\"Name\":\"Sum(ReturnSORebate.RebateReturn)\",\"NativeReferenceName\":\"RebateReturn\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"FiscalPeriod\"},\"Name\":\"ReturnSORebate.FiscalPeriod\",\"NativeReferenceName\":\"FiscalPeriod\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Description\"},\"Name\":\"ReturnSORebate.Description\",\"NativeReferenceName\":\"Description\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Account\"},\"Name\":\"ReturnSORebate.Account\",\"NativeReferenceName\":\"Account\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"OffsetAccount\"},\"Name\":\"ReturnSORebate.OffsetAccount\",\"NativeReferenceName\":\"OffsetAccount\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"100.6623821569225D\"}}}},\"selector\":{\"metadata\":\"Sum(ReturnSORebate.LineAmt)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"342.6776271570896D\"}}}},\"selector\":{\"metadata\":\"ReturnSORebate.ItemDesc\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"74.83760922129936D\"}}}},\"selector\":{\"metadata\":\"Sum(ReturnSORebate.Qty)\"}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}},\"outlineStyle\":{\"expr\":{\"Literal\":{\"Value\":\"15D\"}}}}}],\"columnHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'BoldHeader'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 654.4,
+                    "width": 1280.0,
+                    "x": 0.0,
+                    "y": 65.54,
+                    "z": 0.0
+                },
+                {
+                    "config": "{\"name\":\"d69ccee2ec0220461362\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":1000,\"width\":174.7711404189294,\"height\":65.53917765709852,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"ReturnSORebate.FiscalPeriod\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"ReturnSORebate\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"FiscalPeriod\"},\"Name\":\"ReturnSORebate.FiscalPeriod\",\"NativeReferenceName\":\"FiscalPeriod\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"FiscalPeriod\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"ReturnSORebate\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"FiscalPeriod\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'2026-04'\"}}]]}}}]}}}}]}}}",
+                    "filters": "[]",
+                    "height": 65.54,
+                    "width": 174.77,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 1000.0
+                }
+            ],
+            "width": 1280.0
+        }
+    ]
+}

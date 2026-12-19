@@ -1,0 +1,82 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "4d11afd4549501e03db9",
+    "position": {
+        "x": 941.7198739950162,
+        "y": 34.66453523908035,
+        "z": 1000,
+        "height": 89.0480065093572,
+        "width": 279.64198535394627,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "PONumber"
+                                }
+                            },
+                            "queryRef": "kpiDimPO.PONumber",
+                            "nativeQueryRef": "PONumber",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "PONumber",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "e0216e1e7643a9fe3724",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiDimPO"
+                            }
+                        },
+                        "Property": "PONumber"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

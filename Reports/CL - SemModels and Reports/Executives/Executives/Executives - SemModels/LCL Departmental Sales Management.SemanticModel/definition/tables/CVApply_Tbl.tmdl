@@ -1,0 +1,35 @@
+table CVApply_Tbl
+	lineageTag: 52f6703c-64c0-44b0-9cf2-1da26361d580
+
+	column Label
+		lineageTag: 01f9dec1-fa71-440c-b69b-28c928d22f56
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CV Apply'
+		formatString: 0
+		lineageTag: 4235a5bc-0339-4a68-829d-ca4b58644f56
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [CV Apply]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CVApply_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "CV Apply", INTEGER,
+				    "Label", STRING,
+				    {
+				        {0, "Off"},
+				        {1, "On"}
+				    }
+				)
+
+	annotation PBI_Id = 8739fe0a4258406babfffa67dd873823
+

@@ -1,0 +1,28 @@
+table prm_CostVar
+	lineageTag: fa29c040-6e0f-44ac-a836-1ccda7f2d3dc
+
+	measure 'prm_CostVar Value' = SELECTEDVALUE('prm_CostVar'[prm_CostVar])
+		lineageTag: aee3f097-2150-49a3-af4d-b73d7f1bf01d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prm_CostVar
+		lineageTag: 0e68c8e5-85fa-440b-83eb-36ece68876a9
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition prm_CostVar = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.1, 0.0001)
+
+	annotation PBI_Id = a103aef48b484ef28437bb3818ff1667
+

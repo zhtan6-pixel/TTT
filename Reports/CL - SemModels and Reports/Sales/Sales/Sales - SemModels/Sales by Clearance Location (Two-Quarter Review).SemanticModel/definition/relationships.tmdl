@@ -1,0 +1,18 @@
+relationship e278410e-43fb-6d4b-1525-93fb1675fdc0
+	fromColumn: SalesByClearanceLocation.Site
+	toColumn: Site.Site
+
+relationship d6c692e0-2c41-0db1-4cd5-6d97ab6098b5
+	fromColumn: SalesByClearanceLocation.Item
+	toColumn: Items.Item
+
+relationship 1f6074b6-5fd0-0b49-0380-b5e88b5d9a1b
+	fromColumn: SalesByClearanceLocation.Location
+	toColumn: Locations.Location
+
+relationship dc6c558b-338b-a25c-f1ce-452f07c3c221
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Metrics_Tbl.Metrics
+	toColumn: prm_Metrics.Metrics
+

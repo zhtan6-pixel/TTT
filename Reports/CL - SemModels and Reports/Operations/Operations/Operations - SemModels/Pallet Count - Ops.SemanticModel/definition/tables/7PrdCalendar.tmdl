@@ -1,0 +1,84 @@
+table 7PrdCalendar
+	lineageTag: b60dc9ac-ce89-4149-97d9-c6b3068e687d
+	sourceLineageTag: [datamart].[7PrdCalendar]
+
+	column Key
+		dataType: string
+		sourceProviderType: char
+		lineageTag: dba70ede-88d1-473d-b95b-9b5f66da03a6
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 5d9e0d25-15d5-45e3-b014-0199e534aa0d
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fiscal
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: 903b487f-ce86-4a18-9246-4c047fde1bb6
+		sourceLineageTag: Fiscal
+		summarizeBy: none
+		sourceColumn: Fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		sourceProviderType: char
+		lineageTag: 12e6ea38-2117-4533-96e2-dca489beabee
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 9de854af-e501-4a21-998e-3eca8f9f9bcf
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 4c3963df-abca-4f01-a7b2-425642e6a8b0
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrFiscFilter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 56dd6dea-498d-4965-a625-7f29422c7dbc
+		sourceLineageTag: CurrFiscFilter
+		summarizeBy: sum
+		sourceColumn: CurrFiscFilter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 7PrdCalendar = entity
+		mode: directLake
+		source
+			entityName: 7PrdCalendar
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

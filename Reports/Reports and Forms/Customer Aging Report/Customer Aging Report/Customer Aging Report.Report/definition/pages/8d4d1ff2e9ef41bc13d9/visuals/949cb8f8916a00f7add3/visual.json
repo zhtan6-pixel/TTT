@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "949cb8f8916a00f7add3",
+    "position": {
+        "x": 0,
+        "y": 0,
+        "z": 2000,
+        "height": 63.34934797529169,
+        "width": 160.8098833218943,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerAgingReportCreditHold"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "CustomerAgingReportCreditHold.Site",
+                            "nativeQueryRef": "Site",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

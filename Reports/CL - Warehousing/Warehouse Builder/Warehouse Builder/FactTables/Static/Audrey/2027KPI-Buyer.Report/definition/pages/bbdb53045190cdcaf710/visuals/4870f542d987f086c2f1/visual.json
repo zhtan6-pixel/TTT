@@ -1,0 +1,82 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "4870f542d987f086c2f1",
+    "position": {
+        "x": 1239.2571347971225,
+        "y": 31.77582396915699,
+        "z": 0,
+        "height": 89.55004936762424,
+        "width": 280.20499318256617,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "Requester"
+                                }
+                            },
+                            "queryRef": "kpiDimPO.Requester",
+                            "nativeQueryRef": "Requester",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "Requester",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "6cc3199f6dd3600a53fb",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiDimPO"
+                            }
+                        },
+                        "Property": "Requester"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

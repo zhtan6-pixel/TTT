@@ -1,0 +1,322 @@
+table Measures_CY
+	lineageTag: 0b34a580-92f5-458d-ae5f-99cb296f6a5d
+
+	measure 'CY Rebates' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByItemCustomerTeam'[Rebates]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d34f9ab1-cd7f-4877-8a95-c4ac0c94eb3c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CY Quantity Sold' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM(SalesByItemCustomerTeam[Qty Sold]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0.00
+		lineageTag: d9bef180-bb5f-4d5c-8f82-3633c94c27eb
+
+	measure 'CY Net Sales' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByItemCustomerTeam'[Gross Sales]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY), 
+			        REMOVEFILTERS(CVApply_Tbl)
+			    ) - [CY Rebates]
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f9b95f4b-b77b-4998-afc9-30110dfd44a9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CY Net Profit' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = [CY Net Sales] - [CY Net Cost]
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: fd387099-111a-432e-bd55-862c6b6373dc
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CY Net Cost' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM(SalesByItemCustomerTeam[Cost]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    ) + [CY Cost Variance]
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9be4fa43-0a7d-410b-b529-383010e41ab6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CY Cost Variance' = ```
+			
+			// VAR CVApply = SELECTEDVALUE('CVApply_Tbl'[CV Apply]) // removed on July 29, 2026
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByItemCustomerTeam'[Cost Var]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY)
+			    )
+			    
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    //CVApply <> 1, 0,  // removed on July 29, 2026
+			    Metric = 0, BLANK(),
+			    Metric
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1d5b11f8-1819-43b8-abac-e33cc002fdc2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Budget NetSales' =
+			
+			CALCULATE(
+			    SUM('BudgetSalesByCustomerTeam'[Budget Sales]),
+			    REMOVEFILTERS(CVApply_Tbl)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 77f3bf9c-1bcb-45cc-bb5d-37ca3240b2f2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Budget NetProfit' =
+			
+			CALCULATE(
+			    SUM('BudgetSalesByCustomerTeam'[Budget Profit]),
+			    REMOVEFILTERS(CVApply_Tbl)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1fe7a30f-4473-463e-87e4-388c188b9de6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CY Net Margin%' = ```
+			
+			VAR Metric = DIVIDE([CY Net Profit], [CY Net Sales], BLANK())
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8018d677-efd9-414c-a2d8-19cd2b4e1403
+
+	measure 'Budget NetMargin%' = DIVIDE( [Budget NetProfit], [Budget NetSales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8025c956-112c-4748-a50d-8593eadfbdcb
+
+	measure 'CY Gross Sales' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByItemCustomerTeam'[Gross Sales]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY), 
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 32b4867b-f966-42a6-bb96-228013bcb303
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CY Customer Count' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        DISTINCTCOUNT(SalesByItemCustomerTeam[Customer Account]), 
+			        FILTER('SalesByItemCustomerTeam', 'SalesByItemCustomerTeam'[rn] = 1),
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0.00
+		lineageTag: 65210af8-364d-45d0-8dd9-7cdbb5a397d9
+
+	measure 'CY Sku' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        DISTINCTCOUNT(SalesByItemCustomerTeam[Item]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = CY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0.00
+		lineageTag: 47f6c0ac-6a7d-4db8-ba5d-62215c65e98c
+
+	measure 'CY Period Change' =
+			
+			VAR SelMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			
+			VAR CurrentPeriodNum = VALUE(RIGHT(SELECTEDVALUE('Calendar'[Period]),2))
+			
+			
+			VAR PrevPeriodNum = CurrentPeriodNum - 1
+			
+			VAR PrevPeriodTxt =
+			    IF (
+			        PrevPeriodNum > 0,
+			        "P" & FORMAT ( PrevPeriodNum, "00" )
+			    )
+			
+			VAR CP_Value =
+			    SWITCH (
+			        SelMetric,
+			        "Net Sales", [CY Net Sales],
+			        "Net Profit", [CY Net Profit],
+			        "Net Margin%", [CY Net Margin%],
+			        "Quantity Sold", [CY Quantity Sold],
+			        "Customer Count", [CY Customer Count],
+			        "Sku", [CY Sku]
+			    )
+			
+			VAR LP_Value =
+			    SWITCH (
+			        SelMetric,
+			        "Net Sales",
+			            CALCULATE ( [CY Net Sales], 'Calendar'[Period] = PrevPeriodTxt ),
+			        "Net Profit",
+			            CALCULATE ( [CY Net Profit], 'Calendar'[Period] = PrevPeriodTxt ),
+			        "Net Margin%",
+			            CALCULATE ( [CY Net Margin%], 'Calendar'[Period] = PrevPeriodTxt ),
+			        "Quantity Sold",
+			            CALCULATE ( [CY Quantity Sold], 'Calendar'[Period] = PrevPeriodTxt ),
+			        "Customer Count",
+			            CALCULATE ( [CY Customer Count], 'Calendar'[Period] = PrevPeriodTxt ),
+			        "Sku",
+			            CALCULATE ( [CY Sku], 'Calendar'[Period] = PrevPeriodTxt )
+			    )
+			
+			RETURN
+			IF (
+			    ISBLANK ( CP_Value ),
+			    BLANK (),
+			    IF (
+			        HASONEVALUE ( 'Calendar'[Period] ),
+			        CP_Value - COALESCE ( LP_Value, 0 ),
+			        CP_Value
+			    )
+			)
+		formatString: 0
+		lineageTag: 7c5bb83c-536b-4bcd-9a80-f86f4f648fd1
+
+	measure TopItemsByFinSalesMetrics =
+			
+			VAR SelMetricName = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR FilteredBy =
+			    FILTER(
+			        ALLSELECTED('Items'),
+			        NOT ISBLANK(
+			            SWITCH(
+			                SelMetricName,
+			                "Net Sales", CALCULATE([CY Net Sales]),
+			                "Net Profit", CALCULATE([CY Net Profit]),
+			                "Net Margin%", CALCULATE([CY Net Margin%]),
+			                BLANK()
+			            )
+			        ) &&
+			        SWITCH(
+			            SelMetricName,
+			            "Net Sales", CALCULATE([CY Net Sales]),
+			                "Net Profit", CALCULATE([CY Net Profit]),
+			                "Net Margin%", CALCULATE([CY Net Margin%]),
+			            BLANK()
+			        ) <> 0
+			    )
+			RETURN
+			IF(
+			    ISINSCOPE('Items'[Item]),
+			    RANKX(
+			        FilteredBy,
+			        SWITCH(
+			            SelMetricName,
+			            "Net Sales", CALCULATE([CY Net Sales]),
+			            "Net Profit", CALCULATE([CY Net Profit]),
+			            "Net Margin%", CALCULATE([CY Net Margin%]),
+			            BLANK()
+			        ),
+			        ,
+			        DESC,
+			        DENSE
+			    ),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: d0fffb45-3c0a-4cd1-868b-d23d20981a87
+
+	column Value
+		formatString: 0
+		lineageTag: ade6470d-4515-4553-ab01-f32727673d42
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_CY = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 71def311067f4fae81cdb303af1f9b66
+

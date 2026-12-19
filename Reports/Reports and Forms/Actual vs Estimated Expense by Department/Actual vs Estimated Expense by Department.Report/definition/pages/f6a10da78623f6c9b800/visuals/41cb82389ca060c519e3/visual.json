@@ -1,0 +1,333 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "41cb82389ca060c519e3",
+    "position": {
+        "x": 0,
+        "y": 66.75460931987605,
+        "z": 1000,
+        "height": 390,
+        "width": 560.7387182869589,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriod"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment.FiscalPeriod",
+                            "nativeQueryRef": "FiscalPeriod"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ActualEstimateExpenseByDepartment"
+                                                }
+                                            },
+                                            "Property": "Budget"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(ActualEstimateExpenseByDepartment.Budget)",
+                            "nativeQueryRef": "Budget",
+                            "displayName": "Budget"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ActualEstimateExpenseByDepartment"
+                                                }
+                                            },
+                                            "Property": "Actual"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(ActualEstimateExpenseByDepartment.Actual)",
+                            "nativeQueryRef": "Actual",
+                            "displayName": "Actual"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "% Spent"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment.% Spent",
+                            "nativeQueryRef": "% Spent"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "Variance"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment.Variance",
+                            "nativeQueryRef": "Variance"
+                        }
+                    ],
+                    "showAll": true
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "ActualEstimateExpenseByDepartment"
+                                    }
+                                },
+                                "Property": "FiscalPeriod"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "73.90697078710697D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ActualEstimateExpenseByDepartment.% Spent"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "106.94414298949D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(ActualEstimateExpenseByDepartment.Budget)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "109.92319493872064D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(ActualEstimateExpenseByDepartment.Actual)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "88D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ActualEstimateExpenseByDepartment.FiscalPeriod"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "123.76958228086272D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ActualEstimateExpenseByDepartment.Variance"
+                    }
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "10D"
+                                }
+                            }
+                        },
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "visualTooltip": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "section": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'d3e415e610e32584c109'"
+                                }
+                            }
+                        },
+                        "themedBackground": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 9,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "transparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

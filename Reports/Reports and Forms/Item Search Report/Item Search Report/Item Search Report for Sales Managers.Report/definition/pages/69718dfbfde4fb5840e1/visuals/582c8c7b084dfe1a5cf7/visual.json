@@ -1,0 +1,803 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "582c8c7b084dfe1a5cf7",
+    "position": {
+        "x": 0,
+        "y": 69.55503512880561,
+        "z": 0,
+        "height": 649.1803278688525,
+        "width": 1650,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.Site",
+                            "nativeQueryRef": "Site"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriod"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.FiscalPeriod",
+                            "nativeQueryRef": "Period",
+                            "displayName": "Period"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "SalesType"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.SalesType",
+                            "nativeQueryRef": "Sales Type",
+                            "displayName": "Sales Type"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "InvoiceDate"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.InvoiceDate",
+                            "nativeQueryRef": "Invoice Date",
+                            "displayName": "Invoice Date"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "InvoiceNum"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.InvoiceNum",
+                            "nativeQueryRef": "Invoice Num",
+                            "displayName": "Invoice Num"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "SalesOrder"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.SalesOrder",
+                            "nativeQueryRef": "Sales Order",
+                            "displayName": "Sales Order"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "Customer"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.Customer",
+                            "nativeQueryRef": "Customer"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "Salesperson"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.Salesperson",
+                            "nativeQueryRef": "Salesperson"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "Group"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.Group",
+                            "nativeQueryRef": "Group"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "Item"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.Item",
+                            "nativeQueryRef": "Item"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "BatchNum"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.BatchNum",
+                            "nativeQueryRef": "BatchNum"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportSales"
+                                                }
+                                            },
+                                            "Property": "Qty_sales"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(ItemSearchReportSales.Qty_sales)",
+                            "nativeQueryRef": "Sum of Qty_sales",
+                            "displayName": "Qty"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportSales"
+                                                }
+                                            },
+                                            "Property": "QtyBO_sales"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(ItemSearchReportSales.QtyBO_sales)",
+                            "nativeQueryRef": "BackOrder",
+                            "displayName": "BackOrder"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "SalesUnit"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.SalesUnit",
+                            "nativeQueryRef": "Unit",
+                            "displayName": "Unit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "UnitPriceSales"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.UnitPriceSales",
+                            "nativeQueryRef": "UnitPrice1",
+                            "displayName": "UnitPrice"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "UnitCost"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.UnitCost",
+                            "nativeQueryRef": "UnitCost"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportSales"
+                                        }
+                                    },
+                                    "Property": "Margin %"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportSales.Margin %",
+                            "nativeQueryRef": "GP %",
+                            "displayName": "GP %"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "ItemSearchReportSales"
+                                    }
+                                },
+                                "Property": "Customer"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "values": [
+                {
+                    "properties": {}
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "694.9611881220156D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "scopeId": {
+                                    "Comparison": {
+                                        "ComparisonKind": 0,
+                                        "Left": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "ItemSearchReportProducts"
+                                                    }
+                                                },
+                                                "Property": "productname"
+                                            }
+                                        },
+                                        "Right": {
+                                            "Literal": {
+                                                "Value": "'PRODUCT NAME'"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "197.9917918285752D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "scopeId": {
+                                    "Comparison": {
+                                        "ComparisonKind": 0,
+                                        "Left": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "ItemSearchReportProducts"
+                                                    }
+                                                },
+                                                "Property": "productinfo"
+                                            }
+                                        },
+                                        "Right": {
+                                            "Literal": {
+                                                "Value": "'PRODUCT INFO'"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "62D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportTO.Orderer"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "112D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportLocation.Latest Unit Cost"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "71.08167467197421D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.FiscalPeriod"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "101D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.SalesType"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "96.94715117762507D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.InvoiceDate"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "96.86547864855383D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.InvoiceNum"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "96.22801799105858D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.SalesOrder"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "198.30956801899964D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.Customer"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "98.7822047718094D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.Salesperson"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "89.28805721871723D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.Group"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "76.44821416548567D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(ItemSearchReportSales.Qty_sales)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "42.13450698358926D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.SalesUnit"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "73D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.Margin %"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "78D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.BatchNum"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "83.16279757182491D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(ItemSearchReportSales.QtyBO_sales)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "66D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.UnitCost"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "70.92107187898816D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.UnitPriceSales"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "290D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.Item"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "45.01639404227232D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportSales.Site"
+                    }
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "14D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 9,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "columnAdjustment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'fitToContent'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 9,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Last 13 Periods Sales History'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

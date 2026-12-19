@@ -1,0 +1,336 @@
+table FIFODiscrepancyReport
+	lineageTag: 4cbac433-d8a7-4f5f-8284-bd7a54b41720
+	sourceLineageTag: [master].[FIFODiscrepancyReport]
+
+	measure Qty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(FIFODiscrepancyReport[Qty_inv]),
+			    "Purchase Unit", SUM(FIFODiscrepancyReport[Qty_pur])
+			)
+		formatString: #,0.0
+		lineageTag: f4969adc-f8b6-473c-8bc4-3f847a2f2d60
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Unit =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MIN(FIFODiscrepancyReport[Unit_inv]),
+			    "Purchase Unit", MIN(FIFODiscrepancyReport[Unit_pur])
+			)
+		lineageTag: 63a8a8b5-bf6a-49b5-83d8-803fa5fec410
+
+		changedProperty = Name
+
+	measure '# of Discrepancy' = count(FIFODiscrepancyReport[ItemNo])
+		formatString: #,0
+		lineageTag: 689a5b4c-5cb4-4bac-80a8-6b74c7f47cd7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Date as of' =
+			
+			CALCULATE (
+			    MAX ( FIFODiscrepancyReport[DatePhysical] ),
+			    REMOVEFILTERS ( FIFODiscrepancyReport )
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 50ced13d-d8fd-4540-ac2f-a230a7c8b23a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ecaa0a88-06de-4772-8b18-1750f4ea94bc
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6ed6fa6d-7fd7-42f0-af27-cb81732a8966
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fd5b6a1b-2266-4c9f-ae7a-6e647ed20776
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b9f86952-4363-4808-b682-2fd82c4f0cd4
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a05205c6-c692-439d-bffe-ed0cb58b2406
+		sourceLineageTag: Planner
+		summarizeBy: none
+		sourceColumn: Planner
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2fb02423-7771-43eb-9f52-d5054bcfe84c
+		sourceLineageTag: OrderNum
+		summarizeBy: none
+		sourceColumn: OrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPhysical
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b09fb0f6-4aba-4803-bcca-c4693762abd1
+		sourceLineageTag: YearPhysical
+		summarizeBy: none
+		sourceColumn: YearPhysical
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column MonthPhysical
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: 1a2721b4-88d0-4a96-9464-48dc0677fefd
+		sourceLineageTag: MonthPhysical
+		summarizeBy: none
+		sourceColumn: MonthPhysical
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatePhysical
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 821dff48-4f45-484d-8205-ec8366efe04d
+		sourceLineageTag: DatePhysical
+		summarizeBy: none
+		sourceColumn: DatePhysical
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PhysicalVoucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c6f9da3d-47f2-4548-b09f-492f1f40e734
+		sourceLineageTag: PhysicalVoucher
+		summarizeBy: none
+		sourceColumn: PhysicalVoucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimePicked
+		dataType: dateTime
+		formatString: yyyy-mm-dd h:nn AM/PM
+		sourceProviderType: datetime2
+		lineageTag: 267a819c-ca37-4cb9-9bad-4fc26fe87075
+		sourceLineageTag: TimePicked
+		summarizeBy: none
+		sourceColumn: TimePicked
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Qty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a008983d-b97d-460f-bd86-e587a4f91c02
+		sourceLineageTag: Qty_inv
+		summarizeBy: sum
+		sourceColumn: Qty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_inv
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8bdbac08-7abf-48a1-9f61-c94fcba710ec
+		sourceLineageTag: Unit_inv
+		summarizeBy: none
+		sourceColumn: Unit_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4bc6b751-25dd-447e-84e5-2b71f4feb037
+		sourceLineageTag: Qty_pur
+		summarizeBy: sum
+		sourceColumn: Qty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_pur
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ee8ade81-2230-4ec7-840a-cdd43e607a83
+		sourceLineageTag: Unit_pur
+		summarizeBy: none
+		sourceColumn: Unit_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ef693a36-df6f-46a6-aff6-e5c28f8d1aa7
+		sourceLineageTag: BatchNum
+		summarizeBy: none
+		sourceColumn: BatchNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: de2d4f67-238f-4c53-a055-294fb8e9da91
+		sourceLineageTag: ExpiryDate
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column NextOrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c9b2c43b-9f7e-4bde-b611-81379d6c89e7
+		sourceLineageTag: NextOrderNum
+		summarizeBy: none
+		sourceColumn: NextOrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextBatch
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b46c4bf0-43a6-4e32-b52f-7f5a0abcd7dd
+		sourceLineageTag: NextBatch
+		summarizeBy: none
+		sourceColumn: NextBatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextBatchExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 12468bf2-e95a-426f-be00-2660cf83c610
+		sourceLineageTag: NextBatchExpiryDate
+		summarizeBy: none
+		sourceColumn: NextBatchExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column NextTimePicked
+		dataType: dateTime
+		formatString: yyyy-mm-dd h:nn AM/PM
+		sourceProviderType: datetime2
+		lineageTag: 3228900d-0281-4643-9e95-a66dd2d20105
+		sourceLineageTag: NextTimePicked
+		summarizeBy: none
+		sourceColumn: NextTimePicked
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Pick
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 38048db2-8e73-4c12-9301-f1dd93c8e952
+		sourceLineageTag: Pick
+		summarizeBy: none
+		sourceColumn: Pick
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column ItemSearchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 46133fbd-eb24-4d54-bc21-01178bdcbdad
+		sourceLineageTag: ItemSearchName
+		summarizeBy: none
+		sourceColumn: ItemSearchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8e27c210-f114-4fe8-849c-31717614ead6
+		sourceLineageTag: Customer
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FIFODiscrepancyReport = entity
+		mode: directLake
+		source
+			entityName: FIFODiscrepancyReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

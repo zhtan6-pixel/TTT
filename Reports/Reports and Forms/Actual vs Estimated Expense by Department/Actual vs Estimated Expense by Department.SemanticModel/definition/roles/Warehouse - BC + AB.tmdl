@@ -1,0 +1,7 @@
+role 'Warehouse - BC + AB'
+	modelPermission: read
+
+	tablePermission ActualEstimateExpenseByDepartment = [DepartmentMgt] == "Warehouse" && ([BusinessUnit] == "04 - AB" || [BusinessUnit] == "02 - BC" || [BusinessUnit] == "01 - National")
+
+	annotation PBI_Id = 34de2a0384fc461e9dd9189c1d4454f4
+

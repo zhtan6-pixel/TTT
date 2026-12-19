@@ -1,0 +1,119 @@
+table CustomerInformationPriceList
+	lineageTag: 1b5092a6-954c-4e52-b99b-e781a70f776d
+	sourceLineageTag: [master].[CustomerInformationPriceList]
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7c72de9c-a27c-440b-9b5e-77a6efa966cb
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 4b2cd042-b657-4871-b79b-a1d5db735710
+		sourceLineageTag: FromDate
+		summarizeBy: none
+		sourceColumn: FromDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ToDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 2e8fd248-88a0-4560-97c3-5aa1c76c2fec
+		sourceLineageTag: ToDate
+		summarizeBy: none
+		sourceColumn: ToDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2f7b803c-9d53-41cc-89db-557dc27efff0
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriceList
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d1bf5c33-d358-4e31-90fe-39a258135502
+		sourceLineageTag: PriceList
+		summarizeBy: none
+		sourceColumn: PriceList
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ef8c9023-69d7-4dd6-bddd-ef7722b44871
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: af6ac39e-ef6b-451f-b3b6-57c8735238f4
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column BottomPrice
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 47009f67-9be0-4703-b8fe-87873bd3c19b
+		sourceLineageTag: BottomPrice
+		summarizeBy: sum
+		sourceColumn: BottomPrice
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNameChi
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c9be817d-fc40-4a3c-bf10-5b8e09a6fce4
+		sourceLineageTag: ItemNameChi
+		summarizeBy: none
+		sourceColumn: ItemNameChi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationPriceList = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationPriceList
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

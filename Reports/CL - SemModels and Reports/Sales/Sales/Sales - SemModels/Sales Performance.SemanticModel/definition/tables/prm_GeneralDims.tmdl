@@ -1,0 +1,58 @@
+table prm_GeneralDims
+	lineageTag: fec4bb1a-072d-4efa-943a-1ae6917c1da6
+
+	column prm_GeneralDims
+		lineageTag: 07f3a4eb-4a8f-4c81-a304-1ccc4d014118
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_GeneralDims Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_GeneralDims Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_GeneralDims Fields'
+		isHidden
+		lineageTag: 4df78b37-53ef-4b98-a982-41135f30dae2
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_GeneralDims Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_GeneralDims Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0cb159b6-9536-4265-94ed-db30e64a1941
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_GeneralDims = calculated
+		mode: import
+		source =
+				{
+				    ("Division", NAMEOF('Customers'[Region]), 0),
+				    ("Customer", NAMEOF('Customers'[CustInfo]), 1),
+				    ("Type", NAMEOF('Customers'[Type]), 2),
+				    ("Market", NAMEOF('Customers'[Market]), 3),
+				    ("Sub-Segment", NAMEOF('Customers'[Sub-Segment]), 4),
+				    ("Banner", NAMEOF('Customers'[Banner]), 5),
+				    ("Sales Team", NAMEOF('SalesHistory'[Sales Manager]), 6),
+				    ("Salesperson", NAMEOF('SalesHistory'[Salesperson]), 7),
+				    ("Item Cat", NAMEOF('Items'[Category]), 8),
+				    ("Item Sub-Cat", NAMEOF('Items'[Sub-Category]), 9),
+				    ("Item Brand", NAMEOF('Items'[Brand]), 10),
+				    ("Item", NAMEOF('Items'[ItemInfo]), 11)
+				}
+
+	annotation PBI_Id = 362da12d1c564ea58186f5a778146688
+

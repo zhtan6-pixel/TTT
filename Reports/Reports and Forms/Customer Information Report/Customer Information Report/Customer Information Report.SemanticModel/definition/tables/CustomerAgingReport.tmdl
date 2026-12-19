@@ -1,0 +1,330 @@
+table CustomerAgingReport
+	lineageTag: f99e1d57-1215-4ea5-9dae-20b14d1d6cf1
+	sourceLineageTag: [master].[CustomerAgingReport]
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1fc28a31-078e-4beb-b901-2b9905165a74
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 34b21e41-e9cc-48e6-bf2e-0f59f8711ede
+		sourceLineageTag: InvAccount
+		summarizeBy: none
+		sourceColumn: InvAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCustomer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3546b49b-0ec6-476b-a836-833cf26e4e09
+		sourceLineageTag: OrderCustomer
+		summarizeBy: none
+		sourceColumn: OrderCustomer
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e2c11ab7-6bbc-4019-83fc-eb50430d9118
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRep
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 548be1f9-2a15-44d1-a5d7-ebb9052b3fa6
+		sourceLineageTag: SalesRep
+		summarizeBy: none
+		sourceColumn: SalesRep
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 83f497c3-9c75-47c4-93e7-4c03656051cb
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b8b01390-b5cb-47c6-a1c9-7f04ea98ffe4
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subsegment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c00d5ea9-7554-4cf4-b27a-9616c2591c7b
+		sourceLineageTag: Subsegment
+		summarizeBy: none
+		sourceColumn: Subsegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymTerm
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 78378ebf-dd5e-4968-a6bb-bdae5d58c345
+		sourceLineageTag: PaymTerm
+		summarizeBy: none
+		sourceColumn: PaymTerm
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditLimit
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 22eb43c6-0ae8-4e15-adfc-5fe62f73a5cd
+		sourceLineageTag: CreditLimit
+		summarizeBy: none
+		sourceColumn: CreditLimit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TransDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: c52d3049-0de2-4aaa-b8e5-4bf691c74448
+		sourceLineageTag: TransDate
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column DaysAging
+		dataType: string
+		sourceProviderType: varchar(11)
+		lineageTag: ff64c362-80d0-4d21-978a-706f2379b747
+		sourceLineageTag: DaysAging
+		summarizeBy: none
+		sourceColumn: DaysAging
+		sortByColumn: DaysAgingOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysAgingOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8aa9a09f-a2aa-42ce-9333-5ce4cb076fbc
+		sourceLineageTag: DaysAgingOrder
+		summarizeBy: sum
+		sourceColumn: DaysAgingOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 5b015855-89d8-4fba-84fe-cb3efb4b0d14
+		sourceLineageTag: DueDate
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column DaysPastDue
+		dataType: string
+		sourceProviderType: varchar(11)
+		lineageTag: 233127cf-4062-440a-813f-4a15756f7161
+		sourceLineageTag: DaysPastDue
+		summarizeBy: none
+		sourceColumn: DaysPastDue
+		sortByColumn: DaysPastDueOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysPastDueOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9e46beff-7999-486b-be04-1f8a66b60df4
+		sourceLineageTag: DaysPastDueOrder
+		summarizeBy: sum
+		sourceColumn: DaysPastDueOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b185412b-4e12-4891-9acf-dbdf4afdc643
+		sourceLineageTag: TransAmt
+		summarizeBy: sum
+		sourceColumn: TransAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column SettleAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 86db4492-1b1d-4447-ac23-09d538ef658b
+		sourceLineageTag: SettleAmt
+		summarizeBy: sum
+		sourceColumn: SettleAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8e13aa57-0dc1-4e50-b76b-7f6ae04324b3
+		sourceLineageTag: OpenAmt
+		summarizeBy: sum
+		sourceColumn: OpenAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ec66a34a-1e68-43e7-8182-0ec92e1e7418
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column Invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d9c9b67e-eb71-4f15-8c83-43dd22dce502
+		sourceLineageTag: Invoice
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4f82fee0-5f73-4e6a-a994-dd8090df302d
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8622b9dc-f73a-4a5a-bc2c-7c303594953a
+		sourceLineageTag: Group
+		summarizeBy: none
+		sourceColumn: Group
+		sortByColumn: GroupOrder
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GroupOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ba6f8afe-00f0-4098-84ba-0c8824fd67b7
+		sourceLineageTag: GroupOrder
+		summarizeBy: sum
+		sourceColumn: GroupOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b47b66e2-531e-4084-8dcf-76b18718333f
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastPaymDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 1dcfb99c-7817-4e2f-83d7-e6bd6a4ee30f
+		sourceLineageTag: LastPaymDate
+		summarizeBy: none
+		sourceColumn: LastPaymDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition CustomerAgingReport = entity
+		mode: directLake
+		source
+			entityName: CustomerAgingReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

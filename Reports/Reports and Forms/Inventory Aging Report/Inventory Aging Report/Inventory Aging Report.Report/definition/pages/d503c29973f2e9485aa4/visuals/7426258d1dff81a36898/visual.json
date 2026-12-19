@@ -1,0 +1,67 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "7426258d1dff81a36898",
+    "position": {
+        "x": 537.7036462373933,
+        "y": 0,
+        "z": 7000,
+        "height": 66.36927851047324,
+        "width": 223.85570209464703,
+        "tabOrder": 7000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                        }
+                                    },
+                                    "Property": "BatchNum"
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.BatchNum",
+                            "nativeQueryRef": "BatchNum",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

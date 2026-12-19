@@ -1,0 +1,64 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+    "name": "ad7511815ef4602de1ad",
+    "position": {
+        "x": 998.9165437241791,
+        "y": 0,
+        "z": 7000,
+        "height": 79.77272727272727,
+        "width": 293.0113636363636,
+        "tabOrder": 7000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "SalespersonMatchStatus"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.SalespersonMatchStatus",
+                            "nativeQueryRef": "SalespersonMatchStatus",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "SalespersonMatchStatus",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

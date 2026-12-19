@@ -1,0 +1,36 @@
+table TopN
+	lineageTag: a265023a-57fe-4e64-b920-16bae7b73089
+
+	measure 'TopN MinValue' =
+			
+			IF(
+			    ISFILTERED('TopN'[TopN Value]),
+			    MIN('TopN'[TopN Value]),
+			    BLANK()
+			)
+		lineageTag: 7a79c009-3801-4980-9ecc-ebac90fd06ef
+
+	measure 'TopN MaxValue' =
+			
+			IF(
+			    ISFILTERED('TopN'[TopN Value]),
+			    MAX('TopN'[TopN Value]),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 4bde6eac-ce39-4077-a387-f37e0fdef5e6
+
+	column 'TopN Value'
+		formatString: 0
+		lineageTag: 7e6298e0-8b74-4e00-841d-f08551499f9c
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TopN = calculated
+		mode: import
+		source = GENERATESERIES(1, 101, 1)
+
+	annotation PBI_Id = 1c19b7f8fe624144bba8452ab93699de
+

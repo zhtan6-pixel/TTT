@@ -1,0 +1,147 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+    "name": "a04752490a6b9fe4dfa8",
+    "position": {
+        "x": 782.4980605120248,
+        "y": 0,
+        "z": 4000,
+        "height": 67.52521334367727,
+        "width": 418.0605120248254,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSalesReportbyTeam"
+                                        }
+                                    },
+                                    "Property": "Searchname"
+                                }
+                            },
+                            "queryRef": "ItemSalesReportbyTeam.Searchname",
+                            "nativeQueryRef": "Item No, Item Name, Searchname",
+                            "active": true,
+                            "displayName": "Item No, Item Name, Searchname"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "selfFilter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "i",
+                                        "Entity": "ItemSalesReportbyTeam",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "Contains": {
+                                                "Left": {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "i"
+                                                            }
+                                                        },
+                                                        "Property": "Searchname"
+                                                    }
+                                                },
+                                                "Right": {
+                                                    "Literal": {
+                                                        "Value": "'100695'"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "Annotations": {
+                                            "PowerBI.MParameterBehavior": 1
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "filter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "i",
+                                        "Entity": "ItemSalesReportbyTeam",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "In": {
+                                                "Expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "i"
+                                                                }
+                                                            },
+                                                            "Property": "Searchname"
+                                                        }
+                                                    }
+                                                ],
+                                                "Values": [
+                                                    [
+                                                        {
+                                                            "Literal": {
+                                                                "Value": "'100695 - COZ PUDDING LYCHEE (20GX8) X 24 (37086)'"
+                                                            }
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

@@ -1,0 +1,290 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+    "themeCollection": {
+        "baseTheme": {
+            "name": "CY25SU11",
+            "reportVersionAtImport": {
+                "visual": "2.4.0",
+                "report": "3.0.0",
+                "page": "2.3.0"
+            },
+            "type": "SharedResources"
+        }
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "b982867d2d37029c084a",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Items"
+                            }
+                        },
+                        "Property": "Category"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "i",
+                            "Entity": "Items",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "i"
+                                                            }
+                                                        },
+                                                        "Property": "Category"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "null"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "31bace9e4355501892da",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "2PrdCalendar"
+                            }
+                        },
+                        "Property": "Key"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "2",
+                            "Entity": "2PrdCalendar",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "2"
+                                                            }
+                                                        },
+                                                        "Property": "Key"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "null"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "42f1e92888b2720bc2c7",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Locations"
+                            }
+                        },
+                        "Property": "Location"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "l",
+                            "Entity": "Locations",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "Contains": {
+                                            "Left": {
+                                                "Column": {
+                                                    "Expression": {
+                                                        "SourceRef": {
+                                                            "Source": "l"
+                                                        }
+                                                    },
+                                                    "Property": "Location"
+                                                }
+                                            },
+                                            "Right": {
+                                                "Literal": {
+                                                    "Value": "'GIT'"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "objects": {
+        "section": [
+            {
+                "properties": {
+                    "verticalAlignment": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Top'"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "outspacePane": [
+            {
+                "properties": {
+                    "expanded": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "false"
+                            }
+                        }
+                    },
+                    "visible": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "false"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "publicCustomVisuals": [
+        "advanceCardE03760C5AB684758B56AA29F9E6C257B"
+    ],
+    "resourcePackages": [
+        {
+            "name": "SharedResources",
+            "type": "SharedResources",
+            "items": [
+                {
+                    "name": "CY25SU11",
+                    "path": "BaseThemes/CY25SU11.json",
+                    "type": "BaseTheme"
+                }
+            ]
+        }
+    ],
+    "settings": {
+        "useStylableVisualContainerHeader": true,
+        "exportDataMode": "AllowSummarized",
+        "defaultDrillFilterOtherVisuals": true,
+        "allowChangeFilterTypes": true,
+        "useEnhancedTooltips": true,
+        "useDefaultAggregateDisplayName": true
+    }
+}

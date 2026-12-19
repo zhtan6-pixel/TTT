@@ -1,0 +1,61 @@
+table prm_TimeIntelligence
+	lineageTag: 11747d82-0496-408c-9b2d-638ed7f076f3
+
+	column prm_TimeIntelligence
+		lineageTag: 8f21f457-7019-448f-9069-56a153ecf320
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_TimeIntelligence Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_TimeIntelligence Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_TimeIntelligence Fields'
+		isHidden
+		lineageTag: 1b92932a-3bb1-4be4-aa07-246b38c9e973
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_TimeIntelligence Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_TimeIntelligence Order'
+		isHidden
+		formatString: 0
+		lineageTag: c22d29c5-fd12-41a2-85f6-6ee2ce1734c1
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimeIntelligence =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_TimeIntelligence'[prm_TimeIntelligence], "Periodically"), "Periodically",
+			    CONTAINSSTRING('prm_TimeIntelligence'[prm_TimeIntelligence], "Weekly"), "Weekly",
+			    BLANK()
+			)
+		lineageTag: a4fa8784-5617-457f-a8be-101af64e7532
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_TimeIntelligence = calculated
+		mode: import
+		source =
+				{
+				    ("Periodically", NAMEOF('SalesByClearanceLocation'[YearPeriod]), 0),
+				    ("Weekly", NAMEOF('SalesByClearanceLocation'[YearPeriodWeek]), 1)
+				}
+
+	annotation PBI_Id = ad7dfcb1068c49baa07bf962b98775f4
+

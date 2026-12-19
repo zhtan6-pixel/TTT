@@ -1,0 +1,66 @@
+table YrPrd_Calendar
+	lineageTag: f840acd9-cd43-445d-8e3e-cf19dd9f230e
+	sourceLineageTag: [datamart].[YrPrd_Calendar]
+
+	column YearPeriod
+		dataType: string
+		sourceProviderType: varchar(7)
+		lineageTag: d3defd23-d990-47d2-80f1-0c3ff23c4db8
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: fe1826ed-f5b4-4eaf-9df8-b81a3c9cf938
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 77860661-d5b3-496a-a633-43fb8770302c
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period Start'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: ab40dedd-c529-4f7b-93d2-00805861ea48
+		sourceLineageTag: Period Start
+		summarizeBy: none
+		sourceColumn: Period Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Period End'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 3be5e321-145c-4aab-92e2-6f1e4d5b578f
+		sourceLineageTag: Period End
+		summarizeBy: none
+		sourceColumn: Period End
+
+		annotation SummarizationSetBy = Automatic
+
+	partition YrPrd_Calendar = entity
+		mode: directLake
+		source
+			entityName: YrPrd_Calendar
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

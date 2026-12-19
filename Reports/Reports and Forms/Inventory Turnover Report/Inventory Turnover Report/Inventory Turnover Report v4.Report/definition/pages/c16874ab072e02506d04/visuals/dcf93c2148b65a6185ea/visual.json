@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "dcf93c2148b65a6185ea",
+    "position": {
+        "x": 313.62359550561797,
+        "y": 0,
+        "z": 5000,
+        "height": 66.18679775280899,
+        "width": 247.43679775280899,
+        "tabOrder": 5000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReport"
+                                        }
+                                    },
+                                    "Property": "Planner"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReport.Planner",
+                            "nativeQueryRef": "Planner",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

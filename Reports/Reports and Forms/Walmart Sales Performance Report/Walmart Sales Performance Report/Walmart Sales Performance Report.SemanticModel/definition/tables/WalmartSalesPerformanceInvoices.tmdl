@@ -1,0 +1,666 @@
+table WalmartSalesPerformanceInvoices
+	lineageTag: 3cb7d85b-9c15-44ad-8a61-fb2630a8619a
+	sourceLineageTag: [master].[WalmartSalesPerformanceInvoices]
+
+	measure '# of SKU' = DISTINCTCOUNT(WalmartSalesPerformanceInvoices[ItemNo])
+		formatString: 0
+		lineageTag: 76445c6a-c217-4ee5-a2e0-82e683042414
+
+		changedProperty = Name
+
+	measure 'Date as of' =
+			
+			CALCULATE (
+			    MAX (WalmartSalesPerformanceInvoices[InvoiceDate] ),
+			    ALL ( WalmartSalesPerformanceInvoices )
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: cb5365dc-09b0-4ac5-a86e-750854ae69a8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Fill Rate' = DIVIDE(SUM(WalmartSalesPerformanceInvoices[QtyShipped]),SUM(WalmartSalesPerformanceInvoices[QtyOrder]),BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 04388056-9040-4f47-ae8d-b85e279e2a70
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'From Date' =
+			
+			MIN (WalmartSalesPerformanceInvoices[InvoiceDate] )
+		formatString: mmm dd
+		lineageTag: f40d59da-c645-4f6b-b4d5-26057c67cff2
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales Amt' =
+			
+			SWITCH (
+			    TRUE(),
+			
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]) && ISINSCOPE(WalmartSalesPerformanceInvoices[InvoiceYear]),SUM(WalmartSalesPerformanceInvoices[Sales]),
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]), [Sales diff],
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[InvoiceYear]), SUM(WalmartSalesPerformanceInvoices[Sales]),[Sales diff]
+			
+			)
+		lineageTag: f2797629-d8bf-428e-9071-7df07118d478
+
+		changedProperty = Name
+
+	measure 'Sales diff' =
+			
+			VAR ThisY = [This year]
+			VAR LastY = [This year]-1
+			VAR QtyThisYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[Sales]),
+			        WalmartSalesPerformanceInvoices[InvoiceYear] = ThisY
+			    )
+			
+			VAR QtyLastYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[Sales]),
+			        WalmartSalesPerformanceInvoices[InvoiceYear] = LastY
+			    )
+			
+			RETURN
+			QtyThisYear - QtyLastYear
+		lineageTag: 6db2f7e6-4510-49dc-a36b-8274a9660105
+
+		changedProperty = Name
+
+	measure 'Sales Qty' =
+			
+			SWITCH (
+			    TRUE(),
+			
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]) && ISINSCOPE(WalmartSalesPerformanceInvoices[InvoiceYear]),SUM(WalmartSalesPerformanceInvoices[QtyShipped]),
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]), [Sales Qty diff],
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[InvoiceYear]), SUM(WalmartSalesPerformanceInvoices[QtyShipped]),[Sales Qty diff]
+			
+			)
+		lineageTag: 49a7591d-005e-432d-a1a3-8a973a98e397
+
+		changedProperty = Name
+
+	measure 'Sales Qty diff' =
+			
+			VAR ThisY = [This year]
+			VAR LastY = [This year]-1
+			VAR QtyThisYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[QtyShipped]),
+			        WalmartSalesPerformanceInvoices[InvoiceYear] = ThisY
+			    )
+			
+			VAR QtyLastYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[QtyShipped]),
+			        WalmartSalesPerformanceInvoices[InvoiceYear] = LastY
+			    )
+			
+			RETURN
+			QtyThisYear - QtyLastYear
+		lineageTag: faf343a8-9646-4f9a-9cde-5bae95473ed6
+
+		changedProperty = Name
+
+	measure 'This year' =
+			
+			CALCULATE(
+			    MAX( WalmartSalesPerformanceInvoices[InvoiceYear] ),
+			    ALL( WalmartSalesPerformanceInvoices )
+			)
+		formatString: 0
+		lineageTag: a8a232a7-4cd2-41eb-b2d5-b0b2243d9810
+
+		changedProperty = Name
+
+	measure 'To Date' =
+			
+			MAX (WalmartSalesPerformanceInvoices[InvoiceDate] )
+		formatString: mmm dd
+		lineageTag: dc05df4d-48ec-41c7-b733-4578c260de21
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'This fiscal year' =
+			
+			CALCULATE(
+			    MAX( WalmartSalesPerformanceInvoices[FiscalYear] ),
+			    ALL( WalmartSalesPerformanceInvoices )
+			)
+		formatString: 0
+		lineageTag: e013bb73-590b-4ff2-acf1-8a9ccee490b2
+
+		changedProperty = Name
+
+	measure 'Sales diff (fiscal)' =
+			
+			VAR ThisY = [This fiscal year]
+			VAR LastY = [This fiscal year]-1
+			VAR QtyThisYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[Sales]),
+			        WalmartSalesPerformanceInvoices[FiscalYear] = ThisY
+			    )
+			
+			VAR QtyLastYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[Sales]),
+			        WalmartSalesPerformanceInvoices[FiscalYear] = LastY
+			    )
+			
+			RETURN
+			QtyThisYear - QtyLastYear
+		lineageTag: f5d3dd00-024e-409e-8658-1dfcdc138e1a
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Qty diff (fiscal)' =
+			
+			VAR ThisY = [This fiscal year]
+			VAR LastY = [This fiscal year]-1
+			VAR QtyThisYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[QtyShipped]),
+			        WalmartSalesPerformanceInvoices[FiscalYear] = ThisY
+			    )
+			
+			VAR QtyLastYear =
+			    CALCULATE(
+			        SUM(WalmartSalesPerformanceInvoices[QtyShipped]),
+			        WalmartSalesPerformanceInvoices[FiscalYear] = LastY
+			    )
+			
+			RETURN
+			QtyThisYear - QtyLastYear
+		lineageTag: 4e3d5bcd-4183-4050-a53a-1297ea5b2788
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amt (fiscal)' =
+			
+			SWITCH (
+			    TRUE(),
+			
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]) && ISINSCOPE(WalmartSalesPerformanceInvoices[FiscalYear]),SUM(WalmartSalesPerformanceInvoices[Sales]),
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]), [Sales diff (fiscal)],
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[FiscalYear]), SUM(WalmartSalesPerformanceInvoices[Sales]),[Sales diff (fiscal)]
+			
+			)
+		formatString: #,0.00
+		lineageTag: f7ee21e3-801d-48e9-b5bf-73f783cfc198
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Sales Qty (fiscal)' =
+			
+			SWITCH (
+			    TRUE(),
+			
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]) && ISINSCOPE(WalmartSalesPerformanceInvoices[FiscalYear]),SUM(WalmartSalesPerformanceInvoices[QtyShipped]),
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[ItemName]), [Sales Qty diff (fiscal)],
+			    ISINSCOPE(WalmartSalesPerformanceInvoices[FiscalYear]), SUM(WalmartSalesPerformanceInvoices[QtyShipped]),[Sales Qty diff (fiscal)]
+			
+			)
+		formatString: #,0.0
+		lineageTag: 4801d67d-23b4-42b6-9f12-9dfe30db8e03
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'To Week' =
+			
+			VAR ThisY = MAX(WalmartSalesPerformanceInvoices[FiscalYear])
+			VAR ThisWk = CALCULATE(MAX(WalmartSalesPerformanceInvoices[FiscalWeek]),WalmartSalesPerformanceInvoices[FiscalYear]=ThisY)
+			
+			RETURN
+			CALCULATE(
+			    MAX(WalmartSalesPerformanceInvoices[WeekDesc]),
+			    ALL(WalmartSalesPerformanceInvoices),
+			    WalmartSalesPerformanceInvoices[FiscalYear] = ThisY,
+			    WalmartSalesPerformanceInvoices[FiscalWeek] = ThisWk
+			)
+		lineageTag: 5883e564-6960-4c82-b904-74debf994393
+
+		changedProperty = Name
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 3672b478-62c9-4645-b5d8-6120fc905739
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+		sortByColumn: RegionOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3bbc74de-5234-424d-8d4c-0aee3dbeee32
+		sourceLineageTag: RegionOrder
+		summarizeBy: sum
+		sourceColumn: RegionOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 60dec065-a01a-41bb-ae59-51708c2e4a11
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 70d52ccb-e5f1-4705-bcdf-dc1ff48bd495
+		sourceLineageTag: SalesType
+		summarizeBy: none
+		sourceColumn: SalesType
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 25eb81b2-89ab-476c-80d6-2c0c8742f986
+		sourceLineageTag: InvoiceNum
+		summarizeBy: none
+		sourceColumn: InvoiceNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrder
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a8f7df09-f41c-430a-b49c-b40ab8682fb9
+		sourceLineageTag: SalesOrder
+		summarizeBy: none
+		sourceColumn: SalesOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 28dfab76-8032-4f10-b82f-0654de9a68bb
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(27)
+		lineageTag: e6f1de50-0eb2-46bc-a29e-a753cb1d9ff6
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c194e132-be04-42cd-9151-3e538b8d1431
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(17)
+		lineageTag: d3017011-a8ab-43c7-b919-82f913a2c21a
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeek
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: eec73b44-e45e-46a5-b31c-1676af298aa5
+		sourceLineageTag: FiscalWeek
+		summarizeBy: none
+		sourceColumn: FiscalWeek
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column WeekDesc
+		dataType: string
+		sourceProviderType: varchar(48)
+		lineageTag: 694b807b-2250-4c35-8bce-a6b4ec07e0f7
+		sourceLineageTag: WeekDesc
+		summarizeBy: none
+		sourceColumn: WeekDesc
+		sortByColumn: WeekStart
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekStart
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 9527c949-792d-4842-a98d-da9cc99590df
+		sourceLineageTag: WeekStart
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 56425ffc-7512-4803-9f47-ce74c1a58b25
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column InvoiceYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 87dcb397-054a-44d8-91a3-0f0fd4b0c940
+		sourceLineageTag: InvoiceYear
+		summarizeBy: none
+		sourceColumn: InvoiceYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column DateOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 59029685-7a46-4bf3-821b-3bb23bd8cc4c
+		sourceLineageTag: DateOrder
+		summarizeBy: sum
+		sourceColumn: DateOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aeeb20ba-0355-4a5e-bdaf-777e98662cec
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9ce13f94-fd54-4a7e-a986-ecbf3bc504b1
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a2a211d1-0066-4709-bb56-fd555093d940
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9cf9f742-683a-43b0-bda0-97ac77662661
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WalmartArticleNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0577853a-7d66-4db7-815a-c06e7f7b03e8
+		sourceLineageTag: WalmartArticleNumber
+		summarizeBy: none
+		sourceColumn: WalmartArticleNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a4606a82-3d5f-4efb-90e4-cc7b70a689b2
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97aefbea-9394-47ec-b183-b04bc8f7ec93
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SearchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f7f47a9f-09d5-44c5-be1a-30df52974462
+		sourceLineageTag: SearchName
+		summarizeBy: none
+		sourceColumn: SearchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyOrder
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d5d8bb82-f54f-4d00-9a1c-d5ce2d81dcd4
+		sourceLineageTag: QtyOrder
+		summarizeBy: sum
+		sourceColumn: QtyOrder
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyShipped
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f2018382-ff55-4908-98ba-3dc689078f8f
+		sourceLineageTag: QtyShipped
+		summarizeBy: sum
+		sourceColumn: QtyShipped
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyBO
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5418b817-61e1-4a50-a847-6677d9fd6917
+		sourceLineageTag: QtyBO
+		summarizeBy: sum
+		sourceColumn: QtyBO
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesLoss
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b20db060-386c-4601-8761-eebc216ebc46
+		sourceLineageTag: SalesLoss
+		summarizeBy: sum
+		sourceColumn: SalesLoss
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b8ecb20c-a140-4a41-a09e-5d3ea58d2b54
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 81e8c994-b681-4558-b2f5-94a1837174d4
+		sourceLineageTag: Sales
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1b9863b1-716b-4688-b16b-ded15cb75565
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Margin
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: acc7e3a2-162f-45a4-99e8-a863cd7ae52e
+		sourceLineageTag: Margin
+		summarizeBy: sum
+		sourceColumn: Margin
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9e659b4f-e07c-4008-aeac-910a8c336c70
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2fcd6ae8-fbfb-41c2-b69d-77c022f3c181
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CustomerRef
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 861a1fc5-e417-460a-8d16-590d09686d17
+		sourceLineageTag: CustomerRef
+		summarizeBy: none
+		sourceColumn: CustomerRef
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WalmartSalesPerformanceInvoices = entity
+		mode: directLake
+		source
+			entityName: WalmartSalesPerformanceInvoices
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

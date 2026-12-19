@@ -1,0 +1,33 @@
+table StorageCond
+	lineageTag: 372b0ad0-4682-49d3-add9-83d243d0eb34
+	sourceLineageTag: [datamart].[StorageCond]
+
+	column StorageCondCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5403ea46-8705-461b-908a-28691cd8f941
+		sourceLineageTag: StorageCondCode
+		summarizeBy: none
+		sourceColumn: StorageCondCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storage Cond'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 94f87dc8-2306-4ee2-883a-18d4bb32e232
+		sourceLineageTag: Storage Cond
+		summarizeBy: none
+		sourceColumn: Storage Cond
+
+		annotation SummarizationSetBy = Automatic
+
+	partition StorageCond = entity
+		mode: directLake
+		source
+			entityName: StorageCond
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,54 @@
+table Measures_ActvsBud
+	lineageTag: 4bcd7ee1-9ed4-4d0a-a68d-1c5b5edf2b92
+
+	measure 'NetSales ACH.$' = [CY Net Sales] - [Budget NetSales]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7530d743-b9b6-43b3-bf41-f766a4de5af6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetSales ACH.%' = ```
+			
+			IF( 
+			    [CY Net Sales] <> BLANK(), 
+			    DIVIDE( [CY Net Sales], [Budget NetSales], BLANK())
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c4468c49-a437-4a98-8f00-20338f81d70f
+
+	measure 'NetProfit ACH.$' = [CY Net Profit] - [Budget NetProfit]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 73edd498-32ed-41c5-9429-e330f9f91d95
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetProfit ACH.%' = ```
+			
+			IF( 
+			    [CY Net Profit] <> BLANK(), 
+			    DIVIDE( [CY Net Profit], [Budget NetProfit], BLANK())
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ff8eebe2-52e7-46d8-a225-a759a04d1185
+
+	measure 'NetMargin% Target' = [CY Net Margin%] - [Budget NetMargin%]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 759c3c5e-1002-4291-b861-e0d99bd69b5e
+
+	column Value
+		formatString: 0
+		lineageTag: 34e30c5d-c67d-4bb5-a04a-dc4e1a6aba44
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_ActvsBud = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 4cb1516ec2154cef9aeaf6c8baaae831
+

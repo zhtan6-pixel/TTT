@@ -1,0 +1,263 @@
+table MeasuresTable
+	lineageTag: 590c68ac-d181-47ed-a134-c91a2752e47f
+
+	measure 'PO Number' =
+			
+			VAR SelectedValue = SELECTEDVALUE('PurchAddCost'[PO Number])
+			
+			RETURN
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    SelectedValue,
+			    "---"
+			)
+		lineageTag: 27fe127b-3567-41a3-b34d-fbc0c8baf449
+
+	measure 'Vend Number' =
+			
+			VAR SelectedValue = SELECTEDVALUE('PurchAddCost'[Vendor])
+			
+			RETURN
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    SelectedValue,
+			    "---"
+			)
+		lineageTag: 228ad6e8-7657-4bc9-b93d-82875b881eb6
+
+	measure 'Vend Name' =
+			
+			VAR SelectedValue = SELECTEDVALUE('PurchAddCost'[Vendname])
+			
+			RETURN
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    SelectedValue,
+			    "---"
+			)
+		lineageTag: 85bd92c8-1713-4997-afba-0dc7d276d910
+
+	measure 'PO Amount' =
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    MAX('PurchAddCost'[PO Amount]) ,
+			    "---"
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 385fc497-e366-414f-86e6-83cdf11a0ee8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'PO Currency' =
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    MAX('PurchAddCost'[Currency]) ,
+			    "---"
+			)
+		lineageTag: ed4cf315-b51b-42c1-8178-9051e35e9b8d
+
+	measure 'PO DelvTerm' =
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    MAX('PurchAddCost'[Delivery Term]) ,
+			    "---"
+			)
+		lineageTag: 1921d123-b521-4f20-a80e-a1e190f34fc7
+
+	measure 'Ocean Freight' = ```
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    CALCULATE( 
+			        SELECTEDVALUE('PurchAddCost'[Cost Type]), 
+			        FILTER('PurchAddCost','PurchAddCost'[Cost Type] = "OCEAN FRT")
+			    ),
+			    "---"
+			)
+			```
+		lineageTag: d13bde09-a4da-413e-b5b3-f1c666d241c6
+
+	measure 'Inland Freight' = ```
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    CALCULATE( 
+			        SELECTEDVALUE('PurchAddCost'[Cost Type]), 
+			        FILTER('PurchAddCost','PurchAddCost'[Cost Type] = "INLAND FRT")
+			    ),
+			    "---"
+			)
+			```
+		lineageTag: 7abb331b-4708-4c46-b4f4-38a6442c38ac
+
+	measure 'OceanFRT Value' = ```
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    CALCULATE( 
+			        MAX('PurchAddCost'[Cost Value]), 
+			        FILTER('PurchAddCost','PurchAddCost'[Cost Type] = "OCEAN FRT")
+			    ),
+			    "---"
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f6ccada8-32e2-4c2f-8363-c2208645bf55
+
+	measure 'InlandFRT Value' = ```
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    CALCULATE( 
+			        MAX('PurchAddCost'[Cost Value]), 
+			        FILTER('PurchAddCost','PurchAddCost'[Cost Type] = "INLAND FRT")
+			    ),
+			    "---"
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2c2e7e3c-05ba-4b84-930d-d612a1346b66
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'InlandFRT Currency' = ```
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    CALCULATE( 
+			        SELECTEDVALUE('PurchAddCost'[Currency]), 
+			        FILTER('PurchAddCost','PurchAddCost'[Cost Type] = "INLAND FRT")
+			    ),
+			    "---"
+			)
+			```
+		lineageTag: 9393fd77-c98d-4060-9938-c9b9965b366d
+
+	measure 'OceanFRT Currency' = ```
+			
+			
+			IF(
+			    ISFILTERED('PurchAddCost'[PO Number]),
+			    CALCULATE( 
+			        SELECTEDVALUE('PurchAddCost'[Currency]), 
+			        FILTER('PurchAddCost','PurchAddCost'[Cost Type] = "OCEAN FRT")
+			    ),
+			    "---"
+			)
+			```
+		lineageTag: e42a100b-2dfe-4f94-b1ab-d76e39ede4e5
+
+	measure 'OceanFRT Value - CAD' =
+			
+			var SelectedMeasure = [OceanFRT Value]
+			var Currency = [OceanFRT Currency]
+			
+			return
+			IF(
+			    Currency = "CAD",
+			    SelectedMeasure,
+			    IF(
+			        ISBLANK(SELECTEDVALUE('ExchangeRate_FRT'[ExchangeRate_FRT])),
+			        "--",
+			        SelectedMeasure * SELECTEDVALUE('ExchangeRate_FRT'[ExchangeRate_FRT])
+			    )
+			)
+		formatString: 0
+		lineageTag: cf2b1115-cd7e-4bdb-82d3-499066564b08
+
+	measure 'InlandFRT Value - CAD' =
+			
+			var SelectedMeasure = [InlandFRT Value]
+			var Currency = [InlandFRT Currency]
+			
+			return
+			IF(
+			    Currency = "CAD",
+			    SelectedMeasure,
+			    IF(
+			        ISBLANK(SELECTEDVALUE('ExchangeRate_FRT'[ExchangeRate_FRT])),
+			        "--",
+			        SelectedMeasure * SELECTEDVALUE('ExchangeRate_FRT'[ExchangeRate_FRT])
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a8a7770a-6919-44b9-82d6-975f2f7714ee
+
+	measure 'OceanFRT Insurance' = ```
+			
+			VAR POAmount = [PO Amount]
+			VAR InsuranceRate = [Insurance Rate]
+			VAR ExchRatePO = SELECTEDVALUE('ExchangeRate_PO'[ExchangeRate_PO])
+			VAR SelectedMeasure = [OceanFRT Value - CAD]
+			
+			
+			VAR HasInlandFRT = NOT ISBLANK(SelectedMeasure) && SelectedMeasure <> 0
+			VAR HasInputs =
+			    NOT ISBLANK(POAmount) &&
+			    NOT ISBLANK(InsuranceRate) &&
+			    NOT ISBLANK(ExchRatePO)
+			
+			RETURN
+			IF(
+			    HasInlandFRT && HasInputs,
+			    ((POAmount * ExchRatePO) + SelectedMeasure) * 1.1 * InsuranceRate,
+			    "--" 
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b599664f-1bdc-4d39-9145-49c6d39cf2c7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'InlandFRT Insurance' = ```
+			
+			VAR POAmount = [PO Amount]
+			VAR InsuranceRate = [Insurance Rate]
+			VAR ExchRatePO = SELECTEDVALUE('ExchangeRate_PO'[ExchangeRate_PO])
+			VAR SelectedMeasure = [InlandFRT Value - CAD]
+			
+			
+			VAR HasInlandFRT = NOT ISBLANK(SelectedMeasure) && SelectedMeasure <> 0
+			VAR HasInputs =
+			    NOT ISBLANK(POAmount) &&
+			    NOT ISBLANK(InsuranceRate) &&
+			    NOT ISBLANK(ExchRatePO)
+			
+			RETURN
+			IF(
+			    HasInlandFRT && HasInputs,
+			    ((POAmount * ExchRatePO) + SelectedMeasure) * 1.1 * InsuranceRate,
+			    "--" 
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 13335b80-b1db-46ed-ba59-53f3f854ff49
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Insurance Rate' = ```
+			SELECTEDVALUE('InsuranceRate'[InsuranceRate])
+			
+			```
+		formatString: #,0.0000%;-#,0.0000%;#,0.0000%
+		lineageTag: bedb8abb-4927-4c5a-a043-9d65ca1940bb
+
+	column Value
+		formatString: 0
+		lineageTag: 8801e182-0931-4037-ad13-271bd9634458
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MeasuresTable = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 02b539b903ea4a31acd7c1c886ddd5ab
+

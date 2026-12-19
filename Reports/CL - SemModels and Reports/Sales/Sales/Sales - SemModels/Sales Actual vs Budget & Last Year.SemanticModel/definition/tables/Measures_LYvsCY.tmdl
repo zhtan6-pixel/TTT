@@ -1,0 +1,134 @@
+table Measures_LYvsCY
+	lineageTag: 7ee3b98f-9c4c-4d82-9972-8ea66a3b04f5
+
+	measure 'NetSales GRW.$' =
+			
+			VAR CY_Value = [CY Net Sales]
+			VAR LY_Value = [LY Net Sales]
+			
+			RETURN CY_Value - LY_Value
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0fca2f89-fce3-46e4-8a04-96ffbdac712a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetProfit GRW.$' =
+			
+			VAR CY_Value = [CY Net Profit]
+			VAR LY_Value = [LY Net Profit]
+			
+			RETURN CY_Value - LY_Value
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 261f06bf-b4f2-4972-a69b-4ff6d173d1c7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetMargin% VAR' =
+			
+			VAR CY_Value = [CY Net Margin%]
+			VAR LY_Value = [LY Net Margin%]
+			
+			RETURN CY_Value - LY_Value
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 742ba0cf-0f65-4a60-a012-04f108a1e1f0
+
+	measure 'NetSales GRW.%' = ```
+			
+			VAR CY_Value = [CY Net Sales]
+			VAR LY_Value = [LY Net Sales]
+			VAR Calc =     
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value > 0, 1,
+			        LY_Value = 0 && CY_Value < 0, -1,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        (
+			            LY_Value < 0 && CY_Value > 0) || 
+			            (LY_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			    )
+			
+			RETURN Calc
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0882ff99-2d23-4757-ad4a-ad7ad2d51ccf
+
+	measure NetSalesGRW%_Arrow =
+			
+			var uparrow = UNICHAR(129129)
+			var downarrow = UNICHAR(129131)
+			var SalesGrwArrow = [NetSales GRW.%]
+			
+			return
+			IF( SalesGrwArrow < 0,
+			FORMAT(SalesGrwArrow , "0.#0%") & " " & downarrow,
+			FORMAT(SalesGrwArrow , "0.#0%") & " " & uparrow)
+		lineageTag: aecccf3f-4eec-4432-b92e-2240de7a77cd
+
+	measure 'NetProfit GRW.%' = ```
+			
+			VAR CY_Value = [CY Net Profit]
+			VAR LY_Value = [LY Net Profit]
+			VAR Calc =     
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value > 0, 1,
+			        LY_Value = 0 && CY_Value < 0, -1,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        (
+			            LY_Value < 0 && CY_Value > 0) || 
+			            (LY_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			    )
+			
+			RETURN Calc
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6899f364-34d8-41b1-a410-a2d7c431a1f3
+
+	measure 'QuantitySold VAR' =
+			
+			VAR CY_Value = [CY Quantity Sold]
+			VAR LY_Value = [LY Quantity Sold]
+			
+			RETURN CY_Value - LY_Value
+		formatString: #,0.00
+		lineageTag: 84eb4b7a-3def-40e5-b032-3a32f6f31ae3
+
+	measure 'CustomerCount VAR' =
+			
+			VAR CY_Value = [CY Customer Count]
+			VAR LY_Value = [LY Customer Count]
+			
+			RETURN CY_Value - LY_Value
+		formatString: #,0
+		lineageTag: a721af3d-9c48-4c9c-8f98-5e080d9073f0
+
+	measure 'Sku VAR' =
+			
+			VAR CY_Value = [CY Sku]
+			VAR LY_Value = [LY Sku]
+			
+			RETURN CY_Value - LY_Value
+		formatString: #,0
+		lineageTag: f390c010-a8ed-43e1-87bf-35b341e674eb
+
+	column Value
+		formatString: 0
+		lineageTag: 00127a3e-4e99-4607-aa5d-3d6d3d655f33
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_LYvsCY = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = fb278debcbbf451a9f2138c1798008eb
+

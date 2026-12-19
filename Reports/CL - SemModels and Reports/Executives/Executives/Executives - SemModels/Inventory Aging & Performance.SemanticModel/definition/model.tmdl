@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DatabaseQuery"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","CalcGroup"]
+
+ref table Items
+ref table Locations
+ref table Site
+ref table Measures_General
+ref table prm_Metrics
+ref table Metrics_Tbl
+ref table Dims_Tbl
+ref table Exp_Tbl
+ref table CFApply_Tbl
+ref table InventoryAgingByBatch
+ref table 2PrdCalendar
+ref table InventoryPerformance
+ref table prm_Dims
+

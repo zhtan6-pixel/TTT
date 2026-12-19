@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "220f46b25eb410404c45",
+    "position": {
+        "x": 958.4763212079615,
+        "y": 0,
+        "z": 1000,
+        "height": 70.00686341798215,
+        "width": 178.1056966369252,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerAgingReportPeriodic"
+                                        }
+                                    },
+                                    "Property": "DaysAging"
+                                }
+                            },
+                            "queryRef": "CustomerAgingReportPeriodic.DaysAging",
+                            "nativeQueryRef": "DaysAging",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

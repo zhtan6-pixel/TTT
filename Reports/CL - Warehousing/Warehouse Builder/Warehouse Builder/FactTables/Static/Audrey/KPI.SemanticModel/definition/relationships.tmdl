@@ -1,0 +1,137 @@
+relationship e456833d-38ec-84f8-74f2-38162eef4273
+	fromColumn: kpiDimDate.FiscalPeriodKey
+	toColumn: DimFiscalPeriod.FiscalPeriodKey
+
+relationship a73c32af-4e4e-6830-09c3-2dfb9e15890b
+	fromColumn: kpiFactSalesInvoiceLine.ItemID
+	toColumn: kpiDimItem.ItemID
+
+relationship 032b5936-f53f-5739-4369-10d9f61d6689
+	fromColumn: kpiFactSalesBatchAllocation.ItemID
+	toColumn: kpiDimItem.ItemID
+
+relationship 3025fa6c-0c83-2533-7aef-7cb912476394
+	fromColumn: products_order_setting_hist.itemnumber
+	toColumn: kpiDimItem.ItemID
+
+relationship 00476929-5abf-5adb-4908-423cf4731fc3
+	fromColumn: kpiFactSalesInvoiceLine.InvoiceDate
+	toColumn: kpiDimDate.CalendarDate
+
+relationship 69915ee3-e1a6-9bd1-b51c-0686157e3f0d
+	fromColumn: kpiFactSalesBatchAllocation.InvoiceDate
+	toColumn: kpiDimDate.CalendarDate
+
+relationship 19b9b260-a822-9fc7-55ed-33e15110c5ed
+	fromColumn: kpiFactSalesInvoiceLine.Salesperson
+	toColumn: kpidimsalesperson.name
+
+relationship 4fa86167-5334-0661-8dcb-0a27b76107ab
+	fromColumn: kpiFactSalesBatchAllocation.SiteID
+	toColumn: Sites.Site
+
+relationship 27c61e3b-fafb-8af7-00bd-8f5259793659
+	fromColumn: products_order_setting_hist.site
+	toColumn: Sites.Site
+
+relationship d8c703b4-d164-4858-e726-fe781019029d
+	fromColumn: kpiFactSalesBatchAllocation.BatchKey
+	toColumn: kpiDimBatch.BatchKey
+
+relationship 22b9a55d-455b-6a44-872c-dbf434c3710d
+	fromColumn: kpiSalesIncentiveBySalesRep.SalespersonID
+	toColumn: kpidimsalesperson.name
+
+relationship f9787527-8d18-03fe-299d-8ee2aeb454e8
+	fromColumn: kpiSalesIncentiveBySalesRep.InvoiceDate
+	toColumn: kpiDimDate.CalendarDate
+
+relationship 054ca8c1-d943-7d47-97aa-847f9167b23c
+	fromColumn: kpiFactLandedCost.BatchKey
+	toColumn: kpiDimBatch.BatchKey
+
+relationship c4391d70-e8da-979c-ae75-21d4dcf00ffd
+	fromColumn: kpiFactInventoryBatchAllocation.BatchKey
+	toColumn: kpiDimBatch.BatchKey
+
+relationship 3917ed6e-ea57-4994-08d6-daa7e584aa9e
+	fromColumn: kpiFactPOLine.BatchKey
+	toColumn: kpiDimBatch.BatchKey
+
+relationship c0f85aed-7d3c-9615-0150-16202cd59824
+	fromColumn: kpiFactSalesBudget.FiscalPeriodKey
+	toColumn: DimFiscalPeriod.FiscalPeriodKey
+
+relationship 8a224b84-62f6-74e9-dcd1-cdd9c48bc28b
+	fromColumn: kpiFactSalesBudget.Salesperson
+	toColumn: kpidimsalesperson.name
+
+relationship aabbd4e2-55f6-1cdf-0740-4985e4f5e5ec
+	fromColumn: kpiFactLandedCost.PONumber
+	toColumn: kpiDimPO.PONumber
+
+relationship ec522237-2e72-5456-62b0-9bb70dce3d07
+	fromColumn: kpiFactPOLine.PONumber
+	toColumn: kpiDimPO.PONumber
+
+relationship d2915a1f-d711-d144-a732-d486c50279fc
+	fromColumn: kpiFactSalesCostAttribution.InvoiceDate
+	toColumn: kpiDimDate.CalendarDate
+
+relationship a520965e-0a68-864f-cb55-752329026aae
+	fromColumn: kpiSalesIncentiveBySalesRep.ItemID
+	toColumn: kpiDimItem.ItemID
+
+relationship ae09dc4a-491f-b4e6-7a51-603726cb356e
+	fromColumn: kpiFactPOLine.ItemID
+	toColumn: kpiDimItem.ItemID
+
+relationship fa8debb3-96ed-1d6b-6160-12d9421a8c84
+	fromColumn: kpiFactLandedCost.ItemID
+	toColumn: kpiDimItem.ItemID
+
+relationship 1f01d54c-03ab-1fab-bd42-ec4e33b2b2c7
+	fromColumn: kpiFactSalesCostAttribution.ItemID
+	toColumn: kpiDimItem.ItemID
+
+relationship 87fb0c90-63fc-c786-493f-8835403045dc
+	fromColumn: kpiFactSalesCostAttribution.BatchKey
+	toColumn: kpiDimBatch.BatchKey
+
+relationship ab180efe-2340-50b5-f85d-f53cbfc4989e
+	fromColumn: kpiFactSalesCostAttribution.SiteID
+	toColumn: Sites.Site
+
+relationship 0da89450-ce0b-8b51-c28d-86e84b7c8840
+	fromColumn: kpiFactSalesCostAttribution.OriginalPO
+	toColumn: kpiDimPO.PONumber
+
+relationship a69279e0-d6bf-852e-3c4a-09979d8ef1f3
+	fromColumn: kpiFactSalesCostAttribution.Salesperson
+	toColumn: kpidimsalesperson.name
+
+relationship d2fff1d7-de5d-4566-3cb9-229069f9486e
+	fromColumn: kpiDimPO.Requester
+	toColumn: kpidimbuyer.buyer
+
+relationship ae5602f2-6750-87ca-f056-2c2dded5a1be
+	fromColumn: kpiFactSalesInvoiceLine.SalesOrder
+	toColumn: kpiDimSalesOrder.SalesOrder
+
+relationship 4cb7f5f3-c980-e344-ebf0-8e0e597e7c65
+	fromColumn: kpiSalesIncentiveBySalesRep.SalesOrder
+	toColumn: kpiDimSalesOrder.SalesOrder
+
+relationship 5db38dcc-eada-4f0b-5b0b-927f1cd2e88d
+	fromColumn: kpiFactSalesInvoiceLine.CustomerAccount
+	toColumn: Customers.'Customer Account'
+
+relationship 6997cccb-9fdf-56ed-00d9-0f63a90061c6
+	fromColumn: kpiFactNewSKU.FirstPONumber
+	toColumn: kpiDimPO.PONumber
+
+relationship 6e922068-715b-b047-85ad-90324071c59c
+	isActive: false
+	fromColumn: kpiFactNewSKU.ItemID
+	toColumn: kpiDimItem.ItemID
+

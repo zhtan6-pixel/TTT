@@ -1,0 +1,150 @@
+table products_order_setting
+	lineageTag: f08252c8-a10d-4598-b891-82e95d415f0d
+	sourceLineageTag: [master].[products_order_setting]
+
+	measure 'Bottom Price' =
+			
+			CALCULATE(
+			    MAX('products_order_setting'[bottomprice]),
+			    TREATAS(
+			        SUMMARIZE(SalesInvoiceDetails, SalesInvoiceDetails[Item], SalesInvoiceDetails[Site]),
+			        'products_order_setting'[itemnumber],
+			        'products_order_setting'[site]
+			    )
+			)
+		lineageTag: 9d5bcafb-29b8-4f07-9f2e-9799a13c1b0c
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column itemnumber
+		dataType: string
+		lineageTag: 5f726037-daf6-4b24-aa72-c0ebfde03e3e
+		sourceLineageTag: itemnumber
+		summarizeBy: none
+		sourceColumn: itemnumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column site
+		dataType: string
+		lineageTag: ad5068c6-58a7-43aa-abe8-1b1b7eb458ce
+		sourceLineageTag: site
+		summarizeBy: none
+		sourceColumn: site
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 38269e5d-4d2f-40b6-b906-2c1bc2e806f1
+		sourceLineageTag: rank
+		summarizeBy: sum
+		sourceColumn: rank
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchasestopped
+		dataType: int64
+		formatString: 0
+		lineageTag: f2656c17-ebd4-4455-9085-d24fc2331828
+		sourceLineageTag: purchasestopped
+		summarizeBy: sum
+		sourceColumn: purchasestopped
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchleadtime
+		dataType: int64
+		formatString: 0
+		lineageTag: ebcf0ffc-cb96-4116-8afc-bc70933cecc7
+		sourceLineageTag: purchleadtime
+		summarizeBy: sum
+		sourceColumn: purchleadtime
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesstopped
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fcc1812-ab82-4579-b491-81edf3bfb3f2
+		sourceLineageTag: salesstopped
+		summarizeBy: sum
+		sourceColumn: salesstopped
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column bottomprice
+		dataType: double
+		isHidden
+		lineageTag: 5b25ddb8-04d4-4274-bf35-18e77dec4ef5
+		sourceLineageTag: bottomprice
+		summarizeBy: sum
+		sourceColumn: bottomprice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recid
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d6e97d0-f4cd-483c-9fb5-edcfc6572bd6
+		sourceLineageTag: recid
+		summarizeBy: sum
+		sourceColumn: recid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 61244d43-2e8e-4f24-86c9-adb4904ad821
+		sourceLineageTag: modifiedon
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column replenisher
+		dataType: string
+		lineageTag: 116d521e-8697-4436-b250-b4b66b200526
+		sourceLineageTag: replenisher
+		summarizeBy: none
+		sourceColumn: replenisher
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products_order_setting = entity
+		mode: directLake
+		source
+			entityName: products_order_setting
+			schemaName: master
+			expressionSource: 'DirectLake - LH_CSF_D365_Insights'
+
+	changedProperty = IsHidden
+

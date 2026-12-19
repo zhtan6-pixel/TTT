@@ -1,0 +1,26 @@
+table Site
+	lineageTag: 43487876-f810-4fb7-bb60-abebb6b49b07
+
+	column Site
+		lineageTag: 5dc9911e-7f5a-448f-b2c2-36685fe0e341
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Site]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Site = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Site", STRING,
+				    {
+				        { "AB"},
+				        { "BC"},
+				        { "ON"}
+				    }
+				)
+
+	annotation PBI_Id = 71869fb040704864a59d3621571dee62
+

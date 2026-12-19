@@ -1,0 +1,94 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "6de11412b971dcbea021",
+    "position": {
+        "x": 70.56818181818181,
+        "y": 740.965909090909,
+        "z": 5000,
+        "height": 317.55681818181813,
+        "width": 1078.465909090909,
+        "tabOrder": 5000
+    },
+    "visual": {
+        "visualType": "clusteredColumnChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimDate"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriodKey"
+                                }
+                            },
+                            "queryRef": "kpiDimDate.FiscalPeriodKey",
+                            "nativeQueryRef": "FiscalPeriodKey",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Incentive Revenue by Rep"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Incentive Revenue by Rep",
+                            "nativeQueryRef": "Sales Incentive Revenue by Rep"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesBudget"
+                                                }
+                                            },
+                                            "Property": "Budget Sales"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesBudget.Budget Sales)",
+                            "nativeQueryRef": "Sum of Budget Sales"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiSalesIncentiveBySalesRep"
+                                    }
+                                },
+                                "Property": "Sales Incentive Revenue by Rep"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

@@ -1,0 +1,60 @@
+{
+    "config": "{\"version\":\"5.72\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY26SU04\",\"type\":2,\"version\":{\"visual\":\"2.8.0\",\"report\":\"3.2.0\",\"page\":\"2.3.1\"}}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+    "layoutOptimization": 0,
+    "resourcePackages": [
+        {
+            "resourcePackage": {
+                "disabled": false,
+                "items": [
+                    {
+                        "name": "CY26SU04",
+                        "path": "BaseThemes/CY26SU04.json",
+                        "type": 202
+                    }
+                ],
+                "name": "SharedResources",
+                "type": 2
+            }
+        }
+    ],
+    "sections": [
+        {
+            "config": "{}",
+            "displayName": "Quaterly Reject Delivery",
+            "displayOption": 1,
+            "filters": "[]",
+            "height": 720.0,
+            "name": "8c1308ef62337803dc04",
+            "visualContainers": [
+                {
+                    "config": "{\"name\":\"22331f7606ea350808ed\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":1000,\"width\":196.61753297129556,\"height\":63.55314197051978,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"QuarterlyRejectDeliveryReport.FiscalQuarter\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"QuarterlyRejectDeliveryReport\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"FiscalQuarter\"},\"Name\":\"QuarterlyRejectDeliveryReport.FiscalQuarter\",\"NativeReferenceName\":\"FiscalQuarter\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"FiscalQuarter\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"selection\":[{\"properties\":{\"strictSingleSelect\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"QuarterlyRejectDeliveryReport\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"FiscalQuarter\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'2026-Q2'\"}}]]}}}]}}}}]}}}",
+                    "filters": "[]",
+                    "height": 63.55,
+                    "width": 196.62,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 1000.0
+                },
+                {
+                    "config": "{\"name\":\"635761a9968d500c7e86\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":63.55314197051978,\"z\":0,\"width\":1280,\"height\":656.3847944142746,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"QuarterlyRejectDeliveryReport.FiscalQuarter\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.CompanySite\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.AccountNumber\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.PickerID\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.PickerName\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.DriverName\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.DeliveryDate\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.OrderNumber\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.SKU\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.ItemDesc\"},{\"queryRef\":\"Sum(QuarterlyRejectDeliveryReport.Quantity)\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.UnitOfMeasure\"},{\"queryRef\":\"Sum(QuarterlyRejectDeliveryReport.RejectQuantity)\"},{\"queryRef\":\"QuarterlyRejectDeliveryReport.ItemRejectReason\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"QuarterlyRejectDeliveryReport\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"FiscalQuarter\"},\"Name\":\"QuarterlyRejectDeliveryReport.FiscalQuarter\",\"NativeReferenceName\":\"FiscalQuarter\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"CompanySite\"},\"Name\":\"QuarterlyRejectDeliveryReport.CompanySite\",\"NativeReferenceName\":\"CompanySite\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"AccountNumber\"},\"Name\":\"QuarterlyRejectDeliveryReport.AccountNumber\",\"NativeReferenceName\":\"AccountNumber\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"PickerID\"},\"Name\":\"QuarterlyRejectDeliveryReport.PickerID\",\"NativeReferenceName\":\"PickerID\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"PickerName\"},\"Name\":\"QuarterlyRejectDeliveryReport.PickerName\",\"NativeReferenceName\":\"PickerName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"DriverName\"},\"Name\":\"QuarterlyRejectDeliveryReport.DriverName\",\"NativeReferenceName\":\"DriverName\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"DeliveryDate\"},\"Name\":\"QuarterlyRejectDeliveryReport.DeliveryDate\",\"NativeReferenceName\":\"DeliveryDate\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"OrderNumber\"},\"Name\":\"QuarterlyRejectDeliveryReport.OrderNumber\",\"NativeReferenceName\":\"OrderNumber\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"SKU\"},\"Name\":\"QuarterlyRejectDeliveryReport.SKU\",\"NativeReferenceName\":\"SKU\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"ItemDesc\"},\"Name\":\"QuarterlyRejectDeliveryReport.ItemDesc\",\"NativeReferenceName\":\"ItemDesc\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"Quantity\"},\"Name\":\"Sum(QuarterlyRejectDeliveryReport.Quantity)\",\"NativeReferenceName\":\"Quantity\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"UnitOfMeasure\"},\"Name\":\"QuarterlyRejectDeliveryReport.UnitOfMeasure\",\"NativeReferenceName\":\"UnitOfMeasure\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"RejectQuantity\"},\"Name\":\"Sum(QuarterlyRejectDeliveryReport.RejectQuantity)\",\"NativeReferenceName\":\"RejectQuantity\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"ItemRejectReason\"},\"Name\":\"QuarterlyRejectDeliveryReport.ItemRejectReason\",\"NativeReferenceName\":\"ItemRejectReason\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.1}}}}},\"outlineStyle\":{\"expr\":{\"Literal\":{\"Value\":\"15D\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'BoldHeader'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 656.38,
+                    "width": 1280.0,
+                    "x": 0.0,
+                    "y": 63.55,
+                    "z": 0.0
+                },
+                {
+                    "config": "{\"name\":\"e2da23b79315554234de\",\"layouts\":[{\"id\":0,\"position\":{\"x\":196.61753297129556,\"y\":0,\"z\":2000,\"width\":235.34522885958106,\"height\":63.55314197051978,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Min(QuarterlyRejectDeliveryReport.QuarterDesc)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"QuarterlyRejectDeliveryReport\",\"Type\":0}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"QuarterDesc\"}},\"Function\":3},\"Name\":\"Min(QuarterlyRejectDeliveryReport.QuarterDesc)\",\"NativeReferenceName\":\"First QuarterDesc\"}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"labels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"18D\"}}},\"color\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Date range'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"14D\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 63.55,
+                    "width": 235.35,
+                    "x": 196.62,
+                    "y": 0.0,
+                    "z": 2000.0
+                }
+            ],
+            "width": 1280.0
+        }
+    ]
+}

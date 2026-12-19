@@ -1,0 +1,11 @@
+role 'Eric Yuen'
+	modelPermission: read
+
+	tablePermission QuarterlySalesBonus_Managers = RIGHT([Team], 2) = "AM" || RIGHT ([Team], 2) = "MM" || [Team] = "Retails"
+
+	tablePermission QuarterlySalesBonus_Salesperson = RIGHT([Team], 2) = "AM" || RIGHT ([Team], 2) = "MM" || [Team] = "Retails"
+
+	tablePermission QuarterlySalesBonus_ClearancePerformance = RIGHT([Team], 2) = "AM" || RIGHT ([Team], 2) = "MM"
+
+	annotation PBI_Id = baf087e5cbf54e7089054534e39329f6
+

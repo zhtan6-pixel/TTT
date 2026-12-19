@@ -1,0 +1,107 @@
+table Measure_General
+	lineageTag: a72843ab-2d34-4fa1-a4ca-0b11ab904cae
+
+	measure 'PrevMonthEnd (InventValue)' = SUMX('AvgUnitCostAudit', 'AvgUnitCostAudit'[PrevMonthEnd Record])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4fd515c5-df92-49b4-82ce-4f373b1e1ff9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'AsOfDate (InventValue)' = SUMX('AvgUnitCostAudit', 'AvgUnitCostAudit'[AsOfDate Record])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c0597297-ff1d-4b59-b0c2-56dc528dbdfa
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Variance% (AsOfDate vs Prev)' = ```
+			
+			VAR Prev = [PrevMonthEnd (InventValue)]
+			VAR AsOfDate = [AsOfDate (InventValue)]
+			RETURN
+			IF(
+			    ISBLANK(Prev) || Prev = 0, BLANK(),  
+			    DIVIDE(AsOfDate, Prev, BLANK()) - 1
+			)
+			```
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 1bec0a85-14c1-4495-bf51-311dc7621131
+
+	measure Filtered =
+			
+			VAR VarPct = ABS(COALESCE([Var%], 0))
+			VAR MaxPct = [ThresHoldMax]
+			RETURN
+			IF(
+			    MaxPct <= 0 || ISBLANK(MaxPct),
+			    1,
+			    IF( VarPct >= MaxPct, 1, 0 )
+			)
+		formatString: 0
+		lineageTag: d4fc8516-094b-4695-9a21-7ec4442fca66
+
+	measure ReportTittle = "Average Unit Cost Audit"
+		lineageTag: 250a6844-31aa-453b-a717-b34fe9cf43bf
+
+	measure ReportTittle_AsOfDate =
+			
+			VAR AsOfDate = MAX('AvgUnitCostAudit'[UpdatedOn])
+			
+			RETURN
+			"As Of " & FORMAT(AsOfDate, "yyyy-mm-dd")
+		lineageTag: 94178bd3-12d6-4d7f-b6be-90eefad654ba
+
+	measure ThresHoldMax =
+			
+			IF(
+			    ISFILTERED('Threshold_Tbl'[Threshold Value]),
+			    MAX('Threshold_Tbl'[Threshold Value]),
+			    BLANK()
+			)
+		formatString: 0.00
+		lineageTag: f4c6c766-fb34-45fa-91ed-ed8082e18f93
+
+	measure LastestInvoice = SUMX('AvgUnitCostAudit', 'AvgUnitCostAudit'[LastestInvoice Record])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 111964d9-c584-4ef5-8116-3433e128a064
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Var% = ```
+			
+			VAR Opt = MAX('VarPctOption_Tbl'[CompareMode])
+			VAR CompMode =
+			    ABS(
+			        SWITCH(
+			            Opt,
+			            "LastestInv vs Prev", [LastestInvoice],
+			            "AsOfDate vs Prev", [AsOfDate (InventValue)],
+			            BLANK()
+			        )
+			    )
+			VAR Prev = [PrevMonthEnd (InventValue)]
+			
+			RETURN
+			IF(
+			    ISBLANK(Prev) || Prev = 0 || ISBLANK(CompMode) || CompMode = 0, BLANK(),  
+			    DIVIDE(CompMode, Prev, BLANK()) - 1
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e8e5fa18-89f0-4c22-94a7-bf4160d1f473
+
+	column Value
+		formatString: 0
+		lineageTag: 3c35a848-c825-4bde-8bfd-4882c9356f8f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 1aef78a08c7c46c0b4a628422d3419a4
+

@@ -1,0 +1,112 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "18517c371712dea36076",
+    "position": {
+        "x": 720.6818181818182,
+        "y": 662.8571428571429,
+        "z": 6000,
+        "height": 347.14285714285717,
+        "width": 555.7142857142858,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Columns": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimDate"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriodKey"
+                                }
+                            },
+                            "queryRef": "kpiDimDate.FiscalPeriodKey",
+                            "nativeQueryRef": "FiscalPeriodKey",
+                            "active": true
+                        }
+                    ]
+                },
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "SalespersonID"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.SalespersonID",
+                            "nativeQueryRef": "Salesperson",
+                            "active": true,
+                            "displayName": "Salesperson"
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Profit by Rep"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Profit by Rep",
+                            "nativeQueryRef": "Sales Profit by Rep"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Default'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Sales Profit by Salesperson'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

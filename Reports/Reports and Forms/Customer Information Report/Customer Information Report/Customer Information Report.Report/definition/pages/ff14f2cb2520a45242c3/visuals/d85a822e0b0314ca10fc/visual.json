@@ -1,0 +1,86 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "d85a822e0b0314ca10fc",
+    "position": {
+        "x": 1006.3829787234043,
+        "y": 0,
+        "z": 3000,
+        "height": 71.27659574468086,
+        "width": 330.8510638297873,
+        "tabOrder": 3000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationInvoices"
+                                        }
+                                    },
+                                    "Property": "Item"
+                                }
+                            },
+                            "queryRef": "CustomerInformationInvoices.Item",
+                            "nativeQueryRef": "Item No, Item Name, Search Name",
+                            "active": true,
+                            "displayName": "Item No, Item Name, Search Name"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "7838c64d9832979aa68b",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "CustomerInformationInvoices"
+                            }
+                        },
+                        "Property": "Item"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

@@ -1,0 +1,61 @@
+table prm_TimeIntelligence
+	lineageTag: 40cd4715-50df-4dc6-8748-fe018e14adc9
+
+	column prm_TimeIntelligence
+		lineageTag: ff93c191-894d-4282-b02c-a3f39d12eacc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_TimeIntelligence Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_TimeIntelligence Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_TimeIntelligence Fields'
+		isHidden
+		lineageTag: 743075fc-98be-4eab-9e20-22bf73ed68da
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_TimeIntelligence Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_TimeIntelligence Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1a5f0645-5587-40e2-8475-97cc3a0ef9d4
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimeIntelligence =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_TimeIntelligence'[prm_TimeIntelligence], "Year"), "Year",
+			    CONTAINSSTRING('prm_TimeIntelligence'[prm_TimeIntelligence], "Period"), "Year-Period",
+			    BLANK()
+			)
+		lineageTag: b2fc1781-488e-40ef-bf25-8f49dd8a4326
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_TimeIntelligence = calculated
+		mode: import
+		source =
+				{
+				    ("Year", NAMEOF('CalendarFull'[Year]), 0),
+				    ("Period", NAMEOF('CalendarFull'[YearPeriod]), 1)
+				}
+
+	annotation PBI_Id = 2672c2dfa638495dab5368c8e4fec169
+

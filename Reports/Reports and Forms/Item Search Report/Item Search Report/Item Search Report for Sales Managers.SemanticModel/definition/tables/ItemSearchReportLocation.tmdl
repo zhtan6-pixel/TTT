@@ -1,0 +1,428 @@
+table ItemSearchReportLocation
+	lineageTag: 2af4e69f-e27c-4e5d-b185-18760ddcf64f
+	sourceLineageTag: [master].[ItemSearchReportLocation]
+
+	measure 'Avail QTY' = [AvailPhysical]-[OnOrder]+[InvBO]
+		formatString: #,0.0
+		lineageTag: 9e1b1c19-1786-4922-89f1-2d2d838ff3dd
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure AvailPhysical =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[AvailPhysical_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[AvailPhysical_pur])
+			)
+		formatString: #,0.0
+		lineageTag: b4605d6f-75fc-4ba1-b4e0-8c16becfb57d
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Latest Unit Cost' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(ItemSearchReportLocation[RecentCost_inv]),
+			    "Purchase Unit", MAX(ItemSearchReportLocation[RecentCost_pur])
+			)
+		formatString: #,0.00
+		lineageTag: f58fc37f-8aaf-4f58-84ba-289dc6335898
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure OnOrder =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[OnOrder_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[OnOrder_pur])
+			)
+		formatString: #,0.0
+		lineageTag: c9cea836-701d-4f3a-9f59-98c452c0af80
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure OnOrdered =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[OnOrdered_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[OnOrdered_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 4ba757c1-6c16-49b0-8ce6-7c351448b7ac
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure ReservePhysical =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[ReservePhysical_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[ReservePhysical_pur])
+			)
+		formatString: #,0.0
+		lineageTag: ef65df6e-4958-4dcc-8476-97ee5471b3a0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Total Unit Cost' = DIVIDE(SUM(ItemSearchReportLocation[Cost]),[TotalPhysical],BLANK())
+		formatString: #,0.00
+		lineageTag: 2f9d55ca-cedb-4a77-a8d4-7686b36ea281
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure TotalPhysical =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[AvailPhysical_inv])+SUM(ItemSearchReportLocation[ReservePhysical_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[AvailPhysical_pur])+SUM(ItemSearchReportLocation[ReservePhysical_pur])
+			)
+		formatString: #,0.0
+		lineageTag: ba46badf-e3b6-429f-acd2-e256ead0f1b3
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure UnitLoc =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(ItemSearchReportLocation[InvUnit]),
+			    "Purchase Unit", MAX(ItemSearchReportLocation[PurUnit])
+			)
+		lineageTag: 26644720-0c4a-47a8-8246-e48b953f4ab7
+
+		changedProperty = Name
+
+	measure OnOrderAdj =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[OnOrderAdj_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[OnOrderAdj_pur])
+			)
+		formatString: #,0.0
+		lineageTag: d9c15250-08d0-41c7-9d53-a058c17df8d5
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure InvBO =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportLocation[InvBO_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportLocation[InvBO_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 76b47ebb-9bdb-419d-b660-4bb286222a71
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 401d1295-1326-4cbc-8344-ba14806d1dd0
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6998ead4-8243-404b-8fac-bd4d174554c8
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8dbb191f-d3ad-4921-adb7-6554c955a59d
+		sourceLineageTag: WHName
+		summarizeBy: none
+		sourceColumn: WHName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d8732d68-667f-4afd-a40f-bbbc09c2d337
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2715df17-5601-4b8f-84b0-3efbddb10489
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2ac7ff7e-6b8a-4e56-8160-cec3013d75d7
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 00b40bab-0097-4aa4-aa63-1fe55c44fa42
+		sourceLineageTag: ModifiedOn
+		summarizeBy: none
+		sourceColumn: ModifiedOn
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column NextArrival
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dad67a84-389e-47e2-944e-30542570bf22
+		sourceLineageTag: NextArrival
+		summarizeBy: none
+		sourceColumn: NextArrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReservePhysical_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a65c6418-ccfe-4b79-9047-2063d43f4ad6
+		sourceLineageTag: ReservePhysical_pur
+		summarizeBy: sum
+		sourceColumn: ReservePhysical_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvailPhysical_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dbc1aba2-f916-43e8-886a-76ad946b178d
+		sourceLineageTag: AvailPhysical_pur
+		summarizeBy: sum
+		sourceColumn: AvailPhysical_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrdered_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8f4a2288-929f-4dd7-bf69-e4c151f8981b
+		sourceLineageTag: OnOrdered_pur
+		summarizeBy: sum
+		sourceColumn: OnOrdered_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrder_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2e7d9bb8-7a46-4cc0-90f6-5e4c5d0135aa
+		sourceLineageTag: OnOrder_pur
+		summarizeBy: sum
+		sourceColumn: OnOrder_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecentCost_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 06765396-5825-437a-99ef-4b55e3e2256e
+		sourceLineageTag: RecentCost_pur
+		summarizeBy: sum
+		sourceColumn: RecentCost_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 11f169d2-229d-45b8-883a-1710064e2501
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReservePhysical_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: bc93fb58-7447-4119-9363-b3d3b7fae10a
+		sourceLineageTag: ReservePhysical_inv
+		summarizeBy: sum
+		sourceColumn: ReservePhysical_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvailPhysical_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3cdd3f21-c1ea-4271-b7f6-227f4cc0afc9
+		sourceLineageTag: AvailPhysical_inv
+		summarizeBy: sum
+		sourceColumn: AvailPhysical_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrdered_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 46d89d82-0587-4b68-abb8-d953437b1458
+		sourceLineageTag: OnOrdered_inv
+		summarizeBy: sum
+		sourceColumn: OnOrdered_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrder_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8b2857e7-71ec-43a7-82a7-e4eb74fb7cc0
+		sourceLineageTag: OnOrder_inv
+		summarizeBy: sum
+		sourceColumn: OnOrder_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecentCost_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: fc9abdc3-f090-4436-9f60-df2bcc39c89f
+		sourceLineageTag: RecentCost_inv
+		summarizeBy: sum
+		sourceColumn: RecentCost_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4e6a5d38-1183-4fad-be78-03a0bca88ae8
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnOrderAdj_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9112088d-b8d3-4b33-9311-b9fc328222e9
+		sourceLineageTag: OnOrderAdj_pur
+		summarizeBy: sum
+		sourceColumn: OnOrderAdj_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvBO_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d81279e3-1072-43a2-86cd-f81c40215442
+		sourceLineageTag: InvBO_pur
+		summarizeBy: sum
+		sourceColumn: InvBO_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrderAdj_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 870ab462-affb-4acb-9816-5b20e641c49c
+		sourceLineageTag: OnOrderAdj_inv
+		summarizeBy: sum
+		sourceColumn: OnOrderAdj_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvBO_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3f749174-3598-49d2-abe9-9f2e3362f387
+		sourceLineageTag: InvBO_inv
+		summarizeBy: sum
+		sourceColumn: InvBO_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ItemSearchReportLocation = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportLocation
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,181 @@
+table Measures_General
+	lineageTag: 0803eeb2-592c-4784-beb8-50675de56aa8
+
+	measure 'Gross Sales' = ```
+			
+			VAR Metric = SUM('SalesHistory'[Gross Sales])
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ce650f20-6363-4485-bba0-bc1065f61086
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' =
+			
+			VAR Metric = [Gross Sales] - [Cost]
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d3631dd1-494c-4f33-8a99-15a3ae9fbfa8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin%' =
+			
+			VAR Metric = DIVIDE( [Gross Profit], [Gross Sales], BLANK() )
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: d7b26fc8-9876-4a95-8a7f-2721d7068f45
+
+	measure 'Quantity Sold' = ```
+			
+			VAR Metric = SUM('SalesHistory'[Qty Sold])
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+			
+			```
+		formatString: #,0.00
+		lineageTag: d7e8a27e-40b4-475a-aa8f-caa3d636cf8e
+
+	measure Cost =
+			
+			VAR Metric = SUM('SalesHistory'[Cost])
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a6d2f0fe-07ff-4592-86ad-e7ba6b4cd754
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure CurrYrPrd = ```
+			
+			VAR AsOfDate = DATEVALUE(TODAY())
+			VAR YrPrd = SELECTEDVALUE('YrPrd_Calendar'[YearPeriod])  
+			
+			RETURN 
+			CALCULATE(
+			    SELECTEDVALUE('YrPrd_Calendar'[YearPeriod]),              
+			    FILTER(
+			        ALL('YrPrd_Calendar'),                          
+			        AsOfDate >= 'YrPrd_Calendar'[Period Start] &&
+			        AsOfDate <= 'YrPrd_Calendar'[Period End]
+			    )
+			)
+			```
+		lineageTag: 37363431-2b57-4dfa-a686-f928cf7995ca
+
+	measure 'Customer Count' =
+			
+			VAR Metric = DISTINCTCOUNT('SalesHistory'[Customer Account])
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: #,0
+		lineageTag: 6a7ed3ad-7813-48e1-9c6b-aee89a757212
+
+	measure Sku =
+			
+			VAR Metric = DISTINCTCOUNT('SalesHistory'[Item])
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: #,0
+		lineageTag: 789c34f0-0bbc-49df-b345-64d7387f8963
+
+	measure 'Avg Unit Price' =
+			
+			VAR Metric = DIVIDE( [Gross Sales], [Quantity Sold], BLANK() )
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 70b9c013-d423-4b90-a21f-18a00a7301f1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Rebates = ```
+			
+			VAR Metric = SUM('SalesHistory'[Rebates])
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 141fc611-0c0a-4836-915e-2e26f1de135e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Sales' =
+			
+			VAR Metric = [Gross Sales] - [Rebates]
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 71bc02d4-b56b-4f2b-808f-cb4ef444e9cf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Profit' =
+			
+			VAR Metric = [Net Sales] - [Cost]
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a636db25-3275-4406-925c-227e37f1a287
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Margin%' =
+			
+			VAR Metric = DIVIDE( [Net Profit], [Net Sales], BLANK() )
+			
+			RETURN
+			IF(Metric = 0, BLANK(), Metric)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3584740b-e7b7-460c-8edf-365714f5757e
+
+	measure IsPeriodMode = ```
+			
+			IF(
+			    SELECTEDVALUE(ViewMode_Tbl[Mode]) = "Period",
+			    1,
+			    0
+			)
+			
+			```
+		lineageTag: 0db5a389-cb68-48a4-9ae9-2447774a505e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Cost' = DIVIDE(Measures_General[Cost], Measures_General[Quantity Sold], 0)
+		lineageTag: ffe27127-879a-4eee-9f0f-27b96f6691a8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: 595d55c6-f1ec-4ff7-8fa7-a47a2d12bf4d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 728c6087c3af46baa226469bf45962f5
+

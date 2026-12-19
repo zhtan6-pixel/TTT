@@ -1,0 +1,281 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+    "name": "c5bda0928ca83c56b745",
+    "position": {
+        "x": 968.7474903474904,
+        "y": 85.3992277992278,
+        "z": 4,
+        "height": 353.6061776061776,
+        "width": 930.0509652509653,
+        "tabOrder": 4
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Banner"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Banner",
+                            "nativeQueryRef": "Banner",
+                            "active": true
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "TotalGrossSales"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.TotalGrossSales",
+                            "nativeQueryRef": "TotalGrossSales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Sales %"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Sales %",
+                            "nativeQueryRef": "Sales %",
+                            "format": "0.00 %;-0.00 %;0.00 %"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Sales"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Sales",
+                            "nativeQueryRef": "Net Sales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Cost"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Cost",
+                            "nativeQueryRef": "Net Cost"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Allocated A&P Support"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Allocated A&P Support",
+                            "nativeQueryRef": "Allocated A&P Support"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Profit Allocated"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Profit Allocated",
+                            "nativeQueryRef": "Net Profit Allocated"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Margin % Allocated"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Margin % Allocated",
+                            "nativeQueryRef": "Margin % Allocated",
+                            "format": "0.00 %;-0.00 %;0.00 %"
+                        }
+                    ]
+                }
+            }
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Net Profit by Banner - After A&P Allocation'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "9e3954fc6baaf4468730",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Banner"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "831ff038a2f37943baac",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "TotalGrossSales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "99a600113922537ca7db",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Sales %"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "027b0657cc714c402459",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Sales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "49d7f94c16ef52108994",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Cost"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "652415ad5570e6540849",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Allocated A&P Support"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "e7323b1ee51084b2df80",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Profit Allocated"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "a11f7ce63d85b3affec7",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Margin % Allocated"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

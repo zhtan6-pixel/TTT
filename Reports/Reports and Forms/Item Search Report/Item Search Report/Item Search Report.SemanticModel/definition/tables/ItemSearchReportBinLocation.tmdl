@@ -1,0 +1,207 @@
+table ItemSearchReportBinLocation
+	lineageTag: 7a5f7b74-c060-4fc2-a2f1-d0e15589ea31
+	sourceLineageTag: [master].[ItemSearchReportBinLocation]
+
+	measure UnitBin =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(ItemSearchReportBinLocation[InvUnit]),
+			    "Purchase Unit", MAX(ItemSearchReportBinLocation[PurchUnit])
+			)
+		lineageTag: 8d0c6de4-e826-480e-b3ae-da2d77083b04
+
+		changedProperty = Name
+
+	measure QtyBin =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportBinLocation[Qty_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportBinLocation[Qty_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 0d7dc32c-d082-45fa-aed7-9a1295c8e10a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: 9ea0b499-8aa4-4fa2-8a5a-90736707493e
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c07bf69c-732d-4334-be11-9e6220035ab5
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column BinLable
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8294685b-ea3b-4261-aeaf-67ce3cfe2a75
+		sourceLineageTag: BinLable
+		summarizeBy: none
+		sourceColumn: BinLable
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 47c99917-d6e6-4ba1-b4dd-ca9c000c28c2
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9c2aca7a-98b2-4ff9-8a3d-edc1c51274ce
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3e8d3e45-0430-446a-adbb-ec8df4a1a79b
+		sourceLineageTag: BatchNumber
+		summarizeBy: none
+		sourceColumn: BatchNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2111182f-9d0f-41ce-9c2a-5f7a2d49be7d
+		sourceLineageTag: Qty_pur
+		summarizeBy: sum
+		sourceColumn: Qty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PurchUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab76bed1-2523-476e-bc7c-2a63fae0bf65
+		sourceLineageTag: PurchUnit
+		summarizeBy: none
+		sourceColumn: PurchUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bc2752a4-2c29-46ee-a02c-6eceb6491692
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WMSExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 846cb6d6-9fc1-48b1-b259-9e3a87113454
+		sourceLineageTag: WMSExpiryDate
+		summarizeBy: none
+		sourceColumn: WMSExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column D365ExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: ca7095bd-02da-496f-b054-a72c5ba344fa
+		sourceLineageTag: D365ExpiryDate
+		summarizeBy: none
+		sourceColumn: D365ExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column D365BestBeforeDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 74eb7476-7877-4f1a-8ffb-8b2684e5116f
+		sourceLineageTag: D365BestBeforeDate
+		summarizeBy: none
+		sourceColumn: D365BestBeforeDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Qty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 0918e9ed-1ece-41d9-ace7-eb34dd8e35d6
+		sourceLineageTag: Qty_inv
+		summarizeBy: sum
+		sourceColumn: Qty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2643c423-b562-4fb2-b0cf-7ad69911d137
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column WHName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 909eaffd-4fc9-4a13-89c9-3ea8bdcf7d02
+		sourceLineageTag: WHName
+		summarizeBy: none
+		sourceColumn: WHName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemSearchReportBinLocation = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportBinLocation
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

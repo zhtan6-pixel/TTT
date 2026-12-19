@@ -1,0 +1,69 @@
+table prm_LYvsCY
+	lineageTag: 4fb98718-49dd-4528-ad88-6abd6b71d518
+
+	column prm_LYvsCY
+		lineageTag: 9a996194-c3c1-4473-b3f1-a36b2e6b219c
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_LYvsCY Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_LYvsCY Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYvsCY Fields'
+		isHidden
+		lineageTag: d3046419-f50c-483e-b04f-7940af470047
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_LYvsCY Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYvsCY Order'
+		isHidden
+		formatString: 0
+		lineageTag: 8352844c-9168-4c98-b460-ef3bd56d1d52
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_LYvsCY'[prm_LYvsCY], "NetSales"), "Net Sales",
+			    CONTAINSSTRING('prm_LYvsCY'[prm_LYvsCY], "NetProfit"), "Net Profit",
+			    CONTAINSSTRING('prm_LYvsCY'[prm_LYvsCY], "NetMargin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_LYvsCY'[prm_LYvsCY], "QuantitySold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_LYvsCY'[prm_LYvsCY], "Sku"), "Sku",
+			    CONTAINSSTRING('prm_LYvsCY'[prm_LYvsCY], "CustomerCount"), "Customer Count",
+			    BLANK()
+			)
+		lineageTag: 03da744e-5042-4b0e-92bc-94b048ef8301
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_LYvsCY = calculated
+		mode: import
+		source =
+				{
+				    ("NetSales GRW.$", NAMEOF('Measures_LYvsCY'[NetSales GRW.$]), 0),
+				    ("NetProfit GRW.$", NAMEOF('Measures_LYvsCY'[NetProfit GRW.$]), 1),
+				    ("NetMargin% VAR", NAMEOF('Measures_LYvsCY'[NetMargin% VAR]), 2),
+				    ("QuantitySold VAR", NAMEOF('Measures_LYvsCY'[QuantitySold VAR]), 3),
+				    ("Sku VAR", NAMEOF('Measures_LYvsCY'[Sku VAR]), 4),
+				    ("CustomerCount VAR", NAMEOF('Measures_LYvsCY'[CustomerCount VAR]), 5)
+				}
+
+	annotation PBI_Id = f04a9980cfab41809f3c436ae7777d55
+

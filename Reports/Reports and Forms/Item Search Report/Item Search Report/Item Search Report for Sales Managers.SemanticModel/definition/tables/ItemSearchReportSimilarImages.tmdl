@@ -1,0 +1,52 @@
+table ItemSearchReportSimilarImages
+	lineageTag: 2728cd1a-14f4-4df7-bad5-626d2d031270
+	sourceLineageTag: [master].[ItemSearchReportSimilarImages]
+
+	measure ImageSimilar = IF (HASONEVALUE(ItemSearchReportSimilarImages[ItemNo]),CONCATENATEX(ItemSearchReportSimilarImages,ItemSearchReportSimilarImages[ImgChopped],,ItemSearchReportSimilarImages[Order],ASC))
+		lineageTag: 4843c370-67f3-4714-a68c-6d4405e51b80
+		dataCategory: ImageUrl
+
+		changedProperty = Name
+
+		changedProperty = DataCategory
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8b2ebb89-f37b-4c53-98e5-dcc5972d3cba
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ImgChopped
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3dec25a4-7684-45d1-84a1-2098f00e2cb8
+		sourceLineageTag: ImgChopped
+		summarizeBy: none
+		sourceColumn: ImgChopped
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 10781ab3-5ad5-4f35-860f-0bf572f479f8
+		sourceLineageTag: Order
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemSearchReportSimilarImages = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportSimilarImages
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,94 @@
+table kpiDimPO
+	lineageTag: 9debfca0-d6f2-4e83-87d4-b1f04656edf1
+	sourceLineageTag: [datamart].[kpiDimPO]
+
+	column PONumber
+		dataType: string
+		lineageTag: 1c13134d-9976-4c7e-9100-7d6aa09eecea
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column POType
+		dataType: string
+		lineageTag: bdb74ff8-ee28-4faa-ad7e-73046a2341f4
+		sourceLineageTag: POType
+		summarizeBy: none
+		sourceColumn: POType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceRowCount
+		dataType: int64
+		formatString: 0
+		lineageTag: e8392067-dcd6-49a5-a3af-d6bbeef9a94b
+		sourceLineageTag: SourceRowCount
+		summarizeBy: sum
+		sourceColumn: SourceRowCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orderer
+		dataType: string
+		lineageTag: 89c7225c-6820-43d9-908e-da93ab1c775c
+		sourceLineageTag: Orderer
+		summarizeBy: none
+		sourceColumn: Orderer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Requester
+		dataType: string
+		lineageTag: 16729f72-621e-4e03-a6fb-6597804b7bde
+		sourceLineageTag: Requester
+		summarizeBy: none
+		sourceColumn: Requester
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemBuyerGroupID
+		dataType: string
+		lineageTag: e65542e7-96a7-4f45-9619-57f5edb0f078
+		sourceLineageTag: ItemBuyerGroupID
+		summarizeBy: none
+		sourceColumn: ItemBuyerGroupID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataQualityStatus
+		dataType: string
+		lineageTag: 7768cb46-e8dd-4324-9634-a8267fafd759
+		sourceLineageTag: DataQualityStatus
+		summarizeBy: none
+		sourceColumn: DataQualityStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchName
+		dataType: string
+		lineageTag: bcf33919-09d4-4bdd-b403-bfbb9f1b7a3d
+		sourceLineageTag: PurchName
+		summarizeBy: none
+		sourceColumn: PurchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d119ddcc-017a-4cc6-ac18-a43a0ad34ee5
+		sourceLineageTag: CreatedDateTime
+		summarizeBy: none
+		sourceColumn: CreatedDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiDimPO = entity
+		mode: directLake
+		source
+			entityName: kpiDimPO
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

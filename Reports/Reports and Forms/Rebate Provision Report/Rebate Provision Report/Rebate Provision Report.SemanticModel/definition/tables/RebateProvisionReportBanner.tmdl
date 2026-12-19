@@ -1,0 +1,297 @@
+table RebateProvisionReportBanner
+	lineageTag: 7bbf5a1e-3573-4b46-a7e3-199cab82d115
+	sourceLineageTag: [master].[RebateProvisionReportBanner]
+
+	measure 'Rebate %' = DIVIDE(SUM(RebateProvisionReportBanner[Rebate]),SUM(RebateProvisionReportBanner[Sales]),BLANK())
+		formatString: 0.00%;-0.00%;""
+		lineageTag: facaf49e-d409-450e-bd8b-b066f922aa6f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Pos RebatePayable' = SUM(RebateProvisionReportBanner[RebatePayable])*-1
+		lineageTag: 342a822e-5b59-4850-9398-b5ffa2e0a02e
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rebate - RebatePayable' = SUM(RebateProvisionReportBanner[Rebate])+SUM(RebateProvisionReportBanner[RebatePayable])
+		formatString: #,0.00
+		lineageTag: a2ed42cd-53aa-4f3c-87ef-8bee27c12eaf
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+	measure 'YTP Rebate' = ```
+			
+			CALCULATE(
+			    SUM(RebateProvisionReportBanner[Rebate]),
+			    REMOVEFILTERS(RebateProvisionReportBanner[FiscalPeriod]),
+			    RebateProvisionReportBanner[FiscalPeriodOrder] <= MAX(RebateProvisionReportBanner[FiscalPeriodOrder])
+			    
+			)
+			```
+		formatString: #,##0.00;(#,##0.00);"-"
+		lineageTag: 91c17fbc-88ec-4050-af84-3875c81fb262
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'YTP Rebate Payable' = ```
+			
+			CALCULATE(
+			    SUM(RebateProvisionReportBanner[RebatePayable]),
+			    REMOVEFILTERS(RebateProvisionReportBanner[FiscalPeriod]),
+			    RebateProvisionReportBanner[FiscalPeriodOrder] <= MAX(RebateProvisionReportBanner[FiscalPeriodOrder])
+			    
+			)
+			```
+		formatString: " #,##0.00;(#,##0.00);""-"""
+		lineageTag: ac0cddfc-5ffe-49bd-8572-58be4de6683f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'YTP Adjustment' = ```
+			
+			CALCULATE(
+			    SUM(RebateProvisionReportBanner[Adjustment]),
+			    REMOVEFILTERS(RebateProvisionReportBanner[FiscalPeriod]),
+			    RebateProvisionReportBanner[FiscalPeriodOrder] <= MAX(RebateProvisionReportBanner[FiscalPeriodOrder])
+			    
+			)
+			```
+		formatString: " #,##0.00;(#,##0.00);""-"""
+		lineageTag: f4ebc19d-9b63-4e4c-a21e-8e17fd2f6cef
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Date as of' =
+			
+			CALCULATE (
+			    MAX ( RebateProvisionReportBanner[CreatedDate] ),
+			    ALL ( RebateProvisionReportBanner )
+			)
+		formatString: yyyy-mm-dd h:nn AM/PM
+		lineageTag: 9e767c08-0992-476e-b551-36dbf5a8eb9f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d65071f9-1762-475d-8ba9-c8de2eef071a
+		sourceLineageTag: FiscalYear
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fa7cfba2-4abf-47a1-904d-c4f85f3ae59d
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6e7b7357-5649-4087-b969-879e8c026f19
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: none
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = SummarizeBy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5c2827b3-9989-4504-ac67-594ced85958f
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 374a5c7e-4f47-4f5a-beb1-3a73d5f856be
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);"-"
+		sourceProviderType: float
+		lineageTag: 062dc31d-d6c3-46ca-a875-56698835c075
+		sourceLineageTag: Sales
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Rebate
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);"-"
+		sourceProviderType: decimal(38, 6)
+		lineageTag: abe80130-018f-4d57-82a3-989f01a302f0
+		sourceLineageTag: Rebate
+		summarizeBy: sum
+		sourceColumn: Rebate
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column RebatePayable
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);"-"
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 282ebcfa-7a74-4c56-8bfd-7eb61bde843b
+		sourceLineageTag: RebatePayable
+		summarizeBy: sum
+		sourceColumn: RebatePayable
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Opening
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);#,##0.00
+		sourceProviderType: float
+		lineageTag: 0458c457-55f7-46d0-934e-7d26c8208ea3
+		sourceLineageTag: Opening
+		summarizeBy: sum
+		sourceColumn: Opening
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Adjustment
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);"-"
+		sourceProviderType: float
+		lineageTag: 7a665818-a6cc-4980-96b4-bdad39a2e7a1
+		sourceLineageTag: Adjustment
+		summarizeBy: sum
+		sourceColumn: Adjustment
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Ending
+		dataType: double
+		formatString: #,##0.00;(#,##0.00);#,##0.00
+		sourceProviderType: float
+		lineageTag: e00e6a0c-baed-447e-9c95-3bcb3b957c2e
+		sourceLineageTag: Ending
+		summarizeBy: sum
+		sourceColumn: Ending
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd h:nn AM/PM
+		sourceProviderType: datetime2
+		lineageTag: e90c18b3-ab7e-41a7-abe3-842c1e0510af
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition RebateProvisionReportBanner = entity
+		mode: directLake
+		source
+			entityName: RebateProvisionReportBanner
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

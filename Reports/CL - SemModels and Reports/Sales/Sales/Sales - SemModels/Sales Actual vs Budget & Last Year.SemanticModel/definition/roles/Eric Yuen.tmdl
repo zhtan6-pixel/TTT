@@ -1,0 +1,7 @@
+role 'Eric Yuen'
+	modelPermission: read
+
+	tablePermission SalesManagers = [Sales Manager] == "Eric Yuen" || ([Team] IN {"AM","MM"} && [Division] IN {"East","West"})
+
+	annotation PBI_Id = 790f7e529e58437b958f6d94258980e3
+

@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - Reporting"]
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit"]
+
+ref table DimFiscalPeriod
+ref table kpiDimBatch
+ref table kpiDimDate
+ref table kpiDimItem
+ref table kpidimsalesperson
+ref table kpiFactBatchPOMapping
+ref table kpiFactInventoryBatchAllocation
+ref table kpiFactLandedCost
+ref table kpiFactPOLine
+ref table kpiFactSalesBatchAllocation
+ref table kpiFactSalesBudget
+ref table kpiFactSalesInvoiceLine
+ref table Sites
+ref table products_order_setting_hist
+ref table kpiSalesIncentive1
+ref table kpiSalesIncentiveBySalesRep
+ref table kpiDimPO
+ref table kpiFactSalesCostAttribution
+ref table 'KPI Measure'
+ref table kpidimbuyer
+ref table kpiDimSalesOrder
+ref table Customers
+ref table kpiFactNewSKU
+

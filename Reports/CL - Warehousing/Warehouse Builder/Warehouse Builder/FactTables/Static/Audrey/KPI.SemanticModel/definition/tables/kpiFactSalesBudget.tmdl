@@ -1,0 +1,123 @@
+table kpiFactSalesBudget
+	lineageTag: 229e6df9-651f-4c68-be1f-a418c8bd3f87
+	sourceLineageTag: [datamart].[kpiFactSalesBudget]
+
+	measure 'Sales Budget' = SUM('kpiFactSalesBudget'[Budget Sales])
+		lineageTag: 04034f2b-f4c8-4ae4-8a8c-972c7cc65c30
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 31e63bb5-0476-4a3c-82da-f5a7354f30f1
+		sourceLineageTag: Business Unit
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		lineageTag: 7bdc0d73-0f0b-406a-8c49-502053a67ec8
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 1c14558e-9474-4389-a1ef-20fda94dd583
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: 01741ee0-8a75-40d8-b384-c4df5f5baa2f
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: 4900726b-af13-4875-89f8-1a039b5cb55a
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: 7748cbc6-7295-4fc1-96cd-d4f6603eca74
+		sourceLineageTag: Period
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Sales'
+		dataType: double
+		lineageTag: 9f1a12d3-e694-4256-947d-a1ec7d05c76b
+		sourceLineageTag: Budget Sales
+		summarizeBy: sum
+		sourceColumn: Budget Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Profit'
+		dataType: double
+		lineageTag: c0cd2479-8848-40a3-8940-697040756963
+		sourceLineageTag: Budget Profit
+		summarizeBy: sum
+		sourceColumn: Budget Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FiscalPeriodKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c3087ea-6730-4bae-b28c-f5a4bdb7983d
+		sourceLineageTag: FiscalPeriodKey
+		summarizeBy: none
+		sourceColumn: FiscalPeriodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonKey
+		dataType: string
+		lineageTag: d0351766-110c-4121-803b-7b3ea155ee3e
+		sourceLineageTag: SalespersonKey
+		summarizeBy: none
+		sourceColumn: SalespersonKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Account'
+		dataType: string
+		lineageTag: 3d4e6f3b-d726-4a7c-95f1-8c8d2c42a438
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiFactSalesBudget = entity
+		mode: directLake
+		source
+			entityName: kpiFactSalesBudget
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

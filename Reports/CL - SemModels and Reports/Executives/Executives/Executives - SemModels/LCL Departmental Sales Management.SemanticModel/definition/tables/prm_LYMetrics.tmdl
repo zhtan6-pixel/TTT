@@ -1,0 +1,67 @@
+table prm_LYMetrics
+	lineageTag: f8b9dcf9-562b-4f77-94a0-362d08f0acce
+
+	column prm_LYMetrics
+		lineageTag: db9f630f-f7c0-403b-becc-923efc51c39e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_LYMetrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_LYMetrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYMetrics Fields'
+		isHidden
+		lineageTag: 80d4c775-4fa4-4f9f-890d-0ef8cb1847c1
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_LYMetrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYMetrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: 044589b6-9430-41db-8335-d8e7f5062903
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Net Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Net Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Net Margin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Quantity Sold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Customer Count"), "Customer Count",
+			    BLANK()
+			)
+		lineageTag: 1d5c9504-9cb4-49ea-948e-ac97a6096b6d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_LYMetrics = calculated
+		mode: import
+		source =
+				{
+				    ("LY Net Sales", NAMEOF('Measures_LY'[LY Net Sales]), 0),
+				    ("LY Net Profit", NAMEOF('Measures_LY'[LY Net Profit]), 1),
+				    ("LY Net Margin%", NAMEOF('Measures_LY'[LY Net Margin%]), 2),
+				    ("LY Quantity Sold", NAMEOF('Measures_LY'[LY Quantity Sold]), 3),
+				    ("LY Customer Count", NAMEOF('Measures_LY'[LY Customer Count]), 4)
+				}
+
+	annotation PBI_Id = 0325a3a2c8b747db88476d2e2ac6db71
+

@@ -1,0 +1,237 @@
+table VendorPaymentByPeriod
+	lineageTag: 0d13f014-f87c-411d-bd5f-44a6f9b9764a
+	sourceLineageTag: [master].[VendorPaymentByPeriod]
+
+	measure 'Date as of' =
+			CALCULATE(
+			    MAX(VendorPaymentByPeriod[TransDate]),
+			    ALL(VendorPaymentByPeriod)
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 887f10db-9158-427c-b364-0e9b8f3f8d22
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column JournalNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 90e12381-2117-4248-a7a5-f7d2b0c694ea
+		sourceLineageTag: JournalNum
+		summarizeBy: none
+		sourceColumn: JournalNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e07df35f-9507-4010-8977-2ec3c3c0f7e6
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d95e705d-874d-403f-8c50-d021fac978d7
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: 9f76fcd2-43fe-4803-9313-40456713da26
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f7cb5542-abf4-4448-bd28-c41a80d7c76d
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: none
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalQuarter
+		dataType: string
+		sourceProviderType: varchar(13)
+		lineageTag: 4ce63ae6-493f-439d-b884-3eac2f869353
+		sourceLineageTag: FiscalQuarter
+		summarizeBy: none
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: bc8dc5c9-934e-42e1-b719-f9f5a4f920f4
+		sourceLineageTag: TransDate
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column VendorCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ecef27ca-c729-4596-a02d-74650b4c17f0
+		sourceLineageTag: VendorCode
+		summarizeBy: none
+		sourceColumn: VendorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bccaa346-447f-46a9-9ca3-819a02e33190
+		sourceLineageTag: VendorName
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OffsetAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cca63663-df61-45e8-809f-5c63bf56dada
+		sourceLineageTag: OffsetAccount
+		summarizeBy: none
+		sourceColumn: OffsetAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f987feec-db5c-462e-85c7-5ba2b5133cbc
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c24e3135-de52-4687-9ba3-feac7348d994
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column AmountCAD
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9c588f61-dc2f-4174-9a5c-2072fe2315af
+		sourceLineageTag: AmountCAD
+		summarizeBy: sum
+		sourceColumn: AmountCAD
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fc1fa79e-9167-4df2-ae3f-6498765b6914
+		sourceLineageTag: PaymentMethod
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChequeNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 27157af9-9727-4a66-a247-e8a9388c5548
+		sourceLineageTag: ChequeNum
+		summarizeBy: none
+		sourceColumn: ChequeNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Approver
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6cd93472-bac2-40b6-bbc5-3d1b30ce1f61
+		sourceLineageTag: Approver
+		summarizeBy: none
+		sourceColumn: Approver
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorGroupId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fccc4772-975a-4a06-b82d-1f05d9b2fabe
+		sourceLineageTag: VendorGroupId
+		summarizeBy: none
+		sourceColumn: VendorGroupId
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b6192c4a-17a1-43ad-b9a8-1a1df4c57a4b
+		sourceLineageTag: VendorGroup
+		summarizeBy: none
+		sourceColumn: VendorGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorSite
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 84e5cd7b-e873-418b-a64e-01f69f1c99dd
+		sourceLineageTag: VendorSite
+		summarizeBy: none
+		sourceColumn: VendorSite
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VendorPaymentByPeriod = entity
+		mode: directLake
+		source
+			entityName: VendorPaymentByPeriod
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

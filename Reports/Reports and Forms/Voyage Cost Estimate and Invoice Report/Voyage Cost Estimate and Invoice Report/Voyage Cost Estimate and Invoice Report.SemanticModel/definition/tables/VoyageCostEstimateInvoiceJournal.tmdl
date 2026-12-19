@@ -1,0 +1,319 @@
+table VoyageCostEstimateInvoiceJournal
+	lineageTag: fa1b5f4a-a95e-41fd-af2c-01bdbf58e26b
+	sourceLineageTag: [master].[VoyageCostEstimateInvoiceJournal]
+
+	measure RowBand = MOD(RANKX(ALLSELECTED(VoyageCostEstimateInvoiceJournal), CALCULATE(MAX(VoyageCostEstimateInvoiceJournal[Voucher])), ,ASC, Dense),2)
+		formatString: 0
+		lineageTag: 13555bd3-9284-416e-a358-36663c9b8786
+
+		changedProperty = Name
+
+	column OffsetAccountType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 507275dd-edc4-4715-aa37-5af78061d897
+		sourceLineageTag: OffsetAccountType
+		summarizeBy: none
+		sourceColumn: OffsetAccountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column OffsetAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97ff7812-fe04-4bd1-b240-aef80cdb93db
+		sourceLineageTag: OffsetAccount
+		summarizeBy: none
+		sourceColumn: OffsetAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 26504425-a833-4ff7-976c-44681683266a
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2e191285-ff0a-4c90-a360-48ed65d0c702
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 22cf8255-4dc2-4921-bb14-a2d56cd7e20a
+		sourceLineageTag: CostType
+		summarizeBy: none
+		sourceColumn: CostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostArea
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a712518e-a956-4d88-9082-91183b3df550
+		sourceLineageTag: CostArea
+		summarizeBy: none
+		sourceColumn: CostArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstCost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d7551c51-7a23-4fdf-8ea1-d43da1e499de
+		sourceLineageTag: EstCost
+		summarizeBy: sum
+		sourceColumn: EstCost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstCurrency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6ec99e47-d5eb-4c0d-a6ad-8758fba5a55b
+		sourceLineageTag: EstCurrency
+		summarizeBy: none
+		sourceColumn: EstCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cc4ebddc-518b-4ccf-bc31-d36e9b6aafa0
+		sourceLineageTag: Account
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a3c9d991-1cb6-4a44-a940-a7e497c08d24
+		sourceLineageTag: AccountName
+		summarizeBy: none
+		sourceColumn: AccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 5f8de25c-3393-44e3-aed8-42bd876a42e3
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 269804bb-0275-4a70-96ed-5d84f362d88e
+		sourceLineageTag: Invoice
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Debit
+		dataType: double
+		formatString: #,##0.00;-#,##0.00;-
+		sourceProviderType: decimal(38, 6)
+		lineageTag: af94c2c9-4d09-43d6-bd5c-2d8070563de3
+		sourceLineageTag: Debit
+		summarizeBy: sum
+		sourceColumn: Debit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Credit
+		dataType: double
+		formatString: #,##0.00;-#,##0.00;-
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7747c6d6-5c78-4268-89de-77943e422a63
+		sourceLineageTag: Credit
+		summarizeBy: none
+		sourceColumn: Credit
+
+		changedProperty = FormatString
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column JournalName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0256659-f5c4-43a7-a588-d8aaa778625f
+		sourceLineageTag: JournalName
+		summarizeBy: none
+		sourceColumn: JournalName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 501248d6-e27f-405c-9e70-ca533ac9c5eb
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d898574d-4436-41f4-81b0-ca38000ec161
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1948136e-5b69-41b8-9722-1e4198fff0ad
+		sourceLineageTag: AccountType
+		summarizeBy: none
+		sourceColumn: AccountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 121a3564-7068-4068-a54d-702ca2329c22
+		sourceLineageTag: JournalNum
+		summarizeBy: none
+		sourceColumn: JournalNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Posted
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 143aa167-4e3e-433a-8cdf-018274722a19
+		sourceLineageTag: Posted
+		summarizeBy: sum
+		sourceColumn: Posted
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostedDateTime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		sourceProviderType: datetime2
+		lineageTag: bbbcb5fd-67a4-41a6-8313-d606f3ad87e0
+		sourceLineageTag: PostedDateTime
+		summarizeBy: none
+		sourceColumn: PostedDateTime
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column recid
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3af38a4a-f304-4a22-84e5-0faca4e90a76
+		sourceLineageTag: recid
+		summarizeBy: none
+		sourceColumn: recid
+
+		changedProperty = SummarizeBy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b05b6874-d97f-4db7-9c76-43855b80755b
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoicedBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4392156c-7c86-4596-a594-397d381c65bc
+		sourceLineageTag: InvoicedBy
+		summarizeBy: none
+		sourceColumn: InvoicedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 56c34f21-da39-4939-b392-231cbd36be90
+		sourceLineageTag: EstBy
+		summarizeBy: none
+		sourceColumn: EstBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvCost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e5d57230-43e4-47c5-ae22-87a6102824d5
+		sourceLineageTag: InvCost
+		summarizeBy: sum
+		sourceColumn: InvCost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VoyageCostEstimateInvoiceJournal = entity
+		mode: directLake
+		source
+			entityName: VoyageCostEstimateInvoiceJournal
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

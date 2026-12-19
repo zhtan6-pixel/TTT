@@ -1,0 +1,129 @@
+table Measures_CondFmt
+	lineageTag: 2a503adf-85fc-410b-8494-67cf80ab0bbe
+
+	measure CF_Indicator = ```
+			
+			VAR CalcItem = SELECTEDVALUE('GrowthCalc'[Growth])
+			VAR CurrentMetric = MAX('Metrics_Tbl'[Metrics])  
+			VAR AllExpt = ALLEXCEPT('YrPrd_Calendar', 'YrPrd_Calendar'[Period])
+			
+			VAR MaxY = MAXX( VALUES( YearComparision_Tbl[Year Picked] ), YearComparision_Tbl[Year Picked] )
+			
+			VAR CY = SELECTEDVALUE('YrPrd_Calendar'[Year])
+			VAR LY = CY - 1
+			
+			VAR CY_Value =
+			    SWITCH(
+			        CurrentMetric,
+			        "Gross Sales", CALCULATE([Gross Sales], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Gross Profit", CALCULATE([Gross Profit], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Gross Margin%", CALCULATE([Gross Margin%], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Net Sales", CALCULATE([Net Sales], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Net Profit", CALCULATE([Net Profit], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Net Margin%", CALCULATE([Net Margin%], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Rebates", CALCULATE([Rebates], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Cost", CALCULATE([Cost], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Quantity Sold", CALCULATE([Quantity Sold], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Customer Count", CALCULATE([Customer Count], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        "Sku", CALCULATE([Sku], AllExpt, 'YrPrd_Calendar'[Year] = CY),
+			        BLANK()
+			    )
+			
+			VAR LY_Value =
+			    SWITCH(
+			        CurrentMetric,
+			        "Gross Sales", CALCULATE([Gross Sales], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Gross Profit", CALCULATE([Gross Profit], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Gross Margin%", CALCULATE([Gross Margin%], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Net Sales", CALCULATE([Net Sales], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Net Profit", CALCULATE([Net Profit], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Net Margin%", CALCULATE([Net Margin%], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Rebates", CALCULATE([Rebates], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Cost", CALCULATE([Cost], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Quantity Sold", CALCULATE([Quantity Sold], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Customer Count", CALCULATE([Customer Count], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        "Sku", CALCULATE([Sku], AllExpt, 'YrPrd_Calendar'[Year] = LY),
+			        BLANK()
+			    )
+			
+			VAR Diff =
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value <> 0, CY_Value,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        CY_Value - LY_Value
+			    )
+			
+			VAR DiffPct =
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value > 0, 1,
+			        LY_Value = 0 && CY_Value < 0, -1,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        (LY_Value < 0 && CY_Value > 0) || (LY_Value < 0 && CY_Value < 0),
+			            DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			    )
+			
+			/* Chỉ trả kết quả khi:
+			   - YearComparision slicer có filter (Year Picked hoặc Comparision),
+			   - Đang ở đúng năm MaxY lấy từ slicer,
+			   - Và context có đúng 1 Year. */
+			VAR Result =
+			    SWITCH(
+			        TRUE(),
+			        CalcItem = "Base", BLANK(),
+			
+			        CalcItem = "Growth",
+			            IF(
+			                ( ISFILTERED( YearComparision_Tbl[Year Picked] )
+			                  || ISFILTERED( YearComparision_Tbl[Comparision] ) )
+			                && HASONEVALUE('YrPrd_Calendar'[Year])
+			                && CY = MaxY,
+			                Diff,
+			                BLANK()
+			            ),
+			
+			        CalcItem = "Growth%",
+			            IF(
+			                ( ISFILTERED( YearComparision_Tbl[Year Picked] )
+			                  || ISFILTERED( YearComparision_Tbl[Comparision] ) )
+			                && HASONEVALUE('YrPrd_Calendar'[Year])
+			                && CY = MaxY,
+			                DiffPct,
+			                BLANK()
+			            ),
+			
+			        BLANK()
+			    )
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Result > 0,  1,
+			    Result < 0, -1,
+			    BLANK()
+			)
+			
+			```
+		lineageTag: f779cb24-3f64-436b-b41d-40517fee5b00
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: ce43eea6-23da-414f-8f62-4dc04583360a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_CondFmt = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 2ff83211af3e470fa913050944ca7002
+

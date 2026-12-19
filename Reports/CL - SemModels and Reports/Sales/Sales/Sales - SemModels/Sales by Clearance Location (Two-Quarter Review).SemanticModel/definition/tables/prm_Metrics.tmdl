@@ -1,0 +1,69 @@
+table prm_Metrics
+	lineageTag: c6270b17-162b-4e56-bace-3d6c128f2621
+
+	column prm_Metrics
+		lineageTag: 60e50df4-02a4-4c24-8053-1cbf6af18a6b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Metrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Metrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Metrics Fields'
+		isHidden
+		lineageTag: 494bd3c9-3e36-443e-8a9f-aac581dd0de8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Metrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Metrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: 32b0ad08-58f9-4f73-a349-aea0d378effc
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Gross Sales"), "Gross Sales",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Gross Profit"), "Gross Profit",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Gross Margin"), "Gross Margin",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Avg Unit Price"), "Avg Unit Price",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Cost"), "Cost",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Quantity Sold"), "Quantity Sold",
+			    BLANK()
+			)
+		lineageTag: 97e897f5-6940-480f-847c-fd28f2e68800
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Metrics = calculated
+		mode: import
+		source =
+				{
+				    ("Gross Sales", NAMEOF('Measures_General'[Gross Sales]), 0),
+				    ("Gross Profit", NAMEOF('Measures_General'[Gross Profit]), 1),
+				    ("Gross Margin", NAMEOF('Measures_General'[Gross Margin]), 2),
+				    ("Avg Unit Price", NAMEOF('Measures_General'[Avg Unit Price]), 3),
+				    ("Cost", NAMEOF('Measures_General'[Cost]), 4),
+				    ("Quantity Sold", NAMEOF('Measures_General'[Quantity Sold]), 5)
+				}
+
+	annotation PBI_Id = 9ef72606bcd04299b5b5c39e89bd8ef1
+

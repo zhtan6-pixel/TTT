@@ -1,0 +1,293 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "f10c27ade004be6c6fba",
+    "position": {
+        "x": 0,
+        "y": 153.63636363636363,
+        "z": 5002,
+        "height": 566.3636363636364,
+        "width": 1277.2727272727273,
+        "tabOrder": 6003
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Columns": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YrPrd_Calendar"
+                                        }
+                                    },
+                                    "Property": "Period"
+                                }
+                            },
+                            "queryRef": "YrPrd_Calendar.Period",
+                            "nativeQueryRef": "Period",
+                            "active": true
+                        }
+                    ]
+                },
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Customers"
+                                        }
+                                    },
+                                    "Property": "CustInfo"
+                                }
+                            },
+                            "queryRef": "Customers.CustInfo",
+                            "nativeQueryRef": "Customer",
+                            "active": true,
+                            "displayName": "Customer"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Items"
+                                        }
+                                    },
+                                    "Property": "ItemInfo"
+                                }
+                            },
+                            "queryRef": "Items.ItemInfo",
+                            "nativeQueryRef": "Item",
+                            "active": true,
+                            "displayName": "Item"
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Gross Sales"
+                                }
+                            },
+                            "queryRef": "Measures_General.Gross Sales",
+                            "nativeQueryRef": "Gross Sales",
+                            "displayName": "Gross Sales"
+                        }
+                    ],
+                    "fieldParameters": [
+                        {
+                            "parameterExpr": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "prm_SalesMetrics"
+                                        }
+                                    },
+                                    "Property": "prm_SalesMetrics"
+                                }
+                            },
+                            "index": 0,
+                            "length": 1
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "Customers"
+                                    }
+                                },
+                                "Property": "CustInfo"
+                            }
+                        },
+                        "direction": "Ascending"
+                    },
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "Items"
+                                    }
+                                },
+                                "Property": "ItemInfo"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "expansionStates": [
+            {
+                "roles": [
+                    "Rows"
+                ],
+                "levels": [
+                    {
+                        "queryRefs": [
+                            "Customers.CustInfo"
+                        ],
+                        "isCollapsed": true,
+                        "identityKeys": [
+                            {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Customers"
+                                        }
+                                    },
+                                    "Property": "CustInfo"
+                                }
+                            }
+                        ],
+                        "isPinned": true
+                    },
+                    {
+                        "queryRefs": [
+                            "Items.ItemInfo"
+                        ],
+                        "isCollapsed": true,
+                        "isPinned": true
+                    }
+                ],
+                "root": {
+                    "children": [
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'C000328 / B560 - BAO BEI'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        }
+                    ]
+                }
+            }
+        ],
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontal": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Customer \\ Item'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "7135c08b92cd106f3185",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Customers"
+                            }
+                        },
+                        "Property": "CustInfo"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "831eb014bd123e05733d",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Items"
+                            }
+                        },
+                        "Property": "ItemInfo"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "993772a890229f789c03",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YrPrd_Calendar"
+                            }
+                        },
+                        "Property": "Period"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "b6291f57d4b110a98289",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_General"
+                            }
+                        },
+                        "Property": "Gross Sales"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

@@ -1,0 +1,381 @@
+table CustomerInformationSO
+	lineageTag: de718872-0d1f-4779-befa-0cd9872b44d6
+	sourceLineageTag: [master].[CustomerInformationSO]
+
+	measure 'GP% SO' = DIVIDE(SUM(CustomerInformationSO[Margin]),SUM(CustomerInformationSO[Sales]),BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ab0ae6db-02d4-44a3-a30a-77648f784f1a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: db97d1de-4939-4be9-8272-78d6f388cd97
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bef8ad8e-c0a4-46f7-9b0c-f1605bdcbbbb
+		sourceLineageTag: OrderNum
+		summarizeBy: none
+		sourceColumn: OrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 87ca44e4-29ed-4954-a640-b9b0bcf81cfb
+		sourceLineageTag: SalesStatus
+		summarizeBy: none
+		sourceColumn: SalesStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ed371597-b51c-4a8c-8d63-441c9ddd6388
+		sourceLineageTag: DocStatus
+		summarizeBy: none
+		sourceColumn: DocStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 59a8a9f3-9e9d-4469-b401-4cae8d7ad3ea
+		sourceLineageTag: SalesType
+		summarizeBy: none
+		sourceColumn: SalesType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7f1767c7-22cc-428e-887d-df17352d2f41
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pick
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: a016cb39-a46d-49ba-b9ac-34565b6b1925
+		sourceLineageTag: Pick
+		summarizeBy: sum
+		sourceColumn: Pick
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5e4150ec-d548-4a2e-873b-c487ea62c0e6
+		sourceLineageTag: UnitCost_inv
+		summarizeBy: sum
+		sourceColumn: UnitCost_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_inv
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7bca5e6d-5a08-4141-8fb7-980d91b087ee
+		sourceLineageTag: Unit_inv
+		summarizeBy: none
+		sourceColumn: Unit_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ae87d5ff-24b6-4a35-8455-20dbdef003bb
+		sourceLineageTag: Qty_pur
+		summarizeBy: sum
+		sourceColumn: Qty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 19eb45bb-1697-4005-ba19-32f80e99996d
+		sourceLineageTag: UnitPrice_pur
+		summarizeBy: sum
+		sourceColumn: UnitPrice_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d161b7e5-e05c-4eff-ad17-e322a3477a2d
+		sourceLineageTag: UnitCost_pur
+		summarizeBy: sum
+		sourceColumn: UnitCost_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_pur
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6d4ed731-1a4e-447a-b799-9d004116b2dd
+		sourceLineageTag: Unit_pur
+		summarizeBy: none
+		sourceColumn: Unit_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_sales
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 21c4776e-ef5f-49f0-8b2c-3fb452d4c745
+		sourceLineageTag: Qty_sales
+		summarizeBy: sum
+		sourceColumn: Qty_sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice_sales
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f0fc1bc0-9797-4b5c-8d0b-f6f4e7e7f6c0
+		sourceLineageTag: UnitPrice_sales
+		summarizeBy: sum
+		sourceColumn: UnitPrice_sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost_sales
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 082306b7-d1ba-4fb9-ac68-a11a27f555a5
+		sourceLineageTag: UnitCost_sales
+		summarizeBy: sum
+		sourceColumn: UnitCost_sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_sales
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aff34db2-7462-4c29-8fed-e46a6be1ab45
+		sourceLineageTag: Unit_sales
+		summarizeBy: none
+		sourceColumn: Unit_sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b28ba275-ed6b-4245-9633-4878f47b3654
+		sourceLineageTag: Qty_inv
+		summarizeBy: sum
+		sourceColumn: Qty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e32624c8-a8b2-4ec4-a623-b7ec34284f78
+		sourceLineageTag: UnitPrice_inv
+		summarizeBy: sum
+		sourceColumn: UnitPrice_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 266d7d12-5621-41d4-afaa-bb187266312b
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8be69853-8618-4218-b930-e4addfb75534
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c93b928c-a9d2-4b9e-8f06-4834f54460b7
+		sourceLineageTag: BatchNum
+		summarizeBy: none
+		sourceColumn: BatchNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: abe2f94d-2109-4970-b949-57cfa9dd147a
+		sourceLineageTag: Sales
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 72ea0e19-0a50-4343-abaf-fac27815dcc4
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Margin
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 50371992-3300-47f8-a0d8-35937d865e53
+		sourceLineageTag: Margin
+		summarizeBy: sum
+		sourceColumn: Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Reference
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e987fc9a-dd73-4dd9-8b3b-2d5b66510635
+		sourceLineageTag: Reference
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column RequestedShippingDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 790bada4-891e-4a1f-9da8-500be7810000
+		sourceLineageTag: RequestedShippingDate
+		summarizeBy: none
+		sourceColumn: RequestedShippingDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(27)
+		lineageTag: bf971983-df8c-4016-ba85-d856aefb4a8e
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 003d186a-a289-4194-b47d-c5b0a5ad6f75
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 5562e373-d550-4426-987c-5f824625095c
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SalesRep
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e86d2231-7fc2-4a23-a52f-a74f86539765
+		sourceLineageTag: SalesRep
+		summarizeBy: none
+		sourceColumn: SalesRep
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationSO = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationSO
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

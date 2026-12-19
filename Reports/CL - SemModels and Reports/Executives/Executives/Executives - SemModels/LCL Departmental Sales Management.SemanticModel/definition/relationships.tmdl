@@ -1,0 +1,108 @@
+relationship fb165969-e880-a228-3058-cad351a7481f
+	fromColumn: BudgetFinByDept.Key
+	toColumn: Calendar.Key
+
+relationship d1f69f7c-aafe-d079-8036-beb1eec61b15
+	fromColumn: BudgetFinByDept.Division
+	toColumn: Division.Division
+
+relationship c1c98e79-1392-bfa3-b628-a6738dc27dad
+	fromColumn: BudgetFinByDept.Banner
+	toColumn: Banner.Banner
+
+relationship e6683c08-eed3-9305-40aa-9c31b5396faf
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_Dims.Dims
+	toColumn: Dims_Tbl.Dims
+
+relationship 14fe7baf-07bf-8da6-4be5-6c8557f2031d
+	fromColumn: BudgetFinByDept.'Department Breakdown'
+	toColumn: 'Department Breakdown'.DptBreakdown
+
+relationship e86ac301-06cf-a6bd-e875-6c4a700cac08
+	fromColumn: BudgetFinByDept.Department
+	toColumn: Department.Dpt
+
+relationship 38e9bdd6-090c-d531-b5f6-795a626f5062
+	fromColumn: SalesByDeptCat.Banner
+	toColumn: Banner.Banner
+
+relationship a03deae9-890e-b3f2-e6dc-9f3da9b5ef9e
+	fromColumn: SalesByDeptCat.Key
+	toColumn: Calendar.Key
+
+relationship e2a0137d-37df-57d2-c8f3-c76fbe2e0794
+	fromColumn: SalesByDeptCat.Division
+	toColumn: Division.Division
+
+relationship 96a34fb1-efed-4617-0257-98940a239bfa
+	fromColumn: SalesByDeptCat.Department
+	toColumn: Department.Dpt
+
+relationship 0b23cf42-ee74-7188-7341-0c5022e2f6ec
+	fromColumn: SalesByDeptCat.'Department Breakdown'
+	toColumn: 'Department Breakdown'.DptBreakdown
+
+relationship 6a16a642-7619-c2ab-1e77-d66b31afd3d9
+	fromColumn: BudgetFinByDept.'Department v2'
+	toColumn: 'Department v2'.Dptv2
+
+relationship f6d77bff-2cd6-cf2f-e4f2-83069fe89de2
+	fromColumn: SalesByDeptCat.'Department v2'
+	toColumn: 'Department v2'.Dptv2
+
+relationship b5913b1b-6cea-4809-9109-a706ae5a6141
+	fromColumn: SalesByDeptCat.'Department Breakdown v2'
+	toColumn: 'Department Breakdown v2'.'DptBreakdown v2'
+
+relationship 481091d9-3325-de07-080b-f579b2d9f971
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_Dims_v2.Dims_v2
+	toColumn: Dims_v2_Tbl.Dims
+
+relationship c4da79fb-3b90-b8d7-5155-1fce23a4ff6a
+	fromColumn: BudgetFinByDept.'Department Breakdown v2'
+	toColumn: 'Department Breakdown v2'.'DptBreakdown v2'
+
+relationship 836bcb25-4bbd-5c84-af13-594494b83665
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_CYMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 46551194-bd9d-0a5c-0999-1d2b591bf858
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_LYMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship df620904-84f0-b096-3ac7-6c2a2c953cab
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_Budget.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 6020bc34-a7e3-a9cd-3fc6-c1cbc3070c4a
+	fromColumn: BudgetFinByDept.'Department Breakdown v3'
+	toColumn: 'Department Breakdown v3'.'DptBreakdown v3'
+
+relationship 22072a93-6c23-6660-84fb-72d251f3c76d
+	fromColumn: SalesByDeptCat.'Department Breakdown v3'
+	toColumn: 'Department Breakdown v3'.'DptBreakdown v3'
+
+relationship 5d6959ed-0820-1c8f-03e0-b24e562d4d38
+	fromColumn: BudgetFinByDept.'Director v3'
+	toColumn: 'Director v3'.Dirv3
+
+relationship 187a966e-b210-cd25-9283-a5f247d46da4
+	fromColumn: SalesByDeptCat.'Director v3'
+	toColumn: 'Director v3'.Dirv3
+
+relationship 32d8fc8c-d9ff-4ef0-b860-1e85e2fcea47
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_Dims_v3.prm_Dims_v3
+	toColumn: Dims_v3_Tbl.Dims
+

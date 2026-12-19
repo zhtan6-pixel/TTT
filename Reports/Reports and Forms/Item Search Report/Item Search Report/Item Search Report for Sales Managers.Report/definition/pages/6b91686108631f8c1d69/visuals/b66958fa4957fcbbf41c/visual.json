@@ -1,0 +1,68 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "b66958fa4957fcbbf41c",
+    "position": {
+        "x": 744.1231374944853,
+        "y": 0,
+        "z": 2000,
+        "height": 70.84309133489461,
+        "width": 218.9695550351288,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportProducts"
+                                        }
+                                    },
+                                    "Property": "BrandEnglishName"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportProducts.BrandEnglishName",
+                            "nativeQueryRef": "Brand",
+                            "active": true,
+                            "displayName": "Brand"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

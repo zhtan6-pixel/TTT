@@ -1,0 +1,204 @@
+table SalesByDeptCat
+	lineageTag: b0c8d854-e019-441c-b720-b9bc2b3cfb06
+	sourceLineageTag: [datamart].[SalesByDeptCat]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: c066e554-a392-4b6a-9981-207f674c51dd
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 84cf65cc-30c4-4d38-8ddd-eb5db0ed8f8f
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 94c538ec-3dc4-4040-a881-4ac344a6a8b3
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 565f0483-3139-4b91-b3c8-2bdcb388e585
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fd4e327f-6f4a-4c8d-acd3-08cf75e830a5
+		sourceLineageTag: Department Breakdown
+		summarizeBy: none
+		sourceColumn: Department Breakdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department v2'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a87e294c-2232-462b-bffc-9365bc8b9057
+		sourceLineageTag: Department v2
+		summarizeBy: none
+		sourceColumn: Department v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown v2'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 08e5ec3c-0c65-4a95-9493-aebc1b246358
+		sourceLineageTag: Department Breakdown v2
+		summarizeBy: none
+		sourceColumn: Department Breakdown v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 434f0cbb-1654-4a2d-a390-5e30c139e322
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 79da6e9a-fc81-4a3e-a1dc-1b07f8fcd3b6
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 847a53ba-e16d-46e2-a58f-3b1d4b91abb4
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Sold'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 0af736ea-5a85-4b46-a097-633793cb9a5d
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Var'
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: 620234db-2197-40d3-8372-72d9224faead
+		sourceLineageTag: Cost Var
+		summarizeBy: sum
+		sourceColumn: Cost Var
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c4c3a526-af95-4a4d-b9ef-d303f00c587f
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Account'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 391aa1d7-8eda-4a9a-8cf7-1d63a98e1273
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column rn
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0d7cccae-d505-4041-8341-a8682b407ad8
+		sourceLineageTag: rn
+		summarizeBy: sum
+		sourceColumn: rn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5aa39b9f-1a5f-4eae-8137-2032601c7142
+		sourceLineageTag: Customer Name
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Director v3'
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 50e32920-d77f-4c2f-8d06-d74d780deb74
+		sourceLineageTag: Director v3
+		summarizeBy: none
+		sourceColumn: Director v3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown v3'
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 7ee0b69d-b4d2-4d15-ad9b-2d8b88eae7ef
+		sourceLineageTag: Department Breakdown v3
+		summarizeBy: none
+		sourceColumn: Department Breakdown v3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesByDeptCat = entity
+		mode: directLake
+		source
+			entityName: SalesByDeptCat
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,683 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "1b389c5a-64e5-aa52-44e2-982f36e24d7e",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "PTDSales",
+                "dependsOn": [
+                    {
+                        "activity": "Customers",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "1bbd2a4b-48d8-8e2e-456a-2d645f6addd8",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Items-Locations-Vendors",
+                "dependsOn": [
+                    {
+                        "activity": "Customers",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "7cada11c-24e4-ba7f-4f2d-528feed6eb5d",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Customers",
+                "dependsOn": [
+                    {
+                        "activity": "Salespersons - SalesTeams - SalesManagers",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "a84d5338-0ce6-8685-4a8a-187c6e0fb89f",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesInvoiceDetails",
+                "dependsOn": [
+                    {
+                        "activity": "SalesInvoices-StatCost",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "070fe75e-d31f-8dc1-451d-7ea60ab267ee",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "2QBudgetS",
+                "dependsOn": [
+                    {
+                        "activity": "2QSales",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "b8056d8a-39dd-9043-40d6-f08c55e9c7c6",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesHistory",
+                "dependsOn": [
+                    {
+                        "activity": "SalesInvoices-StatCost",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "Customers",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "93c04822-f178-bb1a-47ec-88231c6b9bdb",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "ItemShippedLot",
+                "dependsOn": [
+                    {
+                        "activity": "customershist",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "383c5db1-09e5-bc4d-465d-3cb9d9522962",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "BudgetF",
+                "dependsOn": [
+                    {
+                        "activity": "2QBudgetS",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "2ad9fe0d-a6ac-bb63-4a1d-3e949d3c138f",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesInvoices-StatCost",
+                "dependsOn": [
+                    {
+                        "activity": "SalesByItemBatchVendor",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "d308aebd-cf65-b762-4a28-abf648fecb6c",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "2QSales",
+                "dependsOn": [
+                    {
+                        "activity": "PTDSales",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "d5cc2ff1-41f3-8f15-4ddd-dc0e3c4ce67a",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesByItemBatchVendor",
+                "dependsOn": [
+                    {
+                        "activity": "fiscalweek",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "947321de-45dc-a9b5-40d5-8b5c2ab745a6",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesByClearanceLocation",
+                "dependsOn": [
+                    {
+                        "activity": "BudgetF",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "9b37666c-a9c2-a111-474d-e6ae28c69763",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesByDeptCat",
+                "dependsOn": [
+                    {
+                        "activity": "SalesHistory",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "24df848e-97fc-8e5b-4d08-f099d648ee11",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "BudgetFinByDept",
+                "dependsOn": [
+                    {
+                        "activity": "SalesByDeptCat",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "fedf4a68-0c98-a4d4-42a2-aa865c6dcaa3",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "LclDirectShipment",
+                "dependsOn": [
+                    {
+                        "activity": "SalesByClearanceLocation",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "e264aa99-6ab5-94c0-482c-a3f5837d7bdc",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Calendar",
+                "dependsOn": [
+                    {
+                        "activity": "Items-Locations-Vendors",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "9df5f802-8e05-abed-4971-2f9087262c77",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesRebateDetails",
+                "dependsOn": [
+                    {
+                        "activity": "SalesInvoiceDetails",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "3ee3f7cd-54e8-8883-4e2a-80cea0674fca",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "customershist",
+                "dependsOn": [
+                    {
+                        "activity": "Calendar",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "5325578e-5d50-bf23-47d6-fc6f8e2e72ef",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 31,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "AvgUnitCostAudit",
+                "dependsOn": [
+                    {
+                        "activity": "SalesInvoiceCostDetails",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "DailyInventorySnapshots",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "dbe92390-e943-8de4-4cab-09e4dc5ea76e",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 31,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "DailyInventorySnapshots",
+                "dependsOn": [
+                    {
+                        "activity": "fiscalweek",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "3d002dc3-44eb-b4bf-40b5-99fc70fd01c5",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 31,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesInvoiceCostDetails",
+                "dependsOn": [
+                    {
+                        "activity": "DailyInventorySnapshots",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "75f0d661-2546-ad9b-43a6-c823dc928890",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "SalesByItemCustomerTeam",
+                "dependsOn": [
+                    {
+                        "activity": "BudgetFinByDept",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "910c0357-6122-a8ae-4cab-074403b0e06d",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "BudgetSalesByCustomerTeam",
+                "dependsOn": [
+                    {
+                        "activity": "SalesByItemCustomerTeam",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "ac3ea89d-ecae-918f-4b59-eb3f4709f8bc",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "InventoryAgingByBatch - InventoryPerformance",
+                "dependsOn": [
+                    {
+                        "activity": "SalesInvoiceCostDetails",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "02851619-e7f7-ae24-482c-98dd9682cb6c",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "ActvsBudgetbyCustomers",
+                "dependsOn": [
+                    {
+                        "activity": "BudgetSalesByCustomerTeam",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "2a733bae-befa-8d92-420f-d30a005c8061",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Salespersons - SalesTeams - SalesManagers",
+                "dependsOn": [
+                    {
+                        "activity": "BudgetOwnerNameUpdate",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "7d3dbd12-64a2-8445-458c-f6421045c041",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "fiscalweek",
+                "dependsOn": []
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "fdbf41dc-c587-b6ec-4259-59953cbd224e",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon1"
+                },
+                "policy": {
+                    "timeout": "0.10:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "BudgetOwnerNameUpdate",
+                "dependsOn": [
+                    {
+                        "activity": "fiscalweek",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

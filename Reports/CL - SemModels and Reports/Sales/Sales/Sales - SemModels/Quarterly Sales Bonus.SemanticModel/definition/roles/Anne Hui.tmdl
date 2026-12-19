@@ -1,0 +1,9 @@
+role 'Anne Hui'
+	modelPermission: read
+
+	tablePermission QuarterlySalesBonus_Managers = LEFT([Team], 2) == "NA"
+
+	tablePermission QuarterlySalesBonus_Salesperson = LEFT([Team], 2) == "NA"
+
+	annotation PBI_Id = 5d1b5334c9024df590467a351307bef2
+

@@ -1,0 +1,61 @@
+table prm_Metrics
+	lineageTag: 08bfd543-97ee-41dd-9762-452d185c5ffb
+
+	column prm_Metrics
+		lineageTag: 82dc665e-a2c6-4c5a-805d-11c5dc9ef517
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Metrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Metrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Metrics Fields'
+		isHidden
+		lineageTag: ebcb13ba-83e1-4c3c-93f6-6a2805827f31
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Metrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Metrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: 37f0bbd2-670a-4f74-9706-ddab43cf4c2d
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Qty"), "Inventory Qty",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Value"), "Inventory Value",
+			    BLANK()
+			)
+		lineageTag: 08ecb618-b59c-47fb-abba-ffc4013b3b9d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Metrics = calculated
+		mode: import
+		source =
+				{
+				    ("InventQty", NAMEOF('Measures_General'[Inventory Qty]), 0),
+				    ("InventValue", NAMEOF('Measures_General'[Inventory Value]), 2)
+				}
+
+	annotation PBI_Id = e3f3af87beb746a2abcf402ec15da703
+

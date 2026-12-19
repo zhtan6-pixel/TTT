@@ -1,0 +1,63 @@
+table prm_Budget
+	lineageTag: d8a94db5-7821-41b8-9be5-a8293c80c6eb
+
+	column prm_Budget
+		lineageTag: ae24e80a-1921-4784-880e-c3332aebd6f9
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Budget Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Budget Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Budget Fields'
+		isHidden
+		lineageTag: 763b0a45-8add-4818-9300-9f6694358f7c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Budget Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Budget Order'
+		isHidden
+		formatString: 0
+		lineageTag: 086343ce-3bc2-4698-91ce-460813840b19
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Budget'[prm_Budget], "Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_Budget'[prm_Budget], "Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_Budget'[prm_Budget], "Margin%"), "Net Margin%",
+			    BLANK()
+			)
+		lineageTag: c9c43f57-6ee3-4e92-96df-8efd9caf0f3f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Budget = calculated
+		mode: import
+		source =
+				{
+				    ("Budget NetSales", NAMEOF('Measures_CY'[Budget NetSales]), 0),
+				    ("Budget NetProfit", NAMEOF('Measures_CY'[Budget NetProfit]), 1),
+				    ("BudGet NetMargin%", NAMEOF('Measures_CY'[Budget NetMargin%]), 2)
+				}
+
+	annotation PBI_Id = 78d7c76c05ad415f847d74d69413f163
+

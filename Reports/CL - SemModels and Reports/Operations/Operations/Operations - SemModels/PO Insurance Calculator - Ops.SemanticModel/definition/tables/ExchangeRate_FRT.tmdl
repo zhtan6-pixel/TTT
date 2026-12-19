@@ -1,0 +1,26 @@
+table ExchangeRate_FRT
+	lineageTag: 310c0be9-3e61-474d-a3a0-bb8cf6270d9e
+
+	measure 'ExchangeRate_FRT Value' = SELECTEDVALUE('ExchangeRate_FRT'[ExchangeRate_FRT])
+		formatString: 0.000
+		lineageTag: b4703f8a-17f9-4620-8a80-67786237368f
+
+	column ExchangeRate_FRT
+		formatString: 0.000
+		lineageTag: 0a6c50bf-ed30-414f-b376-6a1089d00b87
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition ExchangeRate_FRT = calculated
+		mode: import
+		source = GENERATESERIES(0, 10, 0.01)
+
+	annotation PBI_Id = d8579f1910b44f429b04def7b1454e90
+

@@ -1,0 +1,622 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "e018f70a8bfd09fb432c",
+    "position": {
+        "x": 0,
+        "y": 90.27237354085604,
+        "z": 1000,
+        "height": 630.7782101167315,
+        "width": 1450,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "Warehouse"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.Warehouse",
+                            "nativeQueryRef": "Warehouse"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "Item"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.Item",
+                            "nativeQueryRef": "Item"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "BatchNumber"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.BatchNumber",
+                            "nativeQueryRef": "BatchNumber"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "ExpiryDate"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.ExpiryDate",
+                            "nativeQueryRef": "ExpiryDate"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "UnitBatch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.UnitBatch",
+                            "nativeQueryRef": "Unit",
+                            "displayName": "Unit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "AvailPhysicalBatch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.AvailPhysicalBatch",
+                            "nativeQueryRef": "On Hand QTY",
+                            "displayName": "On Hand QTY"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "ReservePhysicalBatch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.ReservePhysicalBatch",
+                            "nativeQueryRef": "Reserve QTY",
+                            "displayName": "Reserve QTY"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "OnOrderAdjBatch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.OnOrderAdjBatch",
+                            "nativeQueryRef": "OnOrder (Outbound)",
+                            "displayName": "OnOrder (Outbound)"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "Avail QTY Batch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.Avail QTY Batch",
+                            "nativeQueryRef": "Available QTY",
+                            "displayName": "Available QTY"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "OnOrderedBatch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.OnOrderedBatch",
+                            "nativeQueryRef": "OnOrdered (Inbound)",
+                            "displayName": "OnOrdered (Inbound)"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportBatchLocation"
+                                                }
+                                            },
+                                            "Property": "Cost"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(ItemSearchReportBatchLocation.Cost)",
+                            "nativeQueryRef": "Total Cost",
+                            "displayName": "Total Cost"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBatchLocation"
+                                        }
+                                    },
+                                    "Property": "Total Unit Cost Batch"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBatchLocation.Total Unit Cost Batch",
+                            "nativeQueryRef": "Total Unit Cost",
+                            "displayName": "Total Unit Cost"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "ItemSearchReportBatchLocation"
+                                    }
+                                },
+                                "Property": "AvailPhysicalBatch"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "values": [
+                {
+                    "properties": {}
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "694.9611881220156D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "scopeId": {
+                                    "Comparison": {
+                                        "ComparisonKind": 0,
+                                        "Left": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "ItemSearchReportProducts"
+                                                    }
+                                                },
+                                                "Property": "productname"
+                                            }
+                                        },
+                                        "Right": {
+                                            "Literal": {
+                                                "Value": "'PRODUCT NAME'"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "197.9917918285752D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "scopeId": {
+                                    "Comparison": {
+                                        "ComparisonKind": 0,
+                                        "Left": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "ItemSearchReportProducts"
+                                                    }
+                                                },
+                                                "Property": "productinfo"
+                                            }
+                                        },
+                                        "Right": {
+                                            "Literal": {
+                                                "Value": "'PRODUCT INFO'"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "62D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportTO.Orderer"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "83D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.Warehouse"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "99D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.BatchNumber"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "81D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.ExpiryDate"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "40.84824604817386D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.UnitBatch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "102.17691794234584D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.AvailPhysicalBatch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "90.63308757318903D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.ReservePhysicalBatch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "87.63815086716485D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.OnOrderAdjBatch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "97.45915126967049D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.Avail QTY Batch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "91.58367450939248D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.OnOrderedBatch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "88D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(ItemSearchReportBatchLocation.Cost)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "71.1240137563749D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.Total Unit Cost Batch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "430.09667191414275D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportBatchLocation.Item"
+                    }
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "14D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 9,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "columnAdjustment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'fitToContent'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 9,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

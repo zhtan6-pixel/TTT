@@ -1,0 +1,489 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "6fc98ff0cad48f57dd5b",
+    "position": {
+        "x": 560.7387182869589,
+        "y": 458.9379390741479,
+        "z": 3000,
+        "height": 390.51446452127493,
+        "width": 719.2809154216645,
+        "tabOrder": 3000
+    },
+    "visual": {
+        "visualType": "lineClusteredColumnComboChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriod"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment2027.FiscalPeriod",
+                            "nativeQueryRef": "FiscalPeriod1",
+                            "active": true
+                        }
+                    ],
+                    "showAll": true
+                },
+                "Tooltips": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "YTP % Spent"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment2027.YTP % Spent",
+                            "nativeQueryRef": "YTP % Spent1"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "YTP Variance"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment2027.YTP Variance",
+                            "nativeQueryRef": "YTP Variance1"
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "YTP Actual"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment2027.YTP Actual",
+                            "nativeQueryRef": "YTP Actual1"
+                        }
+                    ]
+                },
+                "Y2": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "YTP Budget"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment2027.YTP Budget",
+                            "nativeQueryRef": "YTP Budget1"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "ActualEstimateExpenseByDepartment2027"
+                                    }
+                                },
+                                "Property": "FiscalPeriod"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "dataPoint": [
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 2,
+                                            "Percent": 0.6
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D64550'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ActualEstimateExpenseByDepartment2027.YTP Budget"
+                    }
+                }
+            ],
+            "lineStyles": [
+                {
+                    "properties": {
+                        "lineChartType": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'step'"
+                                }
+                            }
+                        },
+                        "lineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'solid'"
+                                }
+                            }
+                        },
+                        "strokeTransparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        },
+                        "strokeWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "2D"
+                                }
+                            }
+                        },
+                        "interpolationStep": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'center'"
+                                }
+                            }
+                        },
+                        "strokeLineJoin": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'miter'"
+                                }
+                            }
+                        },
+                        "areaShow": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "enableValueDataLabel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "enableDetailDataLabel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "detailLabelDisplayUnits": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "enableBackground": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "detailColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#094780'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "showSeries": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ActualEstimateExpenseByDepartment2027.YTP Budget"
+                    }
+                },
+                {
+                    "properties": {
+                        "dynamicLabelDetail": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "YTP % Spent"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "ActualEstimateExpenseByDepartment2027.YTP Budget",
+                        "highlightMatching": 1
+                    }
+                },
+                {
+                    "properties": {
+                        "showSeries": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ActualEstimateExpenseByDepartment2027.YTP Actual"
+                    }
+                }
+            ],
+            "valueAxis": [
+                {
+                    "properties": {
+                        "alignZeros": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "secShowAxisTitle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showAxisTitle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "end": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "MaxYTP"
+                                }
+                            }
+                        },
+                        "secEnd": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "MaxYTP"
+                                }
+                            }
+                        },
+                        "secStart": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "MinYTP"
+                                }
+                            }
+                        },
+                        "start": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment"
+                                        }
+                                    },
+                                    "Property": "MinYTP"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "a618eb96e8585df951ba",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ActualEstimateExpenseByDepartment2027"
+                            }
+                        },
+                        "Property": "FiscalPeriod"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "733dc913bbe5f7f018b1",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ActualEstimateExpenseByDepartment2027"
+                            }
+                        },
+                        "Property": "YTP Actual"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "56356dfce0ed451f54a9",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ActualEstimateExpenseByDepartment2027"
+                            }
+                        },
+                        "Property": "YTP Budget"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "833ac70e94bef2d5f839",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ActualEstimateExpenseByDepartment2027"
+                            }
+                        },
+                        "Property": "YTP % Spent"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "c77d62f0f5decf6e13f5",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ActualEstimateExpenseByDepartment2027"
+                            }
+                        },
+                        "Property": "YTP Variance"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

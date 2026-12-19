@@ -1,0 +1,213 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+    "themeCollection": {
+        "baseTheme": {
+            "name": "CY24SU10",
+            "reportVersionAtImport": {
+                "visual": "1.8.101",
+                "report": "2.0.101",
+                "page": "1.3.101"
+            },
+            "type": "SharedResources"
+        }
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "6a559547946a0bc284b9",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YrPrd_Calendar"
+                            }
+                        },
+                        "Property": "YearPeriod"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "y",
+                            "Entity": "YrPrd_Calendar",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "y"
+                                                            }
+                                                        },
+                                                        "Property": "YearPeriod"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "null"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "4ba22cf9d739b97ea057",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Items"
+                            }
+                        },
+                        "Property": "Item"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "i",
+                            "Entity": "Items",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "i"
+                                                            }
+                                                        },
+                                                        "Property": "Item"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "null"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "objects": {
+        "section": [
+            {
+                "properties": {
+                    "verticalAlignment": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Top'"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "outspacePane": [
+            {
+                "properties": {
+                    "expanded": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "true"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "resourcePackages": [
+        {
+            "name": "SharedResources",
+            "type": "SharedResources",
+            "items": [
+                {
+                    "name": "CY24SU10",
+                    "path": "BaseThemes/CY24SU10.json",
+                    "type": "BaseTheme"
+                }
+            ]
+        }
+    ],
+    "settings": {
+        "useStylableVisualContainerHeader": true,
+        "exportDataMode": "AllowSummarized",
+        "defaultDrillFilterOtherVisuals": true,
+        "allowChangeFilterTypes": true,
+        "useEnhancedTooltips": true,
+        "useDefaultAggregateDisplayName": true
+    }
+}

@@ -1,0 +1,97 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+    "name": "896c6b5e25531b82e0fc",
+    "position": {
+        "x": 332.5650557620818,
+        "y": 2.6394052044609664,
+        "z": 11000,
+        "height": 50.14869888475837,
+        "width": 134.6096654275093,
+        "tabOrder": 11000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Week"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Week",
+                            "nativeQueryRef": "Week",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        },
+                        "isInvertedSelectionMode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "selection": [
+                {
+                    "properties": {
+                        "selectAllCheckboxEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "73716dd8b3c60cd10010",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "Week"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

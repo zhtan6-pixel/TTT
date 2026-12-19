@@ -1,0 +1,245 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+    "name": "21be0d8e77d5fc0a5f76",
+    "position": {
+        "x": 70.56818181818181,
+        "y": 150.34090909090907,
+        "z": 4000,
+        "height": 555.340909090909,
+        "width": 1078.465909090909,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpidimsalesperson"
+                                        }
+                                    },
+                                    "Property": "name"
+                                }
+                            },
+                            "queryRef": "kpidimsalesperson.name",
+                            "nativeQueryRef": "SalesPerson",
+                            "displayName": "SalesPerson"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Incentive Revenue by Rep"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Incentive Revenue by Rep",
+                            "nativeQueryRef": "Sales Incentive Revenue by Rep"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesBudget"
+                                                }
+                                            },
+                                            "Property": "Budget Sales"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesBudget.Budget Sales)",
+                            "nativeQueryRef": "Sum of Budget Sales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Profit by Rep"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Profit by Rep",
+                            "nativeQueryRef": "Sales Profit by Rep"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesBudget"
+                                                }
+                                            },
+                                            "Property": "Budget Profit"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesBudget.Budget Profit)",
+                            "nativeQueryRef": "Sum of Budget Profit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Profit Margin by Rep %"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Profit Margin by Rep %",
+                            "nativeQueryRef": "Sales Profit Margin by Rep %"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesInvoiceLine"
+                                        }
+                                    },
+                                    "Property": "Active SKU"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesInvoiceLine.Active SKU",
+                            "nativeQueryRef": "Active SKU"
+                        }
+                    ]
+                }
+            }
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "e2f10170ee0d194b4aac",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpidimsalesperson"
+                            }
+                        },
+                        "Property": "name"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "4f09cc150b771ca3c059",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiSalesIncentiveBySalesRep"
+                            }
+                        },
+                        "Property": "Sales Incentive Revenue by Rep"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "5c7715054db2eea5ac2a",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesBudget"
+                                    }
+                                },
+                                "Property": "Budget Sales"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "44fd367adc5ac662bcd7",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiSalesIncentiveBySalesRep"
+                            }
+                        },
+                        "Property": "Sales Profit by Rep"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "54f129eec3929e8ed6ce",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesBudget"
+                                    }
+                                },
+                                "Property": "Budget Profit"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "8af86e3a6618e10ee787",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiSalesIncentiveBySalesRep"
+                            }
+                        },
+                        "Property": "Sales Profit Margin by Rep %"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "f9808ad6865203adb18d",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesInvoiceLine"
+                            }
+                        },
+                        "Property": "Active SKU"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

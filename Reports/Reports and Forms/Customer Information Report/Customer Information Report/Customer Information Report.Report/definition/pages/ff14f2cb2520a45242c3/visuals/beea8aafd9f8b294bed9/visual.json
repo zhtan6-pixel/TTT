@@ -1,0 +1,77 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "beea8aafd9f8b294bed9",
+    "position": {
+        "x": 1337.1605896043443,
+        "y": 0,
+        "z": 6000,
+        "height": 70.94647013188518,
+        "width": 164.7401086113266,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationInvoices"
+                                        }
+                                    },
+                                    "Property": "Salesperson"
+                                }
+                            },
+                            "queryRef": "CustomerInformationInvoices.Salesperson",
+                            "nativeQueryRef": "Salesperson",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "89b216ac1f2cb0709494",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "CustomerInformationInvoices"
+                            }
+                        },
+                        "Property": "Salesperson"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

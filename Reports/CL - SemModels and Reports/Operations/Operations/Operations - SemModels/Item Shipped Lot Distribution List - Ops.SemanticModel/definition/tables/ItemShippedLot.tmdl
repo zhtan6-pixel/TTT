@@ -1,0 +1,283 @@
+table ItemShippedLot
+	lineageTag: 0dc33f51-68d8-441c-966d-d9633f9d14d1
+	sourceLineageTag: [datamart].[ItemShippedLot]
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8d3d8dca-dbbd-4cad-8a3d-12ae9e0c1f2f
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Desc'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 41b6a994-b7cc-4b9a-a9d1-7a61269da140
+		sourceLineageTag: Item Desc
+		summarizeBy: none
+		sourceColumn: Item Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Physical Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: a4d1dc53-f9d4-4e83-9730-f2e934d4ffc0
+		sourceLineageTag: Physical Date
+		summarizeBy: none
+		sourceColumn: Physical Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 25aca0b3-335f-4a86-a958-c2b32aa548ee
+		sourceLineageTag: Invoice Date
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Invoice Number'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fe2173c4-172b-448a-8032-434d5899e0be
+		sourceLineageTag: Invoice Number
+		summarizeBy: none
+		sourceColumn: Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Number'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b41180a4-5e17-443b-9a2a-355f853a78a2
+		sourceLineageTag: Order Number
+		summarizeBy: none
+		sourceColumn: Order Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Packing Slip'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cfc68335-2112-4a61-a59f-b4a7a5e4c5d6
+		sourceLineageTag: Packing Slip
+		summarizeBy: none
+		sourceColumn: Packing Slip
+
+		annotation SummarizationSetBy = Automatic
+
+	column Batch
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7c716fa8-f452-4d09-995c-6a40702549dc
+		sourceLineageTag: Batch
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 24367baa-1b17-4f82-97bd-68da2a8d9948
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a8d104d5-3daf-42ec-877e-fc5c48d3e262
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f175d5c3-112d-42de-8891-6476a585ae7a
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WMS Location'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a2e4b6fa-34d0-4cd6-a857-9490688eb8b6
+		sourceLineageTag: WMS Location
+		summarizeBy: none
+		sourceColumn: WMS Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expired Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 6f86d5d6-2395-4a97-a2dc-dbd3ce31cc16
+		sourceLineageTag: Expired Date
+		summarizeBy: none
+		sourceColumn: Expired Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Best Before Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: aaa70735-8775-49f2-8b70-a00e2fc5c29e
+		sourceLineageTag: Best Before Date
+		summarizeBy: none
+		sourceColumn: Best Before Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Customer Account'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 173dac74-051d-4b2b-8191-27c5c3d591ed
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ac42e176-0999-43b9-8744-172f9e9a9ff4
+		sourceLineageTag: Customer Name
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ce234800-a0e1-4538-b303-b35d1cc59f80
+		sourceLineageTag: Phone
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Street
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab4325e7-2e1e-4481-a461-b49de2b52c5c
+		sourceLineageTag: Street
+		summarizeBy: none
+		sourceColumn: Street
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fe53a302-4aed-48fc-aee3-1677828c621a
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 21323da6-29f7-4561-a470-0a8516f7d231
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Code'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b09c5610-dfab-4653-bf74-808aa59ee902
+		sourceLineageTag: Zip Code
+		summarizeBy: none
+		sourceColumn: Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fb800ea2-7a79-4017-ab2e-a9ed92d05526
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4a6c3618-19e6-4048-8eda-34c7b42821d9
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8931b262-c98b-4f7d-abfe-b575bfd3cd59
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemShippedLot = entity
+		mode: directLake
+		source
+			entityName: ItemShippedLot
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

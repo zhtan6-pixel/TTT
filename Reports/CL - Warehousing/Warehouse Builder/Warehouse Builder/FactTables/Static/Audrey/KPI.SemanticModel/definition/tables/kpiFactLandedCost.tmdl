@@ -1,0 +1,163 @@
+table kpiFactLandedCost
+	lineageTag: 141a37a5-bde5-4398-849f-a7bd421d3bd2
+	sourceLineageTag: [datamart].[kpiFactLandedCost]
+
+	column PONumber
+		dataType: string
+		lineageTag: fdbc0715-7e23-4972-8991-772d2334157b
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: e2366bf8-fba6-4602-8262-feabd3dd7b4d
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		lineageTag: 690583f9-763d-4b03-9cb4-94aef92a264e
+		sourceLineageTag: BatchID
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchKey
+		dataType: string
+		lineageTag: 48774a4b-5270-4cf2-8efe-c42c29ecd21a
+		sourceLineageTag: BatchKey
+		summarizeBy: none
+		sourceColumn: BatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventTransID
+		dataType: string
+		lineageTag: 7984ea81-e71a-4546-8fe2-2bda8df52c58
+		sourceLineageTag: InventTransID
+		summarizeBy: none
+		sourceColumn: InventTransID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: 1848ff82-1a85-4dfd-8087-469ed9a51a78
+		sourceLineageTag: SiteID
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllocatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 993ef756-0328-4c32-aa14-6da0f6d0de67
+		sourceLineageTag: AllocatedDate
+		summarizeBy: none
+		sourceColumn: AllocatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipCostTypeID
+		dataType: string
+		lineageTag: 1bac4ac5-1269-4762-8982-d8a745afa41c
+		sourceLineageTag: ShipCostTypeID
+		summarizeBy: none
+		sourceColumn: ShipCostTypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCategory
+		dataType: string
+		lineageTag: 0efdcaa8-a396-40cf-b909-14831ecb1b27
+		sourceLineageTag: CostCategory
+		summarizeBy: none
+		sourceColumn: CostCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostType
+		dataType: string
+		lineageTag: 7b33cc01-8548-4724-8ca7-c228c0ec496b
+		sourceLineageTag: CostType
+		summarizeBy: none
+		sourceColumn: CostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReversedRaw
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d6d5d20-a2fd-4d38-875d-8df641538df1
+		sourceLineageTag: ReversedRaw
+		summarizeBy: sum
+		sourceColumn: ReversedRaw
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrencyCode
+		dataType: string
+		lineageTag: b94a561b-e72b-472c-a4c1-25529c15135c
+		sourceLineageTag: CurrencyCode
+		summarizeBy: none
+		sourceColumn: CurrencyCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExchangeRateRaw
+		dataType: double
+		lineageTag: 8da9fff9-8ffa-463e-9f44-30eecee914be
+		sourceLineageTag: ExchangeRateRaw
+		summarizeBy: sum
+		sourceColumn: ExchangeRateRaw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostAmountSourceCurrency
+		dataType: double
+		lineageTag: af1001aa-663f-4f7e-8d51-21bca8b92502
+		sourceLineageTag: CostAmountSourceCurrency
+		summarizeBy: sum
+		sourceColumn: CostAmountSourceCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocationScope
+		dataType: string
+		lineageTag: bb91f76f-e71c-45c7-9147-242e091749cc
+		sourceLineageTag: AllocationScope
+		summarizeBy: none
+		sourceColumn: AllocationScope
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExchangeRate
+		dataType: double
+		lineageTag: f9d5237c-9916-4bdf-a606-e37b748db1d7
+		sourceLineageTag: ExchangeRate
+		summarizeBy: sum
+		sourceColumn: ExchangeRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition kpiFactLandedCost = entity
+		mode: directLake
+		source
+			entityName: kpiFactLandedCost
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

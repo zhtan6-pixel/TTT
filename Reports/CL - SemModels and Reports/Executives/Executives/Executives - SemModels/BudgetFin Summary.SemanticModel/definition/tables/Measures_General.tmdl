@@ -1,0 +1,78 @@
+table Measures_General
+	lineageTag: ee0795c5-ed0c-493b-a45a-22cf78092368
+
+	measure 'Cost Variance' = ```
+			
+			VAR SelectedVal = SELECTEDVALUE('prm_CostVar'[prm_CostVar])
+			RETURN 
+			[Net Sales] * SelectedVal
+			```
+		lineageTag: 0f182650-8aae-44e8-b23c-3165775c9c45
+
+	measure 'Net Sales' = SUM('BudgetFinSummary'[Net Sales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f67d9ac0-71e7-4599-90f4-e90f0f81f38b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Net Profit' = SUM('BudgetFinSummary'[Net Profit])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0f36041d-5657-4e73-a50d-9fd89117516b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Rebates = SUM(BudgetFinSummary[Rebates])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6bc04200-9277-4e4a-9a13-8ae618e34667
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Sales' = [Net Sales] + [Rebates]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8b468334-4dfb-419f-9807-cc68be65cb35
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Cogs = [Net Sales] - [Net Profit] - [Cost Variance]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6f341f35-5394-495b-81f6-28e6eaa3c183
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' = [Gross Sales] - [Cogs]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e60fcf67-0836-4b13-88a8-480a84162660
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin' = DIVIDE( [Gross Profit], [Gross Sales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 820cfdd6-92d0-487f-9d2e-da0288bf0fd8
+
+	measure 'Net Margin%' = DIVIDE( [Net Profit], [Net Sales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b81717df-8e60-40c4-920a-e5ece19f2382
+
+	measure 'Net Cost' = ```
+			[Cogs] + [Cost Variance] 
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0bbe8900-6709-4ea7-8482-441cc7f72872
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Value
+		formatString: 0
+		lineageTag: b5273d00-ab73-424e-8bc6-eecb416bc0d4
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = c2726153a11b48f9ad670b4cc033e52a
+

@@ -1,0 +1,247 @@
+table Measures_Rank&Filter
+	lineageTag: 5d77d36f-c2d3-424c-ae61-e9bdf88fd402
+
+	measure TopItemsBySalesMetrics =
+			
+			VAR SelMetricName = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR FilteredBy =
+			    FILTER(
+			        ALLSELECTED('Items'),
+			        NOT ISBLANK(
+			            SWITCH(
+			                SelMetricName,
+			                "Gross Sales", CALCULATE([Gross Sales]),
+			                "Gross Profit", CALCULATE([Gross Profit]),
+			                "Gross Margin%", CALCULATE([Gross Margin%]),
+			                "Net Sales", CALCULATE([Net Sales]),
+			                "Net Profit", CALCULATE([Net Profit]),
+			                "Net Margin%", CALCULATE([Net Margin%]),
+			                "Quantity Sold", CALCULATE([Quantity Sold]),
+			                "Customer Count", CALCULATE([Customer Count]),
+			                BLANK()
+			            )
+			        ) &&
+			        SWITCH(
+			            SelMetricName,
+			            "Gross Sales", CALCULATE([Gross Sales]),
+			            "Gross Profit", CALCULATE([Gross Profit]),
+			            "Gross Margin%", CALCULATE([Gross Margin%]),
+			            "Net Sales", CALCULATE([Net Sales]),
+			            "Net Profit", CALCULATE([Net Profit]),
+			            "Net Margin%", CALCULATE([Net Margin%]),
+			            "Quantity Sold", CALCULATE([Quantity Sold]),
+			            "Customer Count", CALCULATE([Customer Count]),
+			            BLANK()
+			        ) <> 0
+			    )
+			RETURN
+			IF(
+			    ISINSCOPE('Items'[ItemInfo]),
+			    RANKX(
+			        FilteredBy,
+			        SWITCH(
+			            SelMetricName,
+			            "Gross Sales", CALCULATE([Gross Sales]),
+			            "Gross Profit", CALCULATE([Gross Profit]),
+			            "Gross Margin%", CALCULATE([Gross Margin%]),
+			            "Net Sales", CALCULATE([Net Sales]),
+			            "Net Profit", CALCULATE([Net Profit]),
+			            "Net Margin%", CALCULATE([Net Margin%]),
+			            "Quantity Sold", CALCULATE([Quantity Sold]),
+			            "Customer Count", CALCULATE([Customer Count]),
+			            BLANK()
+			        ),
+			        ,
+			        DESC,
+			        Dense
+			    ),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: e62fb9ae-3ad8-4111-bfd3-c906362de14a
+
+	measure BottomItemsBySalesMetrics =
+			
+			VAR SelMetricName = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR FilteredBy =
+			    FILTER(
+			        ALLSELECTED('Items'),
+			        NOT ISBLANK(
+			            SWITCH(
+			                SelMetricName,
+			                "Gross Sales", CALCULATE([Gross Sales]),
+			                "Gross Profit", CALCULATE([Gross Profit]),
+			                "Gross Margin%", CALCULATE([Gross Margin%]),
+			                "Net Sales", CALCULATE([Net Sales]),
+			                "Net Profit", CALCULATE([Net Profit]),
+			                "Net Margin%", CALCULATE([Net Margin%]),
+			                "Quantity Sold", CALCULATE([Quantity Sold]),
+			                "Customer Count", CALCULATE([Customer Count]),
+			                BLANK()
+			            )
+			        ) &&
+			        SWITCH(
+			            SelMetricName,
+			            "Gross Sales", CALCULATE([Gross Sales]),
+			            "Gross Profit", CALCULATE([Gross Profit]),
+			            "Gross Margin%", CALCULATE([Gross Margin%]),
+			            "Net Sales", CALCULATE([Net Sales]),
+			            "Net Profit", CALCULATE([Net Profit]),
+			            "Net Margin%", CALCULATE([Net Margin%]),
+			            "Quantity Sold", CALCULATE([Quantity Sold]),
+			            "Customer Count", CALCULATE([Customer Count]),
+			            BLANK()
+			        ) <> 0
+			    )
+			RETURN
+			IF(
+			    ISINSCOPE('Items'[ItemInfo]),
+			    RANKX(
+			        FilteredBy,
+			        SWITCH(
+			            SelMetricName,
+			            "Gross Sales", CALCULATE([Gross Sales]),
+			            "Gross Profit", CALCULATE([Gross Profit]),
+			            "Gross Margin%", CALCULATE([Gross Margin%]),
+			            "Net Sales", CALCULATE([Net Sales]),
+			            "Net Profit", CALCULATE([Net Profit]),
+			            "Net Margin%", CALCULATE([Net Margin%]),
+			            "Quantity Sold", CALCULATE([Quantity Sold]),
+			            "Customer Count", CALCULATE([Customer Count]),
+			            BLANK()
+			        ),
+			        ,
+			        ASC,
+			        Skip
+			    ),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 06788f7e-e846-4437-98d1-878ace2a2f7f
+
+	measure 'Items TopN Filter' =
+			
+			VAR TopRank = [TopItemsBySalesMetrics]
+			
+			RETURN
+			IF(
+			    ISBLANK(TopRank),
+			    0,
+			    IF(
+			        TopRank >= [TopN MinValue] && TopRank <= [TopN MaxValue],
+			        1,
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: e679aae6-72b0-4fd2-8099-f25f5147836f
+
+	measure 'Items BottomN Filter' =
+			
+			VAR BottomRank = [BottomItemsBySalesMetrics]
+			
+			RETURN
+			IF(
+			    ISBLANK(BottomRank),
+			    0,
+			    IF(
+			        BottomRank >= [BottomN MinValue] && BottomRank <= [BottomN MaxValue],
+			        1,
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 0f1934bf-5691-468d-8db2-761acb8de9cb
+
+	measure TopCustsBySalesMetrics =
+			
+			VAR SelMetricName = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR FilteredBy =
+			    FILTER(
+			        ALLSELECTED('Customers'),
+			        NOT ISBLANK(
+			            SWITCH(
+			                SelMetricName,
+			                "Gross Sales", CALCULATE([Gross Sales]),
+			                "Gross Profit", CALCULATE([Gross Profit]),
+			                "Gross Margin%", CALCULATE([Gross Margin%]),
+			                "Net Sales", CALCULATE([Net Sales]),
+			                "Net Profit", CALCULATE([Net Profit]),
+			                "Net Margin%", CALCULATE([Net Margin%]),
+			                "Quantity Sold", CALCULATE([Quantity Sold]),
+			                "Sku", CALCULATE([Sku]),
+			                BLANK()
+			            )
+			        ) &&
+			        SWITCH(
+			            SelMetricName,
+			            "Gross Sales", CALCULATE([Gross Sales]),
+			            "Gross Profit", CALCULATE([Gross Profit]),
+			            "Gross Margin%", CALCULATE([Gross Margin%]),
+			            "Net Sales", CALCULATE([Net Sales]),
+			            "Net Profit", CALCULATE([Net Profit]),
+			            "Net Margin%", CALCULATE([Net Margin%]),
+			            "Quantity Sold", CALCULATE([Quantity Sold]),
+			            "Sku", CALCULATE([Sku]),
+			            BLANK()
+			        ) <> 0
+			    )
+			RETURN
+			IF(
+			    ISINSCOPE('Customers'[CustInfo]),
+			    RANKX(
+			        FilteredBy,
+			        SWITCH(
+			            SelMetricName,
+			            "Gross Sales", CALCULATE([Gross Sales]),
+			            "Gross Profit", CALCULATE([Gross Profit]),
+			            "Gross Margin%", CALCULATE([Gross Margin%]),
+			            "Net Sales", CALCULATE([Net Sales]),
+			            "Net Profit", CALCULATE([Net Profit]),
+			            "Net Margin%", CALCULATE([Net Margin%]),
+			            "Quantity Sold", CALCULATE([Quantity Sold]),
+			            "Sku", CALCULATE([Sku]),
+			            BLANK()
+			        ),
+			        ,
+			        DESC,
+			        DENSE
+			    ),
+			    BLANK()
+			)
+		lineageTag: 7bf437e8-f7cf-4a15-8004-2da450a77380
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Custs TopN Filter' =
+			
+			VAR TopRank = [TopCustsBySalesMetrics]
+			
+			RETURN
+			IF(
+			    ISBLANK(TopRank),
+			    0,
+			    IF(
+			        TopRank >= [TopN MinValue] && TopRank <= [TopN MaxValue],
+			        1,
+			        0
+			    )
+			)
+		formatString: 0
+		lineageTag: 1ef804bc-f6ac-496e-b99d-56c054e1d0f3
+
+	column Value
+		formatString: 0
+		lineageTag: eb5668ef-ebcd-4636-b59d-61710416d2a2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Rank&Filter = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = bd0a7d784ba14cba88b2581d40164003
+

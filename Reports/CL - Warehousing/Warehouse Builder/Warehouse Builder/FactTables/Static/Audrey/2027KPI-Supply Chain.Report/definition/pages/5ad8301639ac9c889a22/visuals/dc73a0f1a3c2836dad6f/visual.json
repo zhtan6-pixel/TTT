@@ -1,0 +1,137 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "dc73a0f1a3c2836dad6f",
+    "position": {
+        "x": 41.95341544219924,
+        "y": 692.2313547962874,
+        "z": 11,
+        "height": 354.85597228193524,
+        "width": 999.8897347057485,
+        "tabOrder": 11
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "DimFiscalPeriod"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriodKey"
+                                }
+                            },
+                            "queryRef": "DimFiscalPeriod.FiscalPeriodKey",
+                            "nativeQueryRef": "FiscalPeriodKey",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "SC Margin%"
+                                }
+                            },
+                            "queryRef": "KPI Measure.SC Margin%",
+                            "nativeQueryRef": "SC Margin%",
+                            "format": "0.00 %;-0.00 %;0.00 %"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "DimFiscalPeriod"
+                                    }
+                                },
+                                "Property": "FiscalPeriodKey"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "categoryAxis": [
+                {
+                    "properties": {
+                        "axisType": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Categorical'"
+                                }
+                            }
+                        },
+                        "autoExpand": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "concatenateLabels": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "lineStyles": [
+                {
+                    "properties": {
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

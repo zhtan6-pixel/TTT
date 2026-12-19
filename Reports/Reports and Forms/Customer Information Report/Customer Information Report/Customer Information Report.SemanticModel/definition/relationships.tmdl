@@ -1,0 +1,42 @@
+relationship ca310289-7061-dc56-be12-42fde6040097
+	fromColumn: CustomerInformationInvoices.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship 83145573-33cb-3f52-55cc-0ca9ffb5dcc9
+	toCardinality: many
+	fromColumn: CustomerInformationPriceList.PriceList
+	toColumn: CustomerInformationCustomers.PriceList
+
+relationship cb85b411-e593-bf3b-6ca9-e7ac0f977b93
+	fromColumn: CustomerPurchasedItemReport.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship da2e5e73-26de-36a9-ed44-3599a4edeead
+	fromColumn: CustomerInformationAddress.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship 085ecf35-a78c-9266-1f6c-e171dc93acfe
+	fromColumn: CustomerInformationContact.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship 00c4c90f-d4f3-d696-8b4d-53061b13dc1e
+	fromColumn: CustomerInformationTopItem.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship 9c11ce10-16d4-f845-7a43-8e5edfaae026
+	fromColumn: CustomerInformationSO.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship c05028e0-421e-05d1-4438-2b70039b53a3
+	toCardinality: many
+	fromColumn: CustomerInformationTopItemImages.ItemNo
+	toColumn: CustomerInformationTopItem.ItemNo
+
+relationship 2e8af238-8a49-678b-87b3-7eabd03d9cbc
+	fromColumn: CustomerAgingReport.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+
+relationship d1bec0b2-7fdf-0c83-848a-9a6dc5da045c
+	fromColumn: CustomerInformationARCollect.CustomerCode
+	toColumn: CustomerInformationCustomers.CustomerCode
+

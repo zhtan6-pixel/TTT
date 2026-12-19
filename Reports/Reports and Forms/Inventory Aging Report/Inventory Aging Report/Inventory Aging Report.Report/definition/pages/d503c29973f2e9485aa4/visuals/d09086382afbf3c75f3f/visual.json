@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "d09086382afbf3c75f3f",
+    "position": {
+        "x": 985.2901398071358,
+        "y": 0,
+        "z": 5000,
+        "height": 64.79087452471482,
+        "width": 223.574144486692,
+        "tabOrder": 5000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                        }
+                                    },
+                                    "Property": "DaysSinceReceived"
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.DaysSinceReceived",
+                            "nativeQueryRef": "DaysSinceReceived",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

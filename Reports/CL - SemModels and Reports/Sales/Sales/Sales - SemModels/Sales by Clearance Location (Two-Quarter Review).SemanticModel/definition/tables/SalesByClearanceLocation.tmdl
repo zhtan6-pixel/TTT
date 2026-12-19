@@ -1,0 +1,139 @@
+table SalesByClearanceLocation
+	lineageTag: 3478634b-dd69-4b7e-888d-53fb09ab6120
+	sourceLineageTag: [datamart].[SalesByClearanceLocation]
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 32b767cf-de16-45ff-9673-ab23ed38d160
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 680f56ed-5360-4859-a832-afc1f974e2d8
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e9e908e2-3705-4e91-b265-b0747c35597a
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Batch
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 28c10f2d-7246-42db-8049-c733a254f191
+		sourceLineageTag: Batch
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 12bdfef2-0873-4c94-8be0-ba788235d125
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 667fc186-0b52-43bf-96e0-759fa0490492
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Sold'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: af57761b-9488-4894-968f-bce260a8626c
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a0eb6666-ad1c-44e1-ab4c-a037d37dceb2
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6e02d5ee-0f39-4fcd-9ff0-1237b7c718a5
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: cec34c38-5273-4cbb-aa1c-b0b3c30b4b4b
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriodWeek
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: fb910c5e-bfb5-4a70-b0da-11d6e201b294
+		sourceLineageTag: YearPeriodWeek
+		summarizeBy: none
+		sourceColumn: YearPeriodWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(21)
+		lineageTag: 8f31d849-3199-485c-a610-dd5b7a984289
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesByClearanceLocation = entity
+		mode: directLake
+		source
+			entityName: SalesByClearanceLocation
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,26 @@
+table Divisions
+	lineageTag: e1216c9d-d394-4425-b1e6-fbf472a1a7c8
+
+	column Division
+		lineageTag: cfa80aaa-addb-42d6-9bc7-c10783a047b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Division]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Divisions = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Division", STRING,
+				    {
+				        { "AB"},
+				        { "BC"},
+				        { "ON"}
+				    }
+				)
+
+	annotation PBI_Id = 2219ab4f0aeb4e9dbb57b7be02c098a4
+

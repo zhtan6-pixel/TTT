@@ -1,0 +1,152 @@
+table kpiFactNewSKU
+	lineageTag: bf802448-1b0a-4444-ab3c-d27e1bc9d910
+	sourceLineageTag: [datamart].[kpiFactNewSKU]
+
+	column ItemID
+		dataType: string
+		lineageTag: a2fb7ab0-81ce-423c-b922-287c99cbd946
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPONumber
+		dataType: string
+		lineageTag: 3dcb0842-21e6-4988-92fa-dcd9c9cec728
+		sourceLineageTag: FirstPONumber
+		summarizeBy: none
+		sourceColumn: FirstPONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPOCreatedDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 859fa98d-b06c-4060-a2e6-279f7d660a18
+		sourceLineageTag: FirstPOCreatedDateTime
+		summarizeBy: none
+		sourceColumn: FirstPOCreatedDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPOCreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a1c665cd-d407-4760-bf26-d55d3e98a65a
+		sourceLineageTag: FirstPOCreatedDate
+		summarizeBy: none
+		sourceColumn: FirstPOCreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Buyer
+		dataType: string
+		lineageTag: 8781b02b-80e3-4ba4-8c57-86c1683c8b54
+		sourceLineageTag: Buyer
+		summarizeBy: none
+		sourceColumn: Buyer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		lineageTag: dd17abad-9fb7-4c1e-84bc-416b2f091a22
+		sourceLineageTag: Vendor
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		lineageTag: 4da04d1a-d84e-4bc9-b162-81ac6f138ae0
+		sourceLineageTag: VendorName
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkflowType
+		dataType: string
+		lineageTag: b4c0e151-78b8-4918-8100-970cfddca789
+		sourceLineageTag: WorkflowType
+		summarizeBy: none
+		sourceColumn: WorkflowType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchStatus
+		dataType: string
+		lineageTag: 43467435-daef-4408-9326-0c912c17f725
+		sourceLineageTag: PurchStatus
+		summarizeBy: none
+		sourceColumn: PurchStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column GITRowCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 92d59c1b-3bfc-41da-b8f0-d6a15b063a13
+		sourceLineageTag: GITRowCount
+		summarizeBy: sum
+		sourceColumn: GITRowCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column GITReceivedRows
+		dataType: int64
+		formatString: 0
+		lineageTag: eda191df-9dc5-48b9-b40c-38c681d35412
+		sourceLineageTag: GITReceivedRows
+		summarizeBy: sum
+		sourceColumn: GITReceivedRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column GITInTransitRows
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cbf78b4-5285-4142-bc5d-9b00c9330709
+		sourceLineageTag: GITInTransitRows
+		summarizeBy: sum
+		sourceColumn: GITInTransitRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedStatus
+		dataType: string
+		lineageTag: 3185f33c-8aef-42ef-88ab-1ad5e4a2e8ee
+		sourceLineageTag: ReceivedStatus
+		summarizeBy: none
+		sourceColumn: ReceivedStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewSKUCountMVP
+		dataType: int64
+		formatString: 0
+		lineageTag: 05f1af85-2247-4d1c-80b0-1b6d9a3ca202
+		sourceLineageTag: NewSKUCountMVP
+		summarizeBy: sum
+		sourceColumn: NewSKUCountMVP
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPIStatus
+		dataType: string
+		lineageTag: cb15c7b0-5f1d-485f-951a-49c48928c5d4
+		sourceLineageTag: KPIStatus
+		summarizeBy: none
+		sourceColumn: KPIStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiFactNewSKU = entity
+		mode: directLake
+		source
+			entityName: kpiFactNewSKU
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

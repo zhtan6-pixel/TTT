@@ -1,0 +1,7 @@
+role Purchasing
+	modelPermission: read
+
+	tablePermission ActualEstimateExpenseByDepartment = [DepartmentMgt] == "Purchasing" || LEFT([MainAccount], 6) = "340100"
+
+	annotation PBI_Id = dc6530c065e242c0828262f3285a649c
+

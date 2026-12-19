@@ -1,0 +1,17 @@
+table Threshold_Tbl
+	lineageTag: f3cce1af-6dbd-4196-808b-f8275a88854a
+
+	column 'Threshold Value'
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 78ee0e46-c6ce-459e-9172-522b1f134db6
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Threshold_Tbl = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.5, 0.00001)
+
+	annotation PBI_Id = 6543805483f04a39be32e9725cff9555
+

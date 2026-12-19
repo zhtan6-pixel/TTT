@@ -1,0 +1,103 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "c07472d1a2eacb591038",
+    "position": {
+        "x": 30.681818181818176,
+        "y": 349.77272727272725,
+        "z": 1000,
+        "height": 297.6136363636363,
+        "width": 684.2045454545454,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimDate"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriod"
+                                }
+                            },
+                            "queryRef": "kpiDimDate.FiscalPeriod",
+                            "nativeQueryRef": "FiscalPeriod",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesInvoiceLine"
+                                        }
+                                    },
+                                    "Property": "Sales Revenue"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesInvoiceLine.Sales Revenue",
+                            "nativeQueryRef": "Sales Revenue"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesInvoiceLine"
+                                    }
+                                },
+                                "Property": "Sales Revenue"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "lineStyles": [
+                {
+                    "properties": {
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

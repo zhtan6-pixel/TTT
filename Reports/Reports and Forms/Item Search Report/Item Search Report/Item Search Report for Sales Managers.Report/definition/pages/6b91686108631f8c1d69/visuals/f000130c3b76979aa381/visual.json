@@ -1,0 +1,68 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "f000130c3b76979aa381",
+    "position": {
+        "x": 963.0926925296138,
+        "y": 0,
+        "z": 3000,
+        "height": 70.84309133489461,
+        "width": 218.9695550351288,
+        "tabOrder": 3000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportProducts"
+                                        }
+                                    },
+                                    "Property": "PickingSequence"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportProducts.PickingSequence",
+                            "nativeQueryRef": "Picking Sequence",
+                            "active": true,
+                            "displayName": "Picking Sequence"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

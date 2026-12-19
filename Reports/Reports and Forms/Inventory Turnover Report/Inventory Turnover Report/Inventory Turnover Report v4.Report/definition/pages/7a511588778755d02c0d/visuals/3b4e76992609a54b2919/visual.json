@@ -1,0 +1,601 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "3b4e76992609a54b2919",
+    "position": {
+        "x": 0,
+        "y": 89.95169082125604,
+        "z": 0,
+        "height": 630.5797101449275,
+        "width": 1330,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.Site",
+                            "nativeQueryRef": "Site"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "Warehouse"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.Warehouse",
+                            "nativeQueryRef": "Warehouse"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "Planner"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.Planner",
+                            "nativeQueryRef": "Planner"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "Item"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.Item",
+                            "nativeQueryRef": "Item"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "BatchNum"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.BatchNum",
+                            "nativeQueryRef": "BatchNum"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "UnitBatch"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.UnitBatch",
+                            "nativeQueryRef": "Unit",
+                            "displayName": "Unit"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "FinCost"
+                                }
+                            },
+                            "queryRef": "Sum(InventoryExpiringBatches.FinCost)",
+                            "nativeQueryRef": "Cost",
+                            "displayName": "Cost"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "QtyBatch"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.QtyBatch",
+                            "nativeQueryRef": "Qty",
+                            "displayName": "Qty"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "ExpiryDate"
+                                }
+                            },
+                            "queryRef": "InventoryExpiringBatches.ExpiryDate",
+                            "nativeQueryRef": "ExpiryDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "MonthsToExpire"
+                                }
+                            },
+                            "queryRef": "Sum(InventoryExpiringBatches.MonthsToExpire)",
+                            "nativeQueryRef": "Months To Expire",
+                            "displayName": "Months To Expire"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryExpiringBatches"
+                                        }
+                                    },
+                                    "Property": "DaysToExpire"
+                                }
+                            },
+                            "queryRef": "Sum(InventoryExpiringBatches.DaysToExpire)",
+                            "nativeQueryRef": "Days To Expire",
+                            "displayName": "Days To Expire"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "InventoryExpiringBatches"
+                                    }
+                                },
+                                "Property": "DaysToExpire"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "general": [
+                {
+                    "properties": {}
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "14D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 2,
+                                            "Percent": -0.5
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "columnAdjustment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'fitToContent'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "69D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryTurnoverReport.QtyBO"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "419.44063043592985D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.Item"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "56.988594779521115D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.Site"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "82D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.Warehouse"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "111.68511156359786D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.Planner"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "75.17968302975939D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(InventoryExpiringBatches.MonthsToExpire)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "82.77567895301355D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.QtyBatch"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "92.86312439661029D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.ExpiryDate"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "82.85097087908838D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(InventoryExpiringBatches.DaysToExpire)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "83.20782296654797D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(InventoryExpiringBatches.FinCost)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "78D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.BatchNum"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "47.52779576385271D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryExpiringBatches.UnitBatch"
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "622975af9746e1f2ff15",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReport"
+                            }
+                        },
+                        "Property": "QtyOrder"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "i",
+                            "Entity": "InventoryTurnoverReport",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Comparison": {
+                                    "ComparisonKind": 1,
+                                    "Left": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Source": "i"
+                                                }
+                                            },
+                                            "Property": "QtyOrder"
+                                        }
+                                    },
+                                    "Right": {
+                                        "Literal": {
+                                            "Value": "0L"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User"
+            },
+            {
+                "name": "3821e7ae136e4914b707",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryExpiringBatches"
+                            }
+                        },
+                        "Property": "MonthsToExpire"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "i",
+                            "Entity": "InventoryExpiringBatches",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Comparison": {
+                                    "ComparisonKind": 3,
+                                    "Left": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Source": "i"
+                                                }
+                                            },
+                                            "Property": "MonthsToExpire"
+                                        }
+                                    },
+                                    "Right": {
+                                        "Literal": {
+                                            "Value": "7L"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

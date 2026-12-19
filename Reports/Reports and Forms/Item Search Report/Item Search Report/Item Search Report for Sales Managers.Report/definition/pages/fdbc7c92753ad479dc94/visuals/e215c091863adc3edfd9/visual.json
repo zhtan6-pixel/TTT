@@ -1,0 +1,134 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "e215c091863adc3edfd9",
+    "position": {
+        "x": 868.8906128782002,
+        "y": 0,
+        "z": 2000,
+        "height": 92.31962761830877,
+        "width": 289.9922420480993,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportTO"
+                                        }
+                                    },
+                                    "Property": "OrderDate"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportTO.OrderDate",
+                            "nativeQueryRef": "OrderDate",
+                            "active": true
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "ItemSearchReportTO"
+                                    }
+                                },
+                                "Property": "OrderDate"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Between'"
+                                }
+                            }
+                        },
+                        "startDate": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "datetime'2025-06-18T00:00:00'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "slider": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "filter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "i",
+                                        "Entity": "ItemSearchReportTO",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "Comparison": {
+                                                "ComparisonKind": 2,
+                                                "Left": {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "i"
+                                                            }
+                                                        },
+                                                        "Property": "OrderDate"
+                                                    }
+                                                },
+                                                "Right": {
+                                                    "Literal": {
+                                                        "Value": "datetime'2025-06-18T00:00:00'"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

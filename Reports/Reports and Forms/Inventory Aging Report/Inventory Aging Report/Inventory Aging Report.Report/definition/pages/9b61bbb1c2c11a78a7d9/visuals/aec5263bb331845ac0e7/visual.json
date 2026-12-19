@@ -1,0 +1,68 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "aec5263bb331845ac0e7",
+    "position": {
+        "x": 449.23954372623575,
+        "y": 64.63878326996198,
+        "z": 14000,
+        "height": 64.63878326996198,
+        "width": 592.5221799746515,
+        "tabOrder": 14000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                        }
+                                    },
+                                    "Property": "ItemSearchName"
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.ItemSearchName",
+                            "nativeQueryRef": "Item Code, Item Name, Searchname",
+                            "active": true,
+                            "displayName": "Item Code, Item Name, Searchname"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

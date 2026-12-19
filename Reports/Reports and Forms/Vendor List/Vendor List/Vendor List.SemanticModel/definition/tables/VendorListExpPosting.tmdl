@@ -1,0 +1,103 @@
+table VendorListExpPosting
+	lineageTag: 1e1972ed-e370-4a7a-894c-35a42dea2703
+	sourceLineageTag: [master].[VendorListExpPosting]
+
+	column VendorGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 789a8ab6-6225-4273-9909-7a73afd9c359
+		sourceLineageTag: VendorGroup
+		summarizeBy: none
+		sourceColumn: VendorGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fabbc53f-1936-4a12-99eb-b0ff27c8d1af
+		sourceLineageTag: VendorCode
+		summarizeBy: none
+		sourceColumn: VendorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 09958718-fc34-4fd3-abd8-9a8a5f6377a3
+		sourceLineageTag: VendorName
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1a1db0d0-68de-4f91-8c75-4b4e61c63bf0
+		sourceLineageTag: AccountType
+		summarizeBy: none
+		sourceColumn: AccountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 63bd19c2-5cbe-499c-9025-32fcb5284861
+		sourceLineageTag: AccountCode
+		summarizeBy: none
+		sourceColumn: AccountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column MainAcct
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d6f0dc62-36ff-4c3a-a789-5b6326cbc579
+		sourceLineageTag: MainAcct
+		summarizeBy: none
+		sourceColumn: MainAcct
+
+		annotation SummarizationSetBy = Automatic
+
+	column MainAcctName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fa8a4b33-ad5b-40f5-b2d8-9b2a31c0b4f1
+		sourceLineageTag: MainAcctName
+		summarizeBy: none
+		sourceColumn: MainAcctName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0861c8e4-23f0-4870-acf8-a2296327e238
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column paymid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 823cadcc-6c5d-4465-bf5e-8d5011e47673
+		sourceLineageTag: paymid
+		summarizeBy: none
+		sourceColumn: paymid
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VendorListExpPosting = entity
+		mode: directLake
+		source
+			entityName: VendorListExpPosting
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

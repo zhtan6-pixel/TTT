@@ -1,0 +1,65 @@
+table PalletSold
+	lineageTag: 44840dab-1bab-4375-8594-369344bf2b85
+	sourceLineageTag: [datamart].[PalletSold]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 1939e67a-2f22-4975-9ca7-9a9b2291bcb8
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9f27d9d2-be28-49dd-ad84-6c9dd83208af
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6c4c4b0c-b178-43e2-a0ab-a4ba89ae168e
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageCondCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f3f9b876-8d2b-4cc4-8604-07209956cf3d
+		sourceLineageTag: StorageCondCode
+		summarizeBy: none
+		sourceColumn: StorageCondCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pallet Sold'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d90440c6-9752-454d-ac9f-5c16c212b5df
+		sourceLineageTag: Pallet Sold
+		summarizeBy: sum
+		sourceColumn: Pallet Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PalletSold = entity
+		mode: directLake
+		source
+			entityName: PalletSold
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

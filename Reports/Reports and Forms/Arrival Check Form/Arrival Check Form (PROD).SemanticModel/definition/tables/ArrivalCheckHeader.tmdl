@@ -1,0 +1,153 @@
+table ArrivalCheckHeader
+	lineageTag: 4e2a15ec-0539-499b-a19a-17e0df1ff162
+	sourceLineageTag: [master].[ArrivalCheckHeader]
+
+	column journalid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b7283cd6-561f-41e8-b810-0bd5a0c08b9d
+		sourceLineageTag: journalid
+		summarizeBy: none
+		sourceColumn: journalid
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 725db63d-b72c-42b9-bed5-58d39f907c85
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column VoyageNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 942a6f17-c728-408d-9543-f32c200e861a
+		sourceLineageTag: VoyageNumber
+		summarizeBy: none
+		sourceColumn: VoyageNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETADate
+		dataType: string
+		sourceProviderType: varchar(40)
+		lineageTag: 4d8397de-2ade-472b-970b-c67fcbf53f65
+		sourceLineageTag: ETADate
+		summarizeBy: none
+		sourceColumn: ETADate
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryPlanner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 80d3df74-e2c6-4bae-b4cb-77880c408206
+		sourceLineageTag: InventoryPlanner
+		summarizeBy: none
+		sourceColumn: InventoryPlanner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comments
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 675c44f0-66fe-4d56-8d58-ca9667d4be11
+		sourceLineageTag: Comments
+		summarizeBy: none
+		sourceColumn: Comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carrier
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 149d3414-32ad-4583-917a-a0467ee29780
+		sourceLineageTag: Carrier
+		summarizeBy: none
+		sourceColumn: Carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippingContainer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b008f6f4-9b6c-417c-956c-edac894b5823
+		sourceLineageTag: ShippingContainer
+		summarizeBy: none
+		sourceColumn: ShippingContainer
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContainerType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 17989648-306d-4383-9b3c-fc77653fff89
+		sourceLineageTag: ContainerType
+		summarizeBy: none
+		sourceColumn: ContainerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SealNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 17b61d2a-b059-4e24-bb52-c21a7d66440e
+		sourceLineageTag: SealNumber
+		summarizeBy: none
+		sourceColumn: SealNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column NoOfPallet
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: 6f519f46-ed31-45c7-95f6-69b01a4b2133
+		sourceLineageTag: NoOfPallet
+		summarizeBy: none
+		sourceColumn: NoOfPallet
+
+		annotation SummarizationSetBy = Automatic
+
+	column POBarCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2911837e-80e9-44ba-9ea4-1d623f4c7a13
+		sourceLineageTag: POBarCode
+		summarizeBy: none
+		sourceColumn: POBarCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 52a3f52a-de39-4cc9-9dce-7cab99128322
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ef2b5467-c914-4021-bd52-ac173a6c7ed5
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ArrivalCheckHeader = entity
+		mode: directLake
+		source
+			entityName: ArrivalCheckHeader
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,25 @@
+table Markets
+	lineageTag: 979cb177-d3f4-4888-9106-9c24f1120ee7
+
+	column Market
+		lineageTag: e24f2495-0e6d-48dd-ab7d-b422be3d6fb5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Market]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Markets = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Market", STRING,
+				    {
+				        { "Asian"},
+				        { "Mainstream"}
+				    }
+				)
+
+	annotation PBI_Id = df194754af354481aa1eb263462f937d
+

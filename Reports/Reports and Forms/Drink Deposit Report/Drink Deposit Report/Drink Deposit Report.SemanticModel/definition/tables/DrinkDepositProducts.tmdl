@@ -1,0 +1,136 @@
+table DrinkDepositProducts
+	lineageTag: 6583a0b0-7bbc-4c91-bf13-ef9e3cd97b1d
+	sourceLineageTag: [master].[DrinkDepositProducts]
+
+	column ItemCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 854b3c1f-527d-4d7c-ad46-a123a02e9d5d
+		sourceLineageTag: ItemCode
+		summarizeBy: none
+		sourceColumn: ItemCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SearchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f3aa849c-1dcd-474f-99dc-e898dbeb5de5
+		sourceLineageTag: SearchName
+		summarizeBy: none
+		sourceColumn: SearchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: db9428bc-0ded-43bf-b61d-01f0a4dc5391
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2c8e9cf6-59f3-4df2-9c3a-252dd84e8509
+		sourceLineageTag: InventoryUnit
+		summarizeBy: none
+		sourceColumn: InventoryUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChargesGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d94d3a4b-b831-49e5-841e-4ba41bf089d4
+		sourceLineageTag: ChargesGroup
+		summarizeBy: none
+		sourceColumn: ChargesGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChargeVolume
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 655eb0de-6860-4ea9-a1e1-a5b5178af183
+		sourceLineageTag: ChargeVolume
+		summarizeBy: none
+		sourceColumn: ChargeVolume
+
+		annotation SummarizationSetBy = Automatic
+
+	column InnerMultiple
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4a703f68-7251-4d89-b893-65bbe13c5c8e
+		sourceLineageTag: InnerMultiple
+		summarizeBy: none
+		sourceColumn: InnerMultiple
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column UOM
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 55576c6c-4436-4190-b739-afe9552beb97
+		sourceLineageTag: UOM
+		summarizeBy: none
+		sourceColumn: UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversion
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 878c157f-0f78-427e-a283-4f9b321d1acf
+		sourceLineageTag: Conversion
+		summarizeBy: none
+		sourceColumn: Conversion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0baf6312-68fc-402a-89e7-49c57bf4c0f8
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column EncorpReg
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 82341ca0-fe76-454d-810e-0ababb79ae5a
+		sourceLineageTag: EncorpReg
+		summarizeBy: none
+		sourceColumn: EncorpReg
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbcrcReg
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 53920405-750e-484f-8e35-d8e8c7fbf55d
+		sourceLineageTag: AbcrcReg
+		summarizeBy: none
+		sourceColumn: AbcrcReg
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DrinkDepositProducts = entity
+		mode: directLake
+		source
+			entityName: DrinkDepositProducts
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

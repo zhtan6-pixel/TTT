@@ -1,0 +1,97 @@
+table CalendarFull
+	lineageTag: b3612262-c093-469f-ae79-fdea7a1f538a
+	sourceLineageTag: [datamart].[CalendarFull]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 17229136-ac41-4b09-872d-9c8280315bed
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		dataType: string
+		sourceProviderType: varchar(8)
+		lineageTag: 4ec6f6cd-b7e5-4dbb-8114-fc9629c6f16a
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 688d28f9-d82a-4b8c-8589-9bf38437017e
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 57927113-afe9-4337-9261-db8fa90839f9
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 86c6aebf-2308-49b3-91db-8b5ae78edc7a
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 27834392-364e-42fa-be10-bbc72998a38d
+		sourceLineageTag: Week Start
+		summarizeBy: none
+		sourceColumn: Week Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week End'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 06f9a2f1-acc8-426e-a8e2-df8d86caff92
+		sourceLineageTag: Week End
+		summarizeBy: none
+		sourceColumn: Week End
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToFiscWeek
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 12eadddc-77a2-4a3f-8e66-7b8d8ea899c9
+		sourceLineageTag: YearToFiscWeek
+		summarizeBy: none
+		sourceColumn: YearToFiscWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CalendarFull = entity
+		mode: directLake
+		source
+			entityName: CalendarFull
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

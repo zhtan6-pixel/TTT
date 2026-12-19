@@ -1,0 +1,95 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "0180dac14ca5d8222356",
+    "position": {
+        "x": 168.81303335919316,
+        "y": 0,
+        "z": 2000,
+        "height": 66.5321955003879,
+        "width": 168.81303335919316,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ActualEstimateExpenseByDepartment2027"
+                                        }
+                                    },
+                                    "Property": "BusinessUnit"
+                                }
+                            },
+                            "queryRef": "ActualEstimateExpenseByDepartment2027.BusinessUnit",
+                            "nativeQueryRef": "BusinessUnit1",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "selection": [
+                {
+                    "properties": {
+                        "strictSingleSelect": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "BusinessUnit",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "fbb15bde8d1e13bb3e0a",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ActualEstimateExpenseByDepartment2027"
+                            }
+                        },
+                        "Property": "BusinessUnit"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

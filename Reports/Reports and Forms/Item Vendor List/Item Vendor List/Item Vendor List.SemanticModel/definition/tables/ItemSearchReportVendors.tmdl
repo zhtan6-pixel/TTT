@@ -1,0 +1,123 @@
+table ItemSearchReportVendors
+	lineageTag: 97998bf0-bc8a-4496-8714-28e15cbf77e2
+	sourceLineageTag: [master].[ItemSearchReportVendors]
+
+	column vendorinfo
+		dataType: string
+		sourceProviderType: varchar(11)
+		lineageTag: 6882da3d-f234-4395-b9f6-df44db7d28e2
+		sourceLineageTag: vendorinfo
+		summarizeBy: none
+		sourceColumn: vendorinfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7160881e-e986-4fac-81cd-ce96082727c1
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Buyer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 798c043b-8db8-4b6f-bdda-a89140a2db64
+		sourceLineageTag: Buyer
+		summarizeBy: none
+		sourceColumn: Buyer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner_bc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 406abd6a-9f08-430d-b501-0cc59b1978a3
+		sourceLineageTag: Planner_bc
+		summarizeBy: none
+		sourceColumn: Planner_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner_on
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f4f0a77c-c31e-4d67-92c4-6f6a8e5af511
+		sourceLineageTag: Planner_on
+		summarizeBy: none
+		sourceColumn: Planner_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner_ab
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ce06ea4d-ec20-469b-9c01-a39e28482052
+		sourceLineageTag: Planner_ab
+		summarizeBy: none
+		sourceColumn: Planner_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenisher_bc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 05503301-d264-434b-a6ea-e603df4ba294
+		sourceLineageTag: Replenisher_bc
+		summarizeBy: none
+		sourceColumn: Replenisher_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenisher_on
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d8b0b2c3-23d9-48d0-beb3-f2f594926ed0
+		sourceLineageTag: Replenisher_on
+		summarizeBy: none
+		sourceColumn: Replenisher_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenisher_ab
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4e4efdc9-930d-484b-8750-5cf2ceea9fed
+		sourceLineageTag: Replenisher_ab
+		summarizeBy: none
+		sourceColumn: Replenisher_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d680c2fa-107b-4fac-9ae6-58bc38d5b7fb
+		sourceLineageTag: VendorCode
+		summarizeBy: none
+		sourceColumn: VendorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eae85301-16c3-450b-ac72-a3b8f0497031
+		sourceLineageTag: VendorName
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemSearchReportVendors = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportVendors
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

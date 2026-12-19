@@ -1,0 +1,215 @@
+table PurchAddCost
+	lineageTag: 416df60f-5a5d-428d-ac16-1c4d30b035d4
+	sourceLineageTag: [datamart].[PurchAddCost]
+
+	column 'Cost Area'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5e0be630-3c16-4399-ab83-902cb147101b
+		sourceLineageTag: Cost Area
+		summarizeBy: none
+		sourceColumn: Cost Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Number'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f464d638-3318-48f4-96d6-e213586e0113
+		sourceLineageTag: PO Number
+		summarizeBy: none
+		sourceColumn: PO Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6246d42f-6863-4fdc-a1f2-222327587b66
+		sourceLineageTag: Vendor
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendname
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 046149de-2f71-40cb-8868-5d0821768c00
+		sourceLineageTag: Vendname
+		summarizeBy: none
+		sourceColumn: Vendname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Method
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4ce380ae-dda5-46c9-9ff5-189c5b712be9
+		sourceLineageTag: Method
+		summarizeBy: none
+		sourceColumn: Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catergory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1b8fbaca-67ee-4028-b7db-5713b4a360b4
+		sourceLineageTag: Catergory
+		summarizeBy: none
+		sourceColumn: Catergory
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7b70118c-17bd-4e1b-b01f-756382d732fd
+		sourceLineageTag: Cost Type
+		summarizeBy: none
+		sourceColumn: Cost Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Value'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f729f2d8-37b0-4a58-bc25-c627e8bd1238
+		sourceLineageTag: Cost Value
+		summarizeBy: sum
+		sourceColumn: Cost Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Est Currency'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2619834b-0933-4828-8087-485b5e02749a
+		sourceLineageTag: Est Currency
+		summarizeBy: none
+		sourceColumn: Est Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Est Cost Value'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 17d53b57-62ed-435d-a528-6ff96fa66c14
+		sourceLineageTag: Est Cost Value
+		summarizeBy: sum
+		sourceColumn: Est Cost Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Act Currency'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 36f6096b-5168-4e8e-b73a-a7a265952c6d
+		sourceLineageTag: Act Currency
+		summarizeBy: none
+		sourceColumn: Act Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Act Cost Value'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2549cfe1-617e-4168-a4b5-0acfe3b56c4b
+		sourceLineageTag: Act Cost Value
+		summarizeBy: sum
+		sourceColumn: Act Cost Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Cost Value'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8c82a6c3-4640-4aa4-8cdb-3638443be749
+		sourceLineageTag: Min Cost Value
+		summarizeBy: sum
+		sourceColumn: Min Cost Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 186b47e2-6e97-40d7-9fae-2233b060befc
+		sourceLineageTag: PO Type
+		summarizeBy: none
+		sourceColumn: PO Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Status'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 90d9c131-8639-4e88-af73-c94777e9e748
+		sourceLineageTag: PO Status
+		summarizeBy: none
+		sourceColumn: PO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Term'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7bcf7157-0c95-4f0e-90a7-649eced5887b
+		sourceLineageTag: Delivery Term
+		summarizeBy: none
+		sourceColumn: Delivery Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 919941c0-0686-470c-b91d-141a8680f0da
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO Amount'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a21e1d6c-aff5-4370-b40c-c73d6f054745
+		sourceLineageTag: PO Amount
+		summarizeBy: sum
+		sourceColumn: PO Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0e6c2582-4cdf-4f56-b36b-54a99b91b033
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PurchAddCost = entity
+		mode: directLake
+		source
+			entityName: PurchAddCost
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

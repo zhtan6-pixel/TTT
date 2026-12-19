@@ -1,0 +1,35 @@
+table CFApply_Tbl
+	lineageTag: df0488d1-cbe8-4486-b4fc-ec2a47bf97bd
+
+	column Label
+		lineageTag: 33c96594-4af7-42f9-9c5f-0d788a3be07f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CF Apply'
+		formatString: 0
+		lineageTag: e8c3b314-52ea-489f-ab9f-87ed44b35f88
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [CF Apply]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CFApply_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "CF Apply", INTEGER,
+				    "Label", STRING,
+				    {
+				        {0, "Off"},
+				        {1, "On"}
+				    }
+				)
+
+	annotation PBI_Id = 2039d1c3a7ca4e50b40f05acac66b990
+

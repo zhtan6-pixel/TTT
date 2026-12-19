@@ -1,0 +1,200 @@
+table Measures_LY
+	lineageTag: 11be663d-1e5d-4201-87c6-3215959f54ac
+
+	measure 'LY Gross Sales' = ```
+			
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			
+			VAR LY = CY - 1
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesHistory'[Gross Sales]), 
+			        FILTER('YrPrd_Calendar', VALUE('YrPrd_Calendar'[Year]) = LY)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ce650f20-6363-4485-bba0-bc1065f61086
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Gross Profit' = ```
+			
+			VAR Metric = [LY Gross Sales] - [LY Cost]
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d3631dd1-494c-4f33-8a99-15a3ae9fbfa8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Gross Margin%' = ```
+			
+			VAR Metric = DIVIDE([LY Gross Profit], [LY Gross Sales], BLANK())
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: d7b26fc8-9876-4a95-8a7f-2721d7068f45
+
+	measure 'LY Quantity Sold' = ```
+			
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			VAR LY = CY - 1
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesHistory'[Qty Sold]), 
+			        FILTER('YrPrd_Calendar', VALUE('YrPrd_Calendar'[Year]) = LY)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0.00
+		lineageTag: d7e8a27e-40b4-475a-aa8f-caa3d636cf8e
+
+	measure 'LY Cost' = ```
+			
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			VAR LY = CY - 1
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesHistory'[Cost]), 
+			        FILTER('YrPrd_Calendar', VALUE('YrPrd_Calendar'[Year]) = LY)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a6d2f0fe-07ff-4592-86ad-e7ba6b4cd754
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Customer Count' = ```
+			
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			VAR LY = CY - 1
+			VAR Metric = 
+			    CALCULATE(
+			        DISTINCTCOUNT('SalesHistory'[Customer Account]), 
+			        FILTER('YrPrd_Calendar', VALUE('YrPrd_Calendar'[Year]) = LY)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0
+		lineageTag: 6a7ed3ad-7813-48e1-9c6b-aee89a757212
+
+	measure 'LY Sku' = ```
+			
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			VAR LY = CY - 1
+			VAR Metric = 
+			    CALCULATE(
+			        DISTINCTCOUNT('SalesHistory'[Item]), 
+			        FILTER('YrPrd_Calendar', VALUE('YrPrd_Calendar'[Year]) = LY)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0
+		lineageTag: 789c34f0-0bbc-49df-b345-64d7387f8963
+
+	measure 'LY Net Sales' = ```
+			
+			VAR Metric = [LY Gross Sales] - [LY Rebates]
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 544c64d9-e445-48ac-9f77-f1e76ab4480e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Net Profit' = ```
+			
+			VAR Metric = [LY Net Sales] - [LY Cost]
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: cb322c1b-c07a-4adb-96bc-4591456722b9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Net Margin%' = ```
+			
+			VAR Metric = DIVIDE([LY Net Profit], [LY Net Sales], BLANK())
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 08a1810e-e092-48a8-96ec-e2d93eefcd2b
+
+	measure 'LY Rebates' = ```
+			
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			VAR LY = CY - 1
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesHistory'[Rebates]), 
+			        FILTER('YrPrd_Calendar', VALUE('YrPrd_Calendar'[Year]) = LY)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1a979068-fa02-4892-aa0f-b2344e314f50
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Avg Cost' = DIVIDE(Measures_LY[LY Cost], Measures_LY[LY Quantity Sold],0)
+		lineageTag: 736efcb7-b556-4d29-bb24-7e3354ab4801
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: 595d55c6-f1ec-4ff7-8fa7-a47a2d12bf4d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 728c6087c3af46baa226469bf45962f5
+

@@ -1,0 +1,410 @@
+table ActualEstimateExpenseByDepartment
+	lineageTag: afc8b7be-abeb-48fb-9879-54d3d55eeb55
+	sourceLineageTag: [master].[ActualEstimateExpenseByDepartment]
+
+	measure Variance = SUM(ActualEstimateExpenseByDepartment[Budget])-SUM(ActualEstimateExpenseByDepartment[Actual])
+		formatString: #,0.00
+		lineageTag: ccf29344-6b79-4909-b74b-a275398fdb8d
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTP Actual' = ```
+			
+			
+			CALCULATE(
+			    SUM(ActualEstimateExpenseByDepartment[Actual]),
+			    REMOVEFILTERS(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    ActualEstimateExpenseByDepartment[FiscalYear]=VALUE(LEFT(SELECTEDVALUE (ActualEstimateExpenseByDepartment[FiscalPeriod]),4)),
+			    ActualEstimateExpenseByDepartment[FiscalPeriodOrder] <= MAX(ActualEstimateExpenseByDepartment[FiscalPeriodOrder])
+			    
+			)
+			```
+		formatString: #,0.00
+		lineageTag: ea1da891-207d-495a-939b-1c613c4865f4
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTP Budget' = ```
+			
+			CALCULATE(
+			    SUM(ActualEstimateExpenseByDepartment[Budget]),
+			    REMOVEFILTERS(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    ActualEstimateExpenseByDepartment[FiscalYear]=VALUE(LEFT(SELECTEDVALUE (ActualEstimateExpenseByDepartment[FiscalPeriod]),4)),
+			    ActualEstimateExpenseByDepartment[FiscalPeriodOrder] <= MAX(ActualEstimateExpenseByDepartment[FiscalPeriodOrder])
+			    
+			)
+			```
+		formatString: #,0.00
+		lineageTag: 88f94b41-4ffd-487e-8bb4-c4d05a33f040
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTP Variance' = ```
+			
+			CALCULATE(
+			    SUM(ActualEstimateExpenseByDepartment[Budget])-SUM(ActualEstimateExpenseByDepartment[Actual]),
+			    REMOVEFILTERS(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    ActualEstimateExpenseByDepartment[FiscalYear]=VALUE(LEFT(SELECTEDVALUE (ActualEstimateExpenseByDepartment[FiscalPeriod]),4)),
+			    ActualEstimateExpenseByDepartment[FiscalPeriodOrder] <= MAX(ActualEstimateExpenseByDepartment[FiscalPeriodOrder])
+			    
+			)
+			```
+		formatString: #,0.00
+		lineageTag: 98cc1b56-2391-4eb9-ac2d-38f3ae5b5584
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure '% Spent' = DIVIDE(SUM(ActualEstimateExpenseByDepartment[Actual]),SUM(ActualEstimateExpenseByDepartment[Budget]),BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b3e356ec-354c-48fa-a0be-bd50e88b344c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTP % Spent' = DIVIDE([YTP Actual],[YTP Budget],BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c2c5a38c-64fe-466d-96f3-ba3e818c3805
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure MaxActual =
+			
+			MAXX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        SUM(ActualEstimateExpenseByDepartment[Actual])
+			    )
+			)
+		lineageTag: 601bb895-1adb-40f0-9c27-a9dc07102e28
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxBudget =
+			
+			MAXX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        SUM(ActualEstimateExpenseByDepartment[Budget])
+			    )
+			)
+		lineageTag: da7f72b7-f9b5-41f1-9d44-5f3f949a19f6
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Max = MAX ( [MaxActual], [MaxBudget] ) *1.05
+		lineageTag: 710aff13-3b34-4fa0-9bf0-5317e7f85437
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxYTPActual =
+			
+			MAXX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        [YTP Actual]
+			    )
+			)
+		lineageTag: 260f5f9f-6d7a-43b1-a936-7159005d19c1
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxYTPBudget =
+			
+			MAXX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        [YTP Budget]
+			    )
+			)
+		lineageTag: b03cfdd4-63a9-4cf0-8938-8457d34015ba
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MaxYTP = MAX ( [MaxYTPActual], [MaxYTPBudget] ) *1.05
+		lineageTag: 671348df-48af-4a4e-8249-cda66c5e072e
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinActual =
+			
+			MINX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        SUM(ActualEstimateExpenseByDepartment[Actual])
+			    )
+			)
+		lineageTag: 207e725c-7cb2-48fd-af20-0f52ba9baeca
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinBudget =
+			
+			MINX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        SUM(ActualEstimateExpenseByDepartment[Budget])
+			    )
+			)
+		lineageTag: 5740baa6-d04f-4330-9e16-b985cec60fdb
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Min = MIN(MIN ( [MinActual], [MinBudget] ) ,0)
+		lineageTag: fe20ff07-398b-431c-b4e2-6144fe42a06e
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinYTPActual =
+			
+			MINX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        [YTP Actual]
+			    )
+			)
+		lineageTag: 576382b7-7f2c-44cf-aa5c-02ea1fe31abf
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinYTPBudget =
+			
+			MINX(
+			    VALUES(ActualEstimateExpenseByDepartment[FiscalPeriod]),
+			    CALCULATE(
+			        [YTP Budget]
+			    )
+			)
+		lineageTag: 4aef94d3-35b5-4f18-9a85-bcd5390ea20b
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinYTP = MIN(MIN ( [MinYTPActual], [MinYTPBudget] ) ,0)
+		lineageTag: 21f382ce-452c-45f6-9202-87c35390b0e7
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Date as of' =
+			
+			CALCULATE (
+			    MAX ( ActualEstimateExpenseByDepartment[CreatedDate] ),
+			    REMOVEFILTERS ( ActualEstimateExpenseByDepartment ),
+			    NOT ISBLANK ( ActualEstimateExpenseByDepartment[Date] ),
+			    NOT ISBLANK ( ActualEstimateExpenseByDepartment[Actual] )
+			)
+		formatString: yyyy-mm-dd h:nn AM/PM
+		lineageTag: 211c5ecd-636e-4708-a703-6ca60f57a15f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column AccountCategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 71058a2b-25bf-419e-8371-4d74e5170874
+		sourceLineageTag: AccountCategory
+		summarizeBy: none
+		sourceColumn: AccountCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 28435119-d222-41dc-8063-3a33802a8ccb
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8db6e0f0-9c24-40bb-ac99-b86267fb25c6
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(27)
+		lineageTag: 82ba7436-6445-4b54-9bd1-bcfaa7e551f6
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a094d99d-0f90-4d98-9b88-f59791b6a102
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: none
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 2aa732f3-1201-4e30-94e1-96a31eab9b2b
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column MainAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5c2da19d-cfa9-4457-8eb9-21ff440b3a2b
+		sourceLineageTag: MainAccount
+		summarizeBy: none
+		sourceColumn: MainAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ae1aa261-10e6-456e-ade5-057993b94b7a
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3a5e0011-7906-403e-9a12-da68a7795a42
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1674ed41-32fd-449f-a9a5-d4187707056e
+		sourceLineageTag: Budget
+		summarizeBy: sum
+		sourceColumn: Budget
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 90488cc8-c9f2-4f5e-ad8a-766f2c2fbdda
+		sourceLineageTag: Actual
+		summarizeBy: sum
+		sourceColumn: Actual
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 12f08de9-7d85-40f3-9209-cef52fc84f3d
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 00f9a2f8-c8ed-428a-855f-ea59733cbaa6
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentMgt
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d83d7ab7-8df9-4ed4-a6aa-1b4bf245591d
+		sourceLineageTag: DepartmentMgt
+		summarizeBy: none
+		sourceColumn: DepartmentMgt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ActualEstimateExpenseByDepartment = entity
+		mode: directLake
+		source
+			entityName: ActualEstimateExpenseByDepartment
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

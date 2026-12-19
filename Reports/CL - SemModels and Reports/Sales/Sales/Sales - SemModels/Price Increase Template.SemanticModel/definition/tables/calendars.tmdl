@@ -1,0 +1,174 @@
+table calendars
+	isHidden
+	lineageTag: e1e1e4f3-9d70-453c-a4f0-8624ef911d65
+	sourceLineageTag: [master].[calendars]
+
+	column fiscalyear
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43962f4d-80cf-4e57-824a-0de035475c52
+		sourceLineageTag: fiscalyear
+		summarizeBy: sum
+		sourceColumn: fiscalyear
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscalmonth
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4e2f85f3-bc5e-4dbc-80e8-04c9e2f19acd
+		sourceLineageTag: fiscalmonth
+		summarizeBy: sum
+		sourceColumn: fiscalmonth
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 6dee4a7b-0abc-42ba-888d-a88ee1294926
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column isleap
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 002a910a-2724-4417-92ff-77b458afc02d
+		sourceLineageTag: isleap
+		summarizeBy: none
+		sourceColumn: isleap
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CA_holiday
+		dataType: string
+		isHidden
+		lineageTag: 9c66be91-974c-485e-8c78-03e66c5a6bf3
+		sourceLineageTag: CA_holiday
+		summarizeBy: none
+		sourceColumn: CA_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column US_holiday
+		dataType: string
+		isHidden
+		lineageTag: 1453c5db-c87b-41d8-bbbf-96f93a4b5445
+		sourceLineageTag: US_holiday
+		summarizeBy: none
+		sourceColumn: US_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CN_holiday
+		dataType: string
+		isHidden
+		lineageTag: 2a741447-f622-478f-802d-28141a0be927
+		sourceLineageTag: CN_holiday
+		summarizeBy: none
+		sourceColumn: CN_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TW_holiday
+		dataType: string
+		isHidden
+		lineageTag: 2874bfec-446a-4b00-8e79-4d19f2986e3b
+		sourceLineageTag: TW_holiday
+		summarizeBy: none
+		sourceColumn: TW_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HK_holiday
+		dataType: string
+		isHidden
+		lineageTag: 3f73b3be-0bd7-4567-b8cc-feedf348b565
+		sourceLineageTag: HK_holiday
+		summarizeBy: none
+		sourceColumn: HK_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TH_holiday
+		dataType: string
+		isHidden
+		lineageTag: 4241bb20-e069-4970-a806-8d64270396d9
+		sourceLineageTag: TH_holiday
+		summarizeBy: none
+		sourceColumn: TH_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VN_holiday
+		dataType: string
+		isHidden
+		lineageTag: 8ed0125d-183a-4ba3-a5b7-3e8ac138f999
+		sourceLineageTag: VN_holiday
+		summarizeBy: none
+		sourceColumn: VN_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IN_holiday
+		dataType: string
+		isHidden
+		lineageTag: c57d5d64-0087-4b41-9e0b-f52aaad72ee9
+		sourceLineageTag: IN_holiday
+		summarizeBy: none
+		sourceColumn: IN_holiday
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lunardate
+		dataType: string
+		isHidden
+		lineageTag: f341e050-45ed-4768-b1ba-5e2edd49080d
+		sourceLineageTag: lunardate
+		summarizeBy: none
+		sourceColumn: lunardate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition calendars = entity
+		mode: directLake
+		source
+			entityName: calendars
+			schemaName: master
+			expressionSource: 'DirectLake - LH_CSF_D365_Insights'
+
+	changedProperty = IsHidden
+

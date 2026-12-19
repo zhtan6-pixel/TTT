@@ -1,0 +1,214 @@
+table Measures_LY
+	lineageTag: 5f8ba3d1-77fd-45cf-9747-0ca6a463b93b
+
+	measure 'LY Net Sales' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByDeptCat'[Gross Sales]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = LY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )  - [LY Rebates]
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8da2d8c6-e6b6-4d46-a84a-b830548da587
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Rebates' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByDeptCat'[Rebates]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = LY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 5117c09e-b415-4655-afb3-a05bb01d8097
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Net Cost' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM(SalesByDeptCat[Cost]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = LY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    ) + [LY Cost Variance]
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 027e4f4f-3c89-4eac-b108-8bcbfacd3eba
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Net Profit' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = [LY Net Sales] - [LY Net Cost]
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 884d712e-2d80-42c0-8b42-29a88929968d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Quantity Sold' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM(SalesByDeptCat[Qty Sold]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = LY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: #,0.00
+		lineageTag: 4cba24c4-7720-4958-a824-e7011ab968d3
+
+	measure 'LY Net Margin%' = ```
+			
+			VAR Metric = DIVIDE([LY Net Profit], [LY Net Sales], BLANK())
+			
+			RETURN 
+			IF(Metric = 0, BLANK(), Metric)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6f7c37b-4bfb-4ff5-a8a3-eb4ea70746ec
+
+	measure Card_LYNetMargin% = ```
+			
+			VAR SelMetric = [LY Net Margin%]
+			
+			    
+			RETURN 
+			FORMAT(SelMetric, "0.#0%")
+			
+			```
+		lineageTag: 788a67a8-4ad7-49a8-b357-c5bd42a3ebb7
+
+	measure Card_LYNetProfit = ```
+			
+			VAR SelMetric = [LY Net Profit]
+			
+			RETURN 
+			FORMAT(SelMetric / 1000, "$#,0" & "K")
+			
+			```
+		lineageTag: ced56050-01e3-4e09-93ea-7007601eec01
+
+	measure Card_LYNetSales = ```
+			
+			VAR SelMetric = [LY Net Sales]
+			    
+			RETURN 
+			FORMAT(SelMetric / 1000, "$#,0" & "K")
+			
+			```
+		lineageTag: 432d6dea-30ef-4ca6-90b7-5cfe32a4145c
+
+	measure Card_LYQuantitySold = ```
+			
+			VAR SelMetric = [LY Quantity Sold]
+			    
+			RETURN 
+			FORMAT(SelMetric / 1000, "#,0" & "K")
+			
+			```
+		lineageTag: d56e904b-434b-4ba5-af2f-79c260194eb3
+
+	measure Card_LYRebates = ```
+			
+			VAR SelMetric = [LY Rebates]
+			
+			RETURN 
+			FORMAT(SelMetric / 1000, "$#,0" & "K")
+			
+			```
+		lineageTag: 79e7f2f5-69b8-44ce-a6d5-1f622450bed1
+
+	measure 'LY Cost Variance' = ```
+			
+			VAR CVApply = SELECTEDVALUE(CVApply_Tbl[CV Apply])
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        SUM('SalesByDeptCat'[Cost Var]), 
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = LY)
+			    )
+			    
+			
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    CVApply <> 1, 0,
+			    Metric = 0, BLANK(),
+			    Metric
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2ec7b6a9-dda0-43b7-a15a-c3fecba0c988
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'LY Customer Count' = ```
+			
+			VAR CY = CALCULATE(MAX('Calendar'[Year]), ALL('Calendar'))
+			VAR LY = CY - 1
+			
+			VAR Metric = 
+			    CALCULATE(
+			        DISTINCTCOUNT(SalesByDeptCat[Customer Account]), 
+			        FILTER('SalesByDeptCat', 'SalesByDeptCat'[rn] = 1),
+			        FILTER('Calendar', VALUE('Calendar'[Year]) = LY),
+			        REMOVEFILTERS(CVApply_Tbl)
+			    )
+			    
+			RETURN IF(Metric = 0, BLANK(), Metric)
+			
+			```
+		formatString: #,0
+		lineageTag: ba099641-0754-4203-9315-d97b432ce5a4
+
+	column Value
+		formatString: 0
+		lineageTag: eb2ba96d-75f6-4fc5-ab98-a807640751bc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_LY = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 098a52449a0c4dcdb378d934b17ed4b6
+

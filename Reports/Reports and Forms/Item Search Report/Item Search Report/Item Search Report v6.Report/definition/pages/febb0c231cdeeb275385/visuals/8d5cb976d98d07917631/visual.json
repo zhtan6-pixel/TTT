@@ -1,0 +1,213 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "8d5cb976d98d07917631",
+    "position": {
+        "x": 1421.9286657859973,
+        "y": 36.8560105680317,
+        "z": 4000,
+        "height": 813.2100396301189,
+        "width": 253.23645970937912,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Product Information"
+                                        }
+                                    },
+                                    "Property": "Product Information"
+                                }
+                            },
+                            "queryRef": "Product Information.Product Information",
+                            "nativeQueryRef": "Product Information",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Basic'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "orientation": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        },
+                        "filter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "p",
+                                        "Entity": "Product Information",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "In": {
+                                                "Expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "p"
+                                                                }
+                                                            },
+                                                            "Property": "Product Information Fields"
+                                                        }
+                                                    }
+                                                ],
+                                                "Values": [
+                                                    [
+                                                        {
+                                                            "Literal": {
+                                                                "Value": "'''ItemSearchReportProducts''[HSCode]'"
+                                                            }
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "Literal": {
+                                                                "Value": "'''ItemSearchReportProducts''[MasterCaseUnit]'"
+                                                            }
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        },
+                                        "Annotations": {
+                                            "filterExpressionMetadata": {
+                                                "expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Entity": "Product Information"
+                                                                }
+                                                            },
+                                                            "Property": "Product Information"
+                                                        }
+                                                    }
+                                                ],
+                                                "decomposedIdentities": {
+                                                    "values": [
+                                                        [
+                                                            {
+                                                                "0": [
+                                                                    {
+                                                                        "Literal": {
+                                                                            "Value": "'''ItemSearchReportProducts''[HSCode]'"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        [
+                                                            {
+                                                                "0": [
+                                                                    {
+                                                                        "Literal": {
+                                                                            "Value": "'''ItemSearchReportProducts''[MasterCaseUnit]'"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    ],
+                                                    "columns": [
+                                                        {
+                                                            "value": {
+                                                                "Column": {
+                                                                    "Expression": {
+                                                                        "SourceRef": {
+                                                                            "Entity": "Product Information"
+                                                                        }
+                                                                    },
+                                                                    "Property": "Product Information Fields"
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                "valueMap": [
+                                                    {
+                                                        "0": "HSCode"
+                                                    },
+                                                    {
+                                                        "0": "MasterCaseUnit"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "border": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 1,
+                                            "Percent": 0.6
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

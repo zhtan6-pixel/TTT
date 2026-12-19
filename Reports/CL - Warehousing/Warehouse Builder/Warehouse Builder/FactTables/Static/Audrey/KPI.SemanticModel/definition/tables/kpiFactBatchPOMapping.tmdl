@@ -1,0 +1,113 @@
+table kpiFactBatchPOMapping
+	isHidden
+	lineageTag: 6fe166e1-98ab-4575-b2bb-762cde2d10c4
+	sourceLineageTag: [datamart].[kpiFactBatchPOMapping]
+
+	column ItemID
+		dataType: string
+		isHidden
+		lineageTag: 8e366147-8825-438d-9da3-32a95ce50a20
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		isHidden
+		lineageTag: 05281440-b502-4eda-96a3-564403c75b03
+		sourceLineageTag: BatchID
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchKey
+		dataType: string
+		isHidden
+		lineageTag: a83a6625-a34d-4eb5-89ab-1a5aa5587162
+		sourceLineageTag: BatchKey
+		summarizeBy: none
+		sourceColumn: BatchKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalPO
+		dataType: string
+		isHidden
+		lineageTag: b7acae7f-b4c0-402d-aebf-4670b3ac3ac2
+		sourceLineageTag: OriginalPO
+		summarizeBy: none
+		sourceColumn: OriginalPO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegularPOCount
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f1865fd-5b59-4817-a2ae-78faa275bb6b
+		sourceLineageTag: RegularPOCount
+		summarizeBy: sum
+		sourceColumn: RegularPOCount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnPOCount
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e035459e-a9c0-4f7f-8c1f-95de0366bad1
+		sourceLineageTag: ReturnPOCount
+		summarizeBy: sum
+		sourceColumn: ReturnPOCount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnknownPOTypeCount
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 46897f77-1cc8-47d7-96d2-8a8bc7906839
+		sourceLineageTag: UnknownPOTypeCount
+		summarizeBy: sum
+		sourceColumn: UnknownPOTypeCount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MappingStatus
+		dataType: string
+		isHidden
+		lineageTag: 9492c9ef-2cd3-40bb-907f-49ebad5f773a
+		sourceLineageTag: MappingStatus
+		summarizeBy: none
+		sourceColumn: MappingStatus
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiFactBatchPOMapping = entity
+		mode: directLake
+		source
+			entityName: kpiFactBatchPOMapping
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+
+	changedProperty = IsHidden
+

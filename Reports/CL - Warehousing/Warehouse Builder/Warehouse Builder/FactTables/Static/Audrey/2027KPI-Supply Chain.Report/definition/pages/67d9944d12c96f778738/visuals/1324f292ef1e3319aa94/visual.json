@@ -1,0 +1,60 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "1324f292ef1e3319aa94",
+    "position": {
+        "x": 248.22437469967883,
+        "y": 1.7480589767583012,
+        "z": 1000,
+        "height": 75.16653600060697,
+        "width": 225.49960800182092,
+        "tabOrder": 2
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "DimFiscalPeriod"
+                                        }
+                                    },
+                                    "Property": "fiscalmonth"
+                                }
+                            },
+                            "queryRef": "DimFiscalPeriod.fiscalmonth",
+                            "nativeQueryRef": "fiscalmonth",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "parentGroupName": "b53ee00799cc39b391d9"
+}

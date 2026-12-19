@@ -1,0 +1,293 @@
+table kpiSalesIncentive1
+	isHidden
+	lineageTag: 55de9246-5df7-4d36-a47c-6af734491f3d
+	sourceLineageTag: [datamart].[kpiSalesIncentive1]
+
+	measure 'Profit Eligible Revenue' =
+			
+			CALCULATE(
+			   SUM(
+			       kpiSalesIncentive1[AllocatedSalesAmount]
+			   ),
+			   kpiSalesIncentive1[ProfitDataStatus] = "Valid"
+			)
+		isHidden
+		lineageTag: 23eec69f-14b1-4599-b386-ee422245ebb2
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bottom Price Cost' =
+			
+			CALCULATE(
+			   SUM(
+			       kpiSalesIncentive1[BottomPriceCost]
+			   ),
+			   kpiSalesIncentive1[ProfitDataStatus] = "Valid"
+			)
+		isHidden
+		lineageTag: abb812a8-3aae-4d34-b6d2-894591ed1bef
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Profit Before MMBC' =
+			
+			[Profit Eligible Revenue]
+			   - [Bottom Price Cost]
+		isHidden
+		lineageTag: 7f23608d-a064-4fd9-b36b-8b83db9e4e46
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceNumber
+		dataType: string
+		isHidden
+		lineageTag: 5460f6bd-b589-4e74-a289-d833877d5629
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 4bdf05b2-735c-4077-b7d2-e0a589ceb449
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9bbbf81e-5dfc-4572-8ff7-3689c4e6b492
+		sourceLineageTag: FiscalPeriodKey
+		summarizeBy: count
+		sourceColumn: FiscalPeriodKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrder
+		dataType: string
+		isHidden
+		lineageTag: bb593fbe-69c3-4356-ac59-72cac3a96be7
+		sourceLineageTag: SalesOrder
+		summarizeBy: none
+		sourceColumn: SalesOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		isHidden
+		lineageTag: 288f93f7-523f-4047-a837-ce4c92dfa5c1
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		isHidden
+		lineageTag: 09b89b2a-9741-4652-aaff-9298ee125037
+		sourceLineageTag: BatchID
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		isHidden
+		lineageTag: 55bdd93d-f0c7-49f0-bef1-4d1b6ceac7cf
+		sourceLineageTag: SiteID
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnit
+		dataType: string
+		isHidden
+		lineageTag: 377dbecb-b8bd-4acb-a3ba-98a373fcd488
+		sourceLineageTag: InventoryUnit
+		summarizeBy: none
+		sourceColumn: InventoryUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseUnit
+		dataType: string
+		isHidden
+		lineageTag: 67de7e81-f27c-428b-b866-9d0af691e786
+		sourceLineageTag: PurchaseUnit
+		summarizeBy: none
+		sourceColumn: PurchaseUnit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchToInvFactor
+		dataType: double
+		isHidden
+		lineageTag: 92c5e57b-8833-4ce2-b582-1e33c9924199
+		sourceLineageTag: PurchToInvFactor
+		summarizeBy: sum
+		sourceColumn: PurchToInvFactor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedQtyInv
+		dataType: double
+		isHidden
+		lineageTag: c7528d84-5bca-4547-bf38-f0b3066f6f31
+		sourceLineageTag: AllocatedQtyInv
+		summarizeBy: sum
+		sourceColumn: AllocatedQtyInv
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedQtyPur
+		dataType: double
+		isHidden
+		lineageTag: 44de75b4-0701-4327-a0b7-695215c78724
+		sourceLineageTag: AllocatedQtyPur
+		summarizeBy: sum
+		sourceColumn: AllocatedQtyPur
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedSalesAmount
+		dataType: double
+		isHidden
+		lineageTag: 7b4fb596-dea1-4628-8778-a901e707f3f4
+		sourceLineageTag: AllocatedSalesAmount
+		summarizeBy: sum
+		sourceColumn: AllocatedSalesAmount
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BottomPrice
+		dataType: double
+		isHidden
+		lineageTag: b1e010cc-2e5b-4a0f-9d00-9c04b285da66
+		sourceLineageTag: BottomPrice
+		summarizeBy: sum
+		sourceColumn: BottomPrice
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BottomPriceCost
+		dataType: double
+		isHidden
+		lineageTag: f8d03a50-f27d-4a14-843c-4c1e4be66880
+		sourceLineageTag: BottomPriceCost
+		summarizeBy: sum
+		sourceColumn: BottomPriceCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesProfitBeforeMMBC
+		dataType: double
+		isHidden
+		lineageTag: ff5ec757-d9ff-4c15-a436-7dd89992a9f2
+		sourceLineageTag: SalesProfitBeforeMMBC
+		summarizeBy: sum
+		sourceColumn: SalesProfitBeforeMMBC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProfitDataStatus
+		dataType: string
+		isHidden
+		lineageTag: 1c41143a-c399-4d14-83ae-82112d868d70
+		sourceLineageTag: ProfitDataStatus
+		summarizeBy: none
+		sourceColumn: ProfitDataStatus
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		isHidden
+		lineageTag: a71b56d0-3b62-4eb7-a53c-d4153c1c5b86
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiSalesIncentive1 = entity
+		mode: directLake
+		source
+			entityName: kpiSalesIncentive1
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+
+	changedProperty = IsHidden
+

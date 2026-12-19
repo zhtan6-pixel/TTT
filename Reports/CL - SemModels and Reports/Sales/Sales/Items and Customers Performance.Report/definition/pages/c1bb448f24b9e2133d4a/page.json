@@ -1,0 +1,111 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "c1bb448f24b9e2133d4a",
+    "displayName": "Top N Selling Items",
+    "displayOption": "FitToPage",
+    "height": 720,
+    "width": 1280,
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "ed27260db5db1cb25494",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Metrics_Tbl"
+                            }
+                        },
+                        "Property": "Metrics"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "m",
+                            "Entity": "Metrics_Tbl",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "m"
+                                                            }
+                                                        },
+                                                        "Property": "Metrics"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Avg Unit Price'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Rebates'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Sku'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Cost'"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "pageBinding": {
+        "name": "1049326cd5a36d2d2107",
+        "type": "Default",
+        "parameters": []
+    }
+}

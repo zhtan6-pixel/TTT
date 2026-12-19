@@ -1,0 +1,65 @@
+table PalletOnPO
+	lineageTag: f3b3c008-aa1e-4d31-98a6-47297fa99ba7
+	sourceLineageTag: [datamart].[PalletOnPO]
+
+	column Key
+		dataType: string
+		sourceProviderType: char
+		lineageTag: 9d40ee1e-633f-4f5e-97c8-b4b8432c759b
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bc11c369-5bf5-4593-8ee6-81964697cb82
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4058b49c-fc76-4bee-986c-01e5cd2d9d92
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageCondCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7484dd67-6b9c-40e2-a183-e9f29e681b17
+		sourceLineageTag: StorageCondCode
+		summarizeBy: none
+		sourceColumn: StorageCondCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pallet OnPO'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3b0f82d7-8f00-4467-81ac-6a04eda264ce
+		sourceLineageTag: Pallet OnPO
+		summarizeBy: sum
+		sourceColumn: Pallet OnPO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PalletOnPO = entity
+		mode: directLake
+		source
+			entityName: PalletOnPO
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,96 @@
+table kpidimsalesperson
+	lineageTag: 95ac4977-3251-4f3a-88d6-f2cc5a5492d4
+	sourceLineageTag: [datamart].[kpidimsalesperson]
+
+	column personnelnumber
+		dataType: string
+		lineageTag: 93a24af5-d888-477d-bd84-74febdc068a5
+		sourceLineageTag: personnelnumber
+		summarizeBy: none
+		sourceColumn: personnelnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 31854b5c-d242-41b6-bccd-cef8acb10d63
+		sourceLineageTag: name
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column validfrom
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 91917089-cf17-4d5a-b556-a18ffb1b0831
+		sourceLineageTag: validfrom
+		summarizeBy: none
+		sourceColumn: validfrom
+
+		annotation SummarizationSetBy = Automatic
+
+	column validto
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e738c173-114e-4ad0-a6cd-e1579cba5eb8
+		sourceLineageTag: validto
+		summarizeBy: none
+		sourceColumn: validto
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 6111014e-a567-462d-ba2f-1e94fc87d97b
+		sourceLineageTag: status
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column recid
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac66d2e-9964-4c90-8d93-62ce420ec002
+		sourceLineageTag: recid
+		summarizeBy: sum
+		sourceColumn: recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c5d1fd2-a96e-4043-9737-848373f4a53f
+		sourceLineageTag: modifiedon
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesmanager
+		dataType: string
+		lineageTag: ecedb987-df30-49c6-9a80-c431addd6a81
+		sourceLineageTag: salesmanager
+		summarizeBy: none
+		sourceColumn: salesmanager
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: c4d85886-38bc-4334-8ee0-06d00a4c97b0
+		sourceLineageTag: title
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpidimsalesperson = entity
+		mode: directLake
+		source
+			entityName: kpidimsalesperson
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

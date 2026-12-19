@@ -1,0 +1,197 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "e075914a-13e1-486c-8b7c-d1c7848b3b1f",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "General Ledger",
+                "dependsOn": []
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "0a5eca8e-ff10-4ebe-b788-43cfe4503c1a",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Vendor Settelment",
+                "dependsOn": [
+                    {
+                        "activity": "General Ledger",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "353acc31-f716-49a9-9e14-d0eee7107849",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Vendor Bank Account",
+                "dependsOn": [
+                    {
+                        "activity": "Vendor Address",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "905b1816-88f8-438c-8976-886de085b4a6",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Vendor Transactions",
+                "dependsOn": [
+                    {
+                        "activity": "Vendor Settelment",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "fcd32b10-f8ec-487d-8996-474277180f3a",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Vendor Invoices",
+                "dependsOn": [
+                    {
+                        "activity": "Vendor Transactions",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "0d1cced7-b000-4e43-9333-a669c4680c41",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Vendor Address",
+                "dependsOn": [
+                    {
+                        "activity": "Vendor Invoices",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "e4622599-bcb7-beea-45e6-dd53173365de",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HCSession"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Wire Transfer Request Form",
+                "dependsOn": [
+                    {
+                        "activity": "Vendor Bank Account",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "PBISemanticModelRefresh",
+                "typeProperties": {
+                    "method": "POST",
+                    "groupId": "40954703-5d4a-4ba0-a4b5-284c8857d90f",
+                    "datasetId": "7be99be3-135c-4a69-879a-9031c78b5bb5",
+                    "commitMode": "Transactional",
+                    "waitOnCompletion": true,
+                    "operationType": "SemanticModelRefresh"
+                },
+                "externalReferences": {
+                    "connection": "12c82587-ff68-4262-ae55-858e18f7692a"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Wire Transfer Request Form Semantic",
+                "dependsOn": [
+                    {
+                        "activity": "Wire Transfer Request Form",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

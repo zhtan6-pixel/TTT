@@ -1,0 +1,268 @@
+table ItemSalesTradeAgreement
+	lineageTag: 165099f1-480d-4821-bfad-36b0ea8b83c6
+	sourceLineageTag: [master].[ItemSalesTradeAgreement]
+
+	column PriceList
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fd2046ca-ed48-4c85-b99b-11d786d9c002
+		sourceLineageTag: PriceList
+		summarizeBy: none
+		sourceColumn: PriceList
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f19df6c9-d33d-42f6-a2ad-64ddae6f2447
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c9c86f67-0fd1-40c8-aadc-60fb15a752d2
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c162a85b-0ef7-4cdb-86c8-e12d6295aef1
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a743bfba-4d18-44e3-a289-11072ca8a8c8
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b8918db2-7712-4bff-be0a-e440514bf86b
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 81b6068c-ef4a-448a-9b9c-a3563c1df62b
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: 0.00
+		sourceProviderType: decimal(8, 2)
+		lineageTag: d70fe615-8527-4bbd-b5b8-fdc6f0cc1476
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = FormatString
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 44615bcf-527e-447d-b7e3-11149409f65b
+		sourceLineageTag: SalesUnit
+		summarizeBy: none
+		sourceColumn: SalesUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 72eb03b3-83c5-4fbd-8656-f39aa75c96e2
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversion
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 68a6e7a8-973b-4888-8ea2-cc45024f3047
+		sourceLineageTag: Conversion
+		summarizeBy: none
+		sourceColumn: Conversion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Factor
+		dataType: string
+		sourceProviderType: varchar(50)
+		lineageTag: ab6ae8e1-ea35-4cfc-aa26-676f6ec6ffcf
+		sourceLineageTag: Factor
+		summarizeBy: none
+		sourceColumn: Factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 59d6db92-e95d-4eed-80dd-6459ad5a920a
+		sourceLineageTag: FromDate
+		summarizeBy: none
+		sourceColumn: FromDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ToDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: a028716e-7040-4485-a845-123655ebf26b
+		sourceLineageTag: ToDate
+		summarizeBy: none
+		sourceColumn: ToDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8)
+		lineageTag: d1c7a5a9-615f-44a5-8894-f898cf6eb720
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 63aa73c2-205c-443a-820f-3feade283d32
+		sourceLineageTag: ModifiedOn
+		summarizeBy: none
+		sourceColumn: ModifiedOn
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9e8dfcbd-da02-40a8-bf64-bc323d0595f6
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column ButtomPrice
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4ce298b8-08a3-401e-acf2-1ea9ec9eba33
+		sourceLineageTag: ButtomPrice
+		summarizeBy: sum
+		sourceColumn: ButtomPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesStopped
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 6aa4ca09-f575-4a28-aa49-d9174040caef
+		sourceLineageTag: SalesStopped
+		summarizeBy: none
+		sourceColumn: SalesStopped
+
+		annotation SummarizationSetBy = Automatic
+
+	column Error
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: c2191dfc-0e46-460e-a9cf-37ebfd3ea9e3
+		sourceLineageTag: Error
+		summarizeBy: none
+		sourceColumn: Error
+
+		annotation SummarizationSetBy = Automatic
+
+	column FindNext
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 9f0c86b1-f4d8-43b8-b0d5-27a17100f759
+		sourceLineageTag: FindNext
+		summarizeBy: none
+		sourceColumn: FindNext
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duplicated
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 289c1a5e-5fbd-4d94-83b6-5c5f0db070ce
+		sourceLineageTag: Duplicated
+		summarizeBy: none
+		sourceColumn: Duplicated
+
+		annotation SummarizationSetBy = Automatic
+
+	column recid
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c1667e1a-57d6-498e-8cf3-3ef6d3c00ad4
+		sourceLineageTag: recid
+		summarizeBy: none
+		sourceColumn: recid
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	partition ItemSalesTradeAgreement = entity
+		mode: directLake
+		source
+			entityName: ItemSalesTradeAgreement
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

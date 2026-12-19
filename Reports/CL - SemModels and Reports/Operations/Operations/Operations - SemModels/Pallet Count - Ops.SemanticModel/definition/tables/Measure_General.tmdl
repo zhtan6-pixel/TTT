@@ -1,0 +1,38 @@
+table Measure_General
+	lineageTag: e1d3a4b1-c5a2-4231-9d97-e60af5c7f139
+
+	measure 'Pallet OnPO' = SUM('PalletOnPO'[Pallet OnPO])
+		formatString: #,0.00
+		lineageTag: 1d0989ea-9cb5-4b22-b0f5-807e5131d63e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Pallet OnHand' = SUM('PalletOnHand'[Pallet OnHand])
+		formatString: #,0.00
+		lineageTag: ad867210-81a4-4296-be79-9ffc07a83540
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Pallet Sold' = SUM('PalletSold'[Pallet Sold])
+		formatString: #,0.00
+		lineageTag: 08d247e5-3438-4b5d-819e-142101fab06e
+
+	column Value
+		formatString: 0
+		lineageTag: 2796b07f-a24e-4ada-943a-c2bf6a128825
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 83a4e996e28e4d0091550077663d9349
+

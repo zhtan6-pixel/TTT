@@ -1,0 +1,26 @@
+table ExchangeRate_PO
+	lineageTag: 25e01401-0ec3-4ae6-8b5a-727530cab72a
+
+	measure 'ExchangeRate_PO Value' = SELECTEDVALUE('ExchangeRate_PO'[ExchangeRate_PO])
+		formatString: 0.000
+		lineageTag: 7c703b5f-5d3e-48b3-a05a-a02034a1cc6c
+
+	column ExchangeRate_PO
+		formatString: 0.000
+		lineageTag: 7d2e325c-5837-49ea-8f08-105a5278217f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition ExchangeRate_PO = calculated
+		mode: import
+		source = GENERATESERIES(0, 10, 0.01)
+
+	annotation PBI_Id = a13f5e921f2b4ef0a8a62f1cf0584f3b
+

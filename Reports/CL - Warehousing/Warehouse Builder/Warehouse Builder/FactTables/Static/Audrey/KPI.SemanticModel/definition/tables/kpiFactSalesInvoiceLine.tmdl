@@ -1,0 +1,225 @@
+table kpiFactSalesInvoiceLine
+	lineageTag: f1cec338-734a-401d-ad01-2a9d16cc90a9
+	sourceLineageTag: [datamart].[kpiFactSalesInvoiceLine]
+
+	measure 'Sales Revenue' = SUM(kpiFactSalesInvoiceLine[SalesAmount])
+		lineageTag: de74ff05-0512-40c8-b8c7-705a1eb1756d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Qty Inv' = SUM(kpiFactSalesInvoiceLine[SalesQtyInv])
+		lineageTag: 7970a884-61c1-4d12-b1a9-9b77c83e85ee
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active SKU' = DISTINCTCOUNT(kpiFactSalesInvoiceLine[ItemID])
+		formatString: 0
+		lineageTag: 60e1cdd4-e8e8-4e29-8089-587d0686cbb1
+
+		changedProperty = Name
+
+	column InvoiceNumber
+		dataType: string
+		lineageTag: 9731ab0e-e524-404f-bcea-92f338f9e6e8
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6aaa27f3-e7f5-4398-9852-f4ca12c77393
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrder
+		dataType: string
+		lineageTag: 04a24e17-2fb9-4e63-9a83-048fe738e96b
+		sourceLineageTag: SalesOrder
+		summarizeBy: none
+		sourceColumn: SalesOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: fb986477-1ccc-44a0-bc11-0d2ee0dc8c4f
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotID
+		dataType: string
+		lineageTag: 018a4f2c-56ec-4145-aa9c-441be656a575
+		sourceLineageTag: LotID
+		summarizeBy: none
+		sourceColumn: LotID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerAccount
+		dataType: string
+		lineageTag: e57722d6-19e3-452d-8230-102a8aec9c69
+		sourceLineageTag: CustomerAccount
+		summarizeBy: none
+		sourceColumn: CustomerAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: d97a3e47-2569-4dee-b785-b34143c35b26
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesType
+		dataType: string
+		lineageTag: 0069f751-53f3-4b9c-b6c4-6104a28c8ae5
+		sourceLineageTag: SalesType
+		summarizeBy: none
+		sourceColumn: SalesType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportingSiteID
+		dataType: string
+		lineageTag: 44ddf495-752b-46af-a531-2b7ab8e79cda
+		sourceLineageTag: ReportingSiteID
+		summarizeBy: none
+		sourceColumn: ReportingSiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesUnit
+		dataType: string
+		lineageTag: f8b38824-42b7-4da9-ae59-55cd4be513d8
+		sourceLineageTag: SalesUnit
+		summarizeBy: none
+		sourceColumn: SalesUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnit
+		dataType: string
+		lineageTag: f068e2c9-4fa8-4a3a-83b0-8b7f150da788
+		sourceLineageTag: InventoryUnit
+		summarizeBy: none
+		sourceColumn: InventoryUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConversionFactor
+		dataType: double
+		lineageTag: 7bec6aa0-9dea-4b21-917d-a5569332570e
+		sourceLineageTag: ConversionFactor
+		summarizeBy: sum
+		sourceColumn: ConversionFactor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesQty
+		dataType: double
+		lineageTag: 9166b810-1544-4d34-b635-f7716c13fbb1
+		sourceLineageTag: SalesQty
+		summarizeBy: sum
+		sourceColumn: SalesQty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesQtyInv
+		dataType: double
+		lineageTag: c05395a1-42e0-49b9-88cf-997f532bea97
+		sourceLineageTag: SalesQtyInv
+		summarizeBy: sum
+		sourceColumn: SalesQtyInv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 736453de-3656-427d-8de9-76662fe1da71
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitPriceInv
+		dataType: double
+		lineageTag: 5aaeab24-292d-473f-9abc-36601ac82d7b
+		sourceLineageTag: UnitPriceInv
+		summarizeBy: sum
+		sourceColumn: UnitPriceInv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesAmount
+		dataType: double
+		lineageTag: 66e9eabe-bcba-47c2-929e-8a088b024519
+		sourceLineageTag: SalesAmount
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesLineMatchCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 764f1b65-e765-47b6-a8c8-5f5bdd0e8a3f
+		sourceLineageTag: SalesLineMatchCount
+		summarizeBy: sum
+		sourceColumn: SalesLineMatchCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataQualityStatus
+		dataType: string
+		lineageTag: 1fd97fcd-fa51-4a71-9ef3-4bd465699405
+		sourceLineageTag: DataQualityStatus
+		summarizeBy: none
+		sourceColumn: DataQualityStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 2f1fdb7a-ca72-4a00-a0b2-812e1bb0c4d8
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiFactSalesInvoiceLine = entity
+		mode: directLake
+		source
+			entityName: kpiFactSalesInvoiceLine
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

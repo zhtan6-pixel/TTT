@@ -1,0 +1,35 @@
+table Metrics_Tbl
+	lineageTag: a67147fd-984c-43a7-9eed-37342680270a
+
+	column Seq
+		formatString: 0
+		lineageTag: 631c39b1-4977-4f8d-aac9-62a82934940f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics
+		lineageTag: df65980c-4f82-4497-82e6-b74be770b384
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metrics]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Metrics", STRING,
+				    {
+				        {1, "Inventory Qty"},
+				        {2 ,"Inventory Value"}
+				    }
+				)
+
+	annotation PBI_Id = 1081fffb760246b2a53f6a4eec4b3828
+

@@ -1,0 +1,9 @@
+role 'Joey Zhao'
+	modelPermission: read
+
+	tablePermission CustomerAgingReport = [SalesManager] == "Kenneth Look" || [SalesManager] == "Joey Zhao"
+
+	tablePermission CustomerAgingReportCreditHold = [SalesManager] == "Kenneth Look" && [Site] == "ON"
+
+	annotation PBI_Id = 117a02d468b143bfa76f0ba4fa25da68
+

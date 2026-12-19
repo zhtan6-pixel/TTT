@@ -1,0 +1,792 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "f07a0eebdad642c546d4",
+    "position": {
+        "x": 0,
+        "y": 188.6733902249806,
+        "z": 6000,
+        "height": 531.2645461598138,
+        "width": 1279.0069821567106,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesRebateDetails"
+                                        }
+                                    },
+                                    "Property": "Fiscal"
+                                }
+                            },
+                            "queryRef": "SalesRebateDetails.Fiscal",
+                            "nativeQueryRef": "Fiscal"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesRebateDetails"
+                                        }
+                                    },
+                                    "Property": "Invoice Date"
+                                }
+                            },
+                            "queryRef": "SalesRebateDetails.Invoice Date",
+                            "nativeQueryRef": "Invoice Date"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesRebateDetails"
+                                        }
+                                    },
+                                    "Property": "Order Num"
+                                }
+                            },
+                            "queryRef": "SalesRebateDetails.Order Num",
+                            "nativeQueryRef": "Order Num"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesRebateDetails"
+                                        }
+                                    },
+                                    "Property": "Customer Account"
+                                }
+                            },
+                            "queryRef": "SalesRebateDetails.Customer Account",
+                            "nativeQueryRef": "Customer Account"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesRebateDetails"
+                                        }
+                                    },
+                                    "Property": "Invoice Account"
+                                }
+                            },
+                            "queryRef": "SalesRebateDetails.Invoice Account",
+                            "nativeQueryRef": "Invoice Account"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Customers"
+                                        }
+                                    },
+                                    "Property": "Customer Name"
+                                }
+                            },
+                            "queryRef": "Customers.Customer Name",
+                            "nativeQueryRef": "Customer Name"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_RebateDetails"
+                                        }
+                                    },
+                                    "Property": "Gross Sales"
+                                }
+                            },
+                            "queryRef": "Measures_RebateDetails.Gross Sales",
+                            "nativeQueryRef": "Gross Sales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_RebateDetails"
+                                        }
+                                    },
+                                    "Property": "Rebates"
+                                }
+                            },
+                            "queryRef": "Measures_RebateDetails.Rebates",
+                            "nativeQueryRef": "Rebates"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesRebateDetails"
+                                        }
+                                    },
+                                    "Property": "Salesperson"
+                                }
+                            },
+                            "queryRef": "SalesRebateDetails.Salesperson",
+                            "nativeQueryRef": "Salesperson"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "SalesRebateDetails"
+                                    }
+                                },
+                                "Property": "Invoice Date"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#6B9080'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#6B9080'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#6B9080'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "15D"
+                                }
+                            }
+                        },
+                        "gridHorizontalWeight": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "rowPadding": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "3D"
+                                }
+                            }
+                        },
+                        "textSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "10D"
+                                }
+                            }
+                        },
+                        "gridVerticalWeight": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "15D"
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#6B9080'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "alignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Center'"
+                                }
+                            }
+                        },
+                        "columnAdjustment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'fitToContent'"
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#CCE3DE'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "15D"
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#6B9080'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "urlIcon": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "15D"
+                                }
+                            }
+                        },
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#6B9080'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Minimal'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "visualTooltip": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "section": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'___AUTO___'"
+                                }
+                            }
+                        },
+                        "type": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Default'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "background": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Details Tbl'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "148a13a97cbdc2b7b34f",
+                "ordinal": 0,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Batch"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "c0c455962f39d63628a5",
+                "ordinal": 1,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Customer Account"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "e6a9f13e77346ccf50c1",
+                "ordinal": 2,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Customers"
+                            }
+                        },
+                        "Property": "Customer Name"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "12ab388d804d844880aa",
+                "ordinal": 3,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Expired Date"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "c14c89a2407e557d2843",
+                "ordinal": 4,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Inv Account"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "1dcd0d9d2fc3334343d2",
+                "ordinal": 5,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Invoice Date"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "15f85accccc31951e97f",
+                "ordinal": 6,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Invoice Num"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "da8625e4954c9dafadf2",
+                "ordinal": 7,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Item"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "af5d6cebc53171bb8cc2",
+                "ordinal": 8,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Location"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "84cfd7cd36faa7423629",
+                "ordinal": 9,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Order Num"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "175d721951fddfe0c4e8",
+                "ordinal": 10,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Ori Order Num"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "2471de9b32a6ab9007c2",
+                "ordinal": 11,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "RMA Num"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "8d8a9ead8c31b086a32c",
+                "ordinal": 12,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Sales Unit"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "a607a1954608e0cafb1f",
+                "ordinal": 13,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Salesperson"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "b5065946388678372ea3",
+                "ordinal": 14,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Site"
+                    }
+                },
+                "type": "Categorical",
+                "howCreated": "User"
+            },
+            {
+                "name": "2ac4d2ffa7282a4a62d8",
+                "ordinal": 15,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesRebateDetails"
+                            }
+                        },
+                        "Property": "Fiscal"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "04149578f69addef0d15",
+                "ordinal": 16,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesRebateDetails"
+                            }
+                        },
+                        "Property": "Invoice Date"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "e8ede34bb237401924bf",
+                "ordinal": 17,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesRebateDetails"
+                            }
+                        },
+                        "Property": "Customer Account"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "8851f96c5de4d733ad59",
+                "ordinal": 18,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesRebateDetails"
+                            }
+                        },
+                        "Property": "Invoice Account"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "466fdf1d569d3d768d15",
+                "ordinal": 19,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesRebateDetails"
+                            }
+                        },
+                        "Property": "Order Num"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "aa21649b05f9da872609",
+                "ordinal": 20,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_RebateDetails"
+                            }
+                        },
+                        "Property": "Rebates"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "66314caa8869dfc207ff",
+                "ordinal": 21,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_RebateDetails"
+                            }
+                        },
+                        "Property": "Gross Sales"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ],
+        "filterSortOrder": "Custom"
+    }
+}

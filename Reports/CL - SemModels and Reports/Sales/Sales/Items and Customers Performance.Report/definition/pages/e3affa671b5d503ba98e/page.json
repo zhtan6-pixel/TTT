@@ -1,0 +1,109 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "e3affa671b5d503ba98e",
+    "displayName": "Summary Dashboard",
+    "displayOption": "FitToPage",
+    "height": 720,
+    "width": 1280,
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "c8a75ab8a88069a56e37",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Metrics_Tbl"
+                            }
+                        },
+                        "Property": "Metrics"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "m",
+                            "Entity": "Metrics_Tbl",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "m"
+                                                            }
+                                                        },
+                                                        "Property": "Metrics"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Avg Unit Price'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Rebates'"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "pageBinding": {
+        "name": "776af72e797666d87c87",
+        "type": "Default",
+        "parameters": []
+    },
+    "visualInteractions": [
+        {
+            "source": "69aff50046b699711940",
+            "target": "f6d94e1f5b9fdc3c07d1",
+            "type": "NoFilter"
+        },
+        {
+            "source": "f6d94e1f5b9fdc3c07d1",
+            "target": "69aff50046b699711940",
+            "type": "NoFilter"
+        }
+    ]
+}

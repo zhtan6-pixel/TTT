@@ -1,0 +1,281 @@
+table WireTransferRequestForm
+	lineageTag: 9d23141b-ddb3-492b-ae29-5dfcb15389e1
+	sourceLineageTag: [master].[WireTransferRequestForm]
+
+	column JournalNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 709e2b4f-091c-4842-a9c2-b4d74c3716a0
+		sourceLineageTag: JournalNum
+		summarizeBy: none
+		sourceColumn: JournalNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c777e049-692f-4508-a4be-375876b06e31
+		sourceLineageTag: JournalName
+		summarizeBy: none
+		sourceColumn: JournalName
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bfcf23ff-782e-400b-ae76-d9522999ca1e
+		sourceLineageTag: JournalDesc
+		summarizeBy: none
+		sourceColumn: JournalDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn AM/PM
+		sourceProviderType: datetime2
+		lineageTag: 0e48bcad-2261-48b2-9a21-7976a90f45a2
+		sourceLineageTag: PostedDate
+		summarizeBy: none
+		sourceColumn: PostedDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ModifiedBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6f92caa9-478c-44d8-b025-b176d8960c14
+		sourceLineageTag: ModifiedBy
+		summarizeBy: none
+		sourceColumn: ModifiedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 6cef32cd-1884-4e78-98b5-92f18a434346
+		sourceLineageTag: ValueDate
+		summarizeBy: none
+		sourceColumn: ValueDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column RequestDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 24abdbe3-cdaa-42e1-ac7d-3fe20b65f5cc
+		sourceLineageTag: RequestDate
+		summarizeBy: none
+		sourceColumn: RequestDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column VendorCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d80c00e4-4210-474b-83ad-d4499117bb38
+		sourceLineageTag: VendorCode
+		summarizeBy: none
+		sourceColumn: VendorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fa997172-4dbe-46da-980d-70681f741745
+		sourceLineageTag: VendorName
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorAddress
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 586ebad3-84e3-44bc-ac14-ea56e7d63dc8
+		sourceLineageTag: VendorAddress
+		summarizeBy: none
+		sourceColumn: VendorAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0152ede-6d34-4bdd-bd8b-d48ed2e888dd
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: decimal
+		sourceProviderType: decimal(18, 4)
+		lineageTag: 927b1286-8e06-40bf-9941-172ad7d8feda
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d64b3660-41e2-4475-8057-fb9121217198
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a41091fc-dc08-4c09-8c5a-7e40d96dabd3
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reference
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 13839077-5f50-423d-8318-1338149ec009
+		sourceLineageTag: Reference
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0183072c-0fbd-45cb-adcf-d33793e3af2c
+		sourceLineageTag: BankAccount
+		summarizeBy: none
+		sourceColumn: BankAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 54c8ef56-ffaf-467c-bf75-64b2f508dbef
+		sourceLineageTag: BankName
+		summarizeBy: none
+		sourceColumn: BankName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BankAddress
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 415f03a6-06b3-47c7-afb5-b17ff19af70c
+		sourceLineageTag: BankAddress
+		summarizeBy: none
+		sourceColumn: BankAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column RoutingNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 76eaf782-dfc6-4278-bc1e-81ffda4ee5ef
+		sourceLineageTag: RoutingNum
+		summarizeBy: none
+		sourceColumn: RoutingNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9aef1926-2246-473f-8678-9321c9b92609
+		sourceLineageTag: AccountNum
+		summarizeBy: none
+		sourceColumn: AccountNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SwiftCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 252b8bb0-99d1-40c6-ad3b-1513325c2cb1
+		sourceLineageTag: SwiftCode
+		summarizeBy: none
+		sourceColumn: SwiftCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column IBAN
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5a3aa470-5e23-4f57-bc71-2a543d11b5a8
+		sourceLineageTag: IBAN
+		summarizeBy: none
+		sourceColumn: IBAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3d595c22-a4bd-4f2d-a52c-4c6cf19b2125
+		sourceLineageTag: PaymentId
+		summarizeBy: none
+		sourceColumn: PaymentId
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitNum
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ed19fbaf-ef71-4bf5-ab8e-fb1c19798e85
+		sourceLineageTag: TransitNum
+		summarizeBy: sum
+		sourceColumn: TransitNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNumEx
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 759dabdc-f2c7-415a-81a9-6cba669b05a3
+		sourceLineageTag: AccountNumEx
+		summarizeBy: none
+		sourceColumn: AccountNumEx
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WireTransferRequestForm = entity
+		mode: directLake
+		source
+			entityName: WireTransferRequestForm
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

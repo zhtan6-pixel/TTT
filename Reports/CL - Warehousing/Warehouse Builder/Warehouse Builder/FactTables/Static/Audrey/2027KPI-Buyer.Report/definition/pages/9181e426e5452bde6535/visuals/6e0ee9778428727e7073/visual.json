@@ -1,0 +1,535 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "6e0ee9778428727e7073",
+    "position": {
+        "x": 50.62499999999999,
+        "y": 587.5568181818181,
+        "z": 6000,
+        "height": 437.21590909090907,
+        "width": 1847.0454545454545,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "InvoiceNumber"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.InvoiceNumber",
+                            "nativeQueryRef": "InvoiceNumber"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "InvoiceDate"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.InvoiceDate",
+                            "nativeQueryRef": "InvoiceDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "ItemID"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.ItemID",
+                            "nativeQueryRef": "ItemID"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "BatchID"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.BatchID",
+                            "nativeQueryRef": "BatchID"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "OriginalPO"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.OriginalPO",
+                            "nativeQueryRef": "OriginalPO"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "SalesOrder"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.SalesOrder",
+                            "nativeQueryRef": "SalesOrder"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedSalesAmount"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedSalesAmount)",
+                            "nativeQueryRef": "Sum of AllocatedSalesAmount"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedFOBCAD"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedFOBCAD)",
+                            "nativeQueryRef": "Sum of AllocatedFOBCAD"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedTariffCAD"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedTariffCAD)",
+                            "nativeQueryRef": "Sum of AllocatedTariffCAD"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedMMBCCAD"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedMMBCCAD)",
+                            "nativeQueryRef": "Sum of AllocatedMMBCCAD"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "FOBStatus"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.FOBStatus",
+                            "nativeQueryRef": "FOBStatus"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesCostAttribution"
+                                        }
+                                    },
+                                    "Property": "LandedCostStatus"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesCostAttribution.LandedCostStatus",
+                            "nativeQueryRef": "LandedCostStatus"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedInsuranceCAD"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedInsuranceCAD)",
+                            "nativeQueryRef": "Sum of AllocatedInsuranceCAD"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedFreightCAD"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedFreightCAD)",
+                            "nativeQueryRef": "Sum of AllocatedFreightCAD"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactSalesCostAttribution"
+                                                }
+                                            },
+                                            "Property": "AllocatedLandedCostCAD"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactSalesCostAttribution.AllocatedLandedCostCAD)",
+                            "nativeQueryRef": "Sum of AllocatedLandedCostCAD"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "FOBStatus"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "4e5d9d77f4352f92ad17",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "InvoiceNumber"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "f4870e32451f50c45964",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "InvoiceDate"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "8f1c803c59a81135b50a",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "ItemID"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "91ab15889c891d8ecd97",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "BatchID"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "d908b9987c6c6ab47fe7",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "OriginalPO"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "cd80ed5cf03ab39c2fa1",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "SalesOrder"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "4d270b21fd68552457c5",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedSalesAmount"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "69921adff05d60335c4c",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedFOBCAD"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "9ed638f8acd3c76a9166",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedTariffCAD"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "979e0dccad5ad56ce82a",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedMMBCCAD"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "79670c1ab6463696d298",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "FOBStatus"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "49022c64e25edabf9f0e",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "kpiFactSalesCostAttribution"
+                            }
+                        },
+                        "Property": "LandedCostStatus"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "8ed2b24abd7d56cc690d",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedInsuranceCAD"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "72d809bef35f1885e860",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedFreightCAD"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "953fc57aa9f76be5193a",
+                "field": {
+                    "Aggregation": {
+                        "Expression": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesCostAttribution"
+                                    }
+                                },
+                                "Property": "AllocatedLandedCostCAD"
+                            }
+                        },
+                        "Function": 0
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

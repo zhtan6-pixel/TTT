@@ -1,0 +1,67 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+    "name": "76dabc75a379c4000a4b",
+    "position": {
+        "x": 892.8008746090072,
+        "y": 0,
+        "z": 3002,
+        "height": 53.87591484709527,
+        "width": 129.4421330741899
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "VendorListExpPosting"
+                                        }
+                                    },
+                                    "Property": "paymid"
+                                }
+                            },
+                            "queryRef": "VendorListExpPosting.paymid",
+                            "nativeQueryRef": "PaymentID",
+                            "active": true,
+                            "displayName": "PaymentID"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

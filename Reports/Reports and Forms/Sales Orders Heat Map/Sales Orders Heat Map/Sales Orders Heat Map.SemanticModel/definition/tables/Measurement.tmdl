@@ -1,0 +1,38 @@
+table Measurement
+	lineageTag: 396f2543-c14e-448c-8ec4-04a1bd4cde05
+
+	column Measurement
+		lineageTag: d69fb6be-bd6b-449b-8830-9ba56783d131
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Measurement]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: 58f8042d-4d78-4632-99b5-336ec3efe363
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measurement = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Measurement", STRING,
+				    "Order", INTEGER,
+				    {
+				        { "Numbers of Orders", 1 },
+				        { "Dollar Amount", 2 },
+				        { "Numbers of Lines", 3 }
+				    }
+				)
+
+	annotation PBI_Id = 11be52cf755b42d1a61cade194f13064
+

@@ -1,0 +1,240 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "47c55004d29ae8375de9",
+    "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "height": 240,
+        "width": 400,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                        }
+                                    },
+                                    "Property": "ETA"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyOnOrdered.ETA",
+                            "nativeQueryRef": "ETA"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                        }
+                                    },
+                                    "Property": "Location"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyOnOrdered.Location",
+                            "nativeQueryRef": "Location"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                        }
+                                    },
+                                    "Property": "OrderNum"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyOnOrdered.OrderNum",
+                            "nativeQueryRef": "OrderNum"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                        }
+                                    },
+                                    "Property": "OnOrdered"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyOnOrdered.OnOrdered",
+                            "nativeQueryRef": "Qty",
+                            "displayName": "Qty"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                        }
+                                    },
+                                    "Property": "GIT"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyOnOrdered.GIT",
+                            "nativeQueryRef": "GIT"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                    }
+                                },
+                                "Property": "ETA"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 1,
+                                            "Percent": 0.4
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "backColorSecondary": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#EEEDED'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "icon": {
+                            "kind": "Icon",
+                            "layout": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'After'"
+                                    }
+                                }
+                            },
+                            "verticalAlignment": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'Top'"
+                                    }
+                                }
+                            },
+                            "value": {
+                                "expr": {
+                                    "Conditional": {
+                                        "Cases": [
+                                            {
+                                                "Condition": {
+                                                    "Comparison": {
+                                                        "ComparisonKind": 0,
+                                                        "Left": {
+                                                            "Aggregation": {
+                                                                "Expression": {
+                                                                    "Column": {
+                                                                        "Expression": {
+                                                                            "SourceRef": {
+                                                                                "Entity": "InventoryTurnoverReportWeeklyOnOrdered"
+                                                                            }
+                                                                        },
+                                                                        "Property": "Delayed"
+                                                                    }
+                                                                },
+                                                                "Function": 4
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Literal": {
+                                                                "Value": "1D"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "Value": {
+                                                    "Literal": {
+                                                        "Value": "'CircleLow'"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "InventoryTurnoverReportWeeklyOnOrdered.ETA"
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "columnAdjustment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'growToFit'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

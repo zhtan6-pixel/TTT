@@ -1,0 +1,210 @@
+table Measures_Comp
+	lineageTag: b1920cf6-9ad5-4fb1-b856-1ccbe838d399
+
+	measure 'Growth %' = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR CurrentMetric = MAX('Metrics_Tbl'[Metrics])
+			VAR CY_Value = 
+			    SWITCH(
+			        CurrentMetric,
+			        "Net Sales", [CY Net Sales],
+			        "Net Margin%", [CY Net Margin%],
+			        "Net Profit", [CY Net Profit],
+			        "Quantity Sold", [CY Quantity Sold],
+			        "Customer Count", [CY Customer Count],
+			        BLANK()
+			    )
+			
+			
+			VAR LY_Value = 
+			    SWITCH(
+			        CurrentMetric,
+			        "Net Sales", [LY Net Sales],
+			        "Net Margin%", [LY Net Margin%],
+			        "Net Profit", [LY Net Profit],
+			        "Quantity Sold", [LY Quantity Sold],
+			        "Customer Count", [CY Customer Count],
+			        BLANK()
+			    )
+			    
+			
+			VAR Calc =
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value > 0, 1,
+			        LY_Value = 0 && CY_Value < 0, -1,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        (
+			            LY_Value < 0 && CY_Value > 0) || 
+			            (LY_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			    )
+			
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    IF( 
+			        Calc < 0, 
+			        FORMAT(Calc, "#,##0.#0%") & " " & DownArrow,
+			        FORMAT(Calc, "#,##0.#0%") & " " & UpArrow
+			    ),
+			    BLANK()
+			)
+			```
+		lineageTag: cdc3a674-8cc3-478b-8283-7322a20a3b1c
+
+	measure 'NetSales ACH.%' = ```
+			
+			IF( 
+			    [CY Net Sales] <> BLANK(), 
+			    DIVIDE( [CY Net Sales], [FinBud Net Sales], BLANK())
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 04fdf6ba-0c7f-4d1c-8fd7-4e9c99299e5c
+
+	measure 'NetProfit ACH.%' = ```
+			
+			IF( 
+			    [CY Net Profit] <> BLANK(), 
+			    DIVIDE( [CY Net Profit], [FinBud Net Profit], BLANK())
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e2f1be3-20a3-4cd3-92d2-3ab6391b9528
+
+	measure 'NetMargin% Target' = [CY Net Margin%] - [FinBud Net Margin%]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a170f5d0-5cd0-4e33-a36c-85d175618169
+
+	measure 'NetSales ACH.$' = [CY Net Sales] - [FinBud Net Sales]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6b32b9a0-32bd-484e-bdc1-9b384128eaff
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetProfit ACH.$' = [CY Net Profit] - [FinBud Net Profit]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0f2db7d0-3d52-4725-83eb-e593ffd3e21e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetSales GRW.$' = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR CY_Value = [CY Net Sales]
+			VAR LY_Value = [LY Net Sales]   
+			
+			VAR Calc = CY_Value - LY_Value
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    Calc,
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a380d1c7-3dbb-4060-bfea-eba8c4eb6198
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetProfit GRW.$' = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR CY_Value = [CY Net Profit]
+			VAR LY_Value = [LY Net Profit]   
+			
+			VAR Calc = CY_Value - LY_Value
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    Calc,
+			    BLANK()
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 945c9d92-b812-49b1-8cd5-254a606676d6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'NetMargin VAR.%' = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR CY_Value = [CY Net Margin%]
+			VAR LY_Value = [LY Net Margin%]   
+			
+			VAR Calc = CY_Value - LY_Value
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    Calc,
+			    BLANK()
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fe4ed6ce-204d-485e-bcdd-4e4f7b3996b9
+
+	measure 'QuantitySold VAR.' = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR CY_Value = [CY Quantity Sold]
+			VAR LY_Value = [LY Quantity Sold]   
+			
+			VAR Calc = CY_Value - LY_Value
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    Calc,
+			    BLANK()
+			)
+			```
+		formatString: #,0.00
+		lineageTag: 881d838c-3fdb-44f9-aae4-639a664596bb
+
+	measure 'CustomerCount VAR.' = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR CY_Value = [CY Customer Count]
+			VAR LY_Value = [LY Customer Count]   
+			
+			VAR Calc = CY_Value - LY_Value
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    Calc,
+			    BLANK()
+			)
+			```
+		formatString: #,0
+		lineageTag: adfa73e6-8f51-4863-8f9d-e0c34184d918
+
+	column Value
+		formatString: 0
+		lineageTag: f249d87a-54c6-41b4-9c4d-59d63cc22485
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Comp = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 6b2c7f1aa06041b3bf74f2da99a3e4ea
+

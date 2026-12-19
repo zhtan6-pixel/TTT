@@ -1,0 +1,30 @@
+relationship d6357e63-a920-ab73-e0b2-f585f5e66a49
+	fromColumn: SalesByItemBatchVendor.Location
+	toColumn: Locations.Location
+
+relationship 970125dd-24a4-0703-984d-8f3fc8f54b61
+	fromColumn: SalesByItemBatchVendor.Item
+	toColumn: Items.Item
+
+relationship b8111a41-a42a-e643-577f-923421f08822
+	fromColumn: SalesByItemBatchVendor.Site
+	toColumn: Sites.Site
+
+relationship 8d7c283f-1ce9-a7f9-d007-fd739401481f
+	fromColumn: SalesByItemBatchVendor.Vendor
+	toColumn: Vendors.Vendor
+
+relationship 5ce99839-cf68-2f9c-69f8-531d3e39c0c4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_SalesMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 55f59203-3e55-0e21-1a97-3a855a6aa124
+	fromColumn: SalesByItemBatchVendor.Salesperson
+	toColumn: Salespersons.Salesperson
+
+relationship b1cc7177-f65d-3071-d3b0-c7a5d42de96b
+	fromColumn: SalesByItemBatchVendor.Key
+	toColumn: CalendarFull.Key
+

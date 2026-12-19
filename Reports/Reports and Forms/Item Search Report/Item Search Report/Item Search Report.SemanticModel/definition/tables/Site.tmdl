@@ -1,0 +1,38 @@
+table Site
+	lineageTag: a2456064-f65f-4ca3-9cf3-a9e55b2ccbe8
+
+	column Site
+		lineageTag: 313d290c-c06c-4d8a-a4d3-02a324f274c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Site]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: 95c70b2e-ebc7-4b21-a27c-2b0f3417465b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = User
+
+	partition Site = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Site", STRING,
+				    "Order", INTEGER,
+				    {
+				        { "BC", 1 },
+				        { "ON", 2 },
+				        { "AB", 3 }
+				    }
+				)
+
+	annotation PBI_Id = 7f6ae5c35d7c43d294592d0d7172ee71
+

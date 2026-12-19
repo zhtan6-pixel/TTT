@@ -1,0 +1,357 @@
+table Measures_LYvsCY
+	lineageTag: 5d507256-4f14-43c3-bfd9-2b6a9af35957
+
+	measure LYvsCY_DyLabel = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR SelMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			
+			VAR CY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", 'Measures_CY'[CY Gross Sales],
+			        "Gross Profit", 'Measures_CY'[CY Gross Profit],
+			        "Gross Margin%", 'Measures_CY'[CY Gross Margin%],
+			        "Net Sales", 'Measures_CY'[CY Net Sales],
+			        "Net Profit", 'Measures_CY'[CY Net Profit],
+			        "Net Margin%", 'Measures_CY'[CY Net Margin%],
+			        "Quantity Sold", 'Measures_CY'[CY Quantity Sold],
+			        "Customer Count", 'Measures_CY'[CY Customer Count],
+			        "Sku", 'Measures_CY'[CY Sku],
+			        BLANK()
+			    )
+			
+			VAR LY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", 'Measures_LY'[LY Gross Sales],
+			        "Gross Profit", 'Measures_LY'[LY Gross Profit],
+			        "Gross Margin%", 'Measures_LY'[LY Gross Margin%],
+			        "Net Sales", 'Measures_LY'[LY Net Sales],
+			        "Net Profit", 'Measures_LY'[LY Net Profit],
+			        "Net Margin%", 'Measures_LY'[LY Net Margin%],
+			        "Quantity Sold", 'Measures_LY'[LY Quantity Sold],
+			        "Customer Count", 'Measures_LY'[LY Customer Count],
+			        "Sku", 'Measures_LY'[LY Sku],
+			        BLANK()
+			    )
+			
+			VAR Calc = DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    IF( 
+			        Calc < 0, 
+			        FORMAT(Calc, "0.#0%") & " " & DownArrow,
+			        FORMAT(Calc, "0.#0%") & " " & UpArrow
+			    ),
+			    BLANK()
+			)
+			```
+		lineageTag: 879726bd-a8a6-4a20-a911-f640e7bf7d94
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYvsCY_DyMax =
+			
+			VAR SelMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			
+			VAR CY_Max =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", MAXX(ALL('YrPrd_Calendar'), [CY Gross Sales]),
+			        "Gross Profit", MAXX(ALL('YrPrd_Calendar'), [CY Gross Profit]),
+			        "Gross Margin%", MAXX(ALL('YrPrd_Calendar'), [CY Gross Margin%]),
+			        "Net Sales", MAXX(ALL('YrPrd_Calendar'), [CY Net Sales]),
+			        "Net Profit", MAXX(ALL('YrPrd_Calendar'), [CY Net Profit]),
+			        "Net Margin%", MAXX(ALL('YrPrd_Calendar'), [CY Net Margin%]),
+			        "Quantity Sold", MAXX(ALL('YrPrd_Calendar'), [CY Quantity Sold]),
+			        "Customer Count", MAXX(ALL('YrPrd_Calendar'), [CY Customer Count]),
+			        "Sku", MAXX(ALL('YrPrd_Calendar'), [CY Sku]),
+			        BLANK()
+			    )
+			
+			VAR LY_Max =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", MAXX(ALL('YrPrd_Calendar'), [LY Gross Sales]),
+			        "Gross Profit", MAXX(ALL('YrPrd_Calendar'), [LY Gross Profit]),
+			        "Gross Margin%", MAXX(ALL('YrPrd_Calendar'), [LY Gross Margin%]),
+			        "Net Sales", MAXX(ALL('YrPrd_Calendar'), [LY Net Sales]),
+			        "Net Profit", MAXX(ALL('YrPrd_Calendar'), [LY Net Profit]),
+			        "Net Margin%", MAXX(ALL('YrPrd_Calendar'), [LY Net Margin%]),
+			        "Quantity Sold", MAXX(ALL('YrPrd_Calendar'), [LY Quantity Sold]),
+			        "Customer Count", MAXX(ALL('YrPrd_Calendar'), [LY Customer Count]),
+			        "Sku", MAXX(ALL('YrPrd_Calendar'), [LY Sku]),
+			        BLANK()
+			    )
+			
+			RETURN
+			MAX(CY_Max, LY_Max) * 1.3
+		lineageTag: b917d69c-3bc5-4df2-8ff4-591442e294d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYvsCY_CFDyLabel =
+			
+			VAR SelMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			
+			VAR CY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", 'Measures_CY'[CY Gross Sales],
+			        "Gross Profit", 'Measures_CY'[CY Gross Profit],
+			        "Gross Margin%", 'Measures_CY'[CY Gross Margin%],
+			        "Net Sales", 'Measures_CY'[CY Net Sales],
+			        "Net Profit", 'Measures_CY'[CY Net Profit],
+			        "Net Margin%", 'Measures_CY'[CY Net Margin%],
+			        "Quantity Sold", 'Measures_CY'[CY Quantity Sold],
+			        "Customer Count", 'Measures_CY'[CY Customer Count],
+			        "Sku", 'Measures_CY'[CY Sku],
+			        BLANK()
+			    )
+			
+			VAR LY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", 'Measures_LY'[LY Gross Sales],
+			        "Gross Profit", 'Measures_LY'[LY Gross Profit],
+			        "Gross Margin%", 'Measures_LY'[LY Gross Margin%],
+			        "Net Sales", 'Measures_LY'[LY Net Sales],
+			        "Net Profit", 'Measures_LY'[LY Net Profit],
+			        "Net Margin%", 'Measures_LY'[LY Net Margin%],
+			        "Quantity Sold", 'Measures_LY'[LY Quantity Sold],
+			        "Customer Count", 'Measures_LY'[LY Customer Count],
+			        "Sku", 'Measures_LY'[LY Sku],
+			        BLANK()
+			    )
+			
+			VAR Calc =
+			    IF(
+			        NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1,
+			        BLANK()
+			    )
+			
+			RETURN
+			IF(
+			    Calc < 0,
+			    -1,
+			    1
+			)
+		lineageTag: 45e99c5e-c79b-4b55-b615-f200ffbcf862
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYvsCY_TrendTitle = ```
+			
+			VAR SelectedValue = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR YearPicked = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			
+			
+			RETURN
+			    "Trend of " & SelectedValue & " " & "(" & YearPicked & " vs LY)"
+			```
+		lineageTag: 382d633d-f984-47bd-bc94-e6735b3ff3c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYvsCY_SlicerOption = ```
+			
+			VAR SelectedDivision = 
+			    IF(ISFILTERED('Customers'[Region]),
+			       CONCATENATEX(VALUES('Customers'[Region]), 'Customers'[Region], ", "),
+			       "All"
+			    )
+			    
+			VAR SelectedType = 
+			    IF(ISFILTERED('Customers'[Type]),
+			       CONCATENATEX(VALUES('Customers'[Type]), 'Customers'[Type], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedMarket = 
+			    IF(ISFILTERED('Customers'[Market]),
+			       CONCATENATEX(VALUES('Customers'[Market]), 'Customers'[Market], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedSalesManager = 
+			    IF(ISFILTERED('SalesHistory'[Sales Manager]),
+			       CONCATENATEX(VALUES('SalesHistory'[Sales Manager]), 'SalesHistory'[Sales Manager], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedSubSegment = 
+			    IF(ISFILTERED('Customers'[Sub-Segment]),
+			       CONCATENATEX(VALUES('Customers'[Sub-Segment]), 'Customers'[Sub-Segment], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedBanner = 
+			    IF(ISFILTERED('Customers'[Banner]),
+			       CONCATENATEX(VALUES('Customers'[Banner]), 'Customers'[Banner], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedBrand = 
+			    IF(ISFILTERED('Items'[Brand]),
+			       CONCATENATEX(VALUES('Items'[Brand]), 'Items'[Brand], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedCategory = 
+			    IF(ISFILTERED('Items'[Category]),
+			       CONCATENATEX(VALUES('Items'[Category]), 'Items'[Category], ", "),
+			       "All"
+			    )
+			
+			VAR SelectedSubCategory = 
+			    IF(ISFILTERED('Items'[Sub-Category]),
+			       CONCATENATEX(VALUES('Items'[Sub-Category]), 'Items'[Sub-Category], ", "),
+			       "All"
+			    )
+			
+			VAR IsDivisionSelected = SelectedDivision <> "All"
+			VAR IsTypeSelected = SelectedType <> "All"
+			VAR IsMarketSelected = SelectedMarket <> "All" 
+			VAR IsSalesManagerSelected = SelectedSalesManager <> "All"
+			VAR IsSubSegmentSelected = SelectedSubSegment <> "All"
+			VAR IsBannerSelected = SelectedBanner <> "All"
+			VAR IsBrandSelected = SelectedBrand <> "All"
+			VAR IsCategorySelected = SelectedCategory <> "All"
+			VAR IsSubCategorySelected = SelectedSubCategory <> "All"
+			
+			VAR ResultText =
+			    IF(IsDivisionSelected, "Division: " & SelectedDivision & UNICHAR(10), "") &
+			    IF(IsTypeSelected, "Type: " & SelectedType & UNICHAR(10), "") &
+			    IF(IsMarketSelected, "Market: " & SelectedMarket & UNICHAR(10), "") &
+			    IF(IsSalesManagerSelected, "Sales Manager: " & SelectedSalesManager & UNICHAR(10), "") &
+			    IF(IsSubSegmentSelected, "Sub-Segment: " & SelectedSubSegment & UNICHAR(10), "") &
+			    IF(IsBannerSelected, "Banner: " & SelectedBanner & UNICHAR(10), "") &
+			    IF(IsBrandSelected, "Brand: " & SelectedBrand & UNICHAR(10), "") &
+			    IF(IsCategorySelected, "Category: " & SelectedCategory & UNICHAR(10), "") &
+			    IF(IsSubCategorySelected, "Sub-Category: " & SelectedSubCategory, "")
+			
+			VAR FinalResult = TRIM(ResultText)
+			
+			RETURN
+			IF(FinalResult = "", "No Slicers Selected", FinalResult)
+			```
+		lineageTag: 12c21d5e-8f04-4a9f-af84-e9068dd1467f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYvsCY_PrevPrdGrw% = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR SelMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR CY = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			VAR CurrentPeriod = 
+			    VALUE(
+			        CALCULATE(
+			            MAX('YrPrd_Calendar'[YearPeriod]), 
+			            FILTER('YrPrd_Calendar', 'YrPrd_Calendar'[Year] = CY)
+			        )
+			    )
+			
+			VAR FilterApplied =
+			    FILTER(
+			        ALL('YrPrd_Calendar'),
+			        VALUE('YrPrd_Calendar'[YearPeriod]) = CurrentPeriod - 1
+			    )
+			
+			VAR CP_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", [CY Gross Sales],
+			        "Gross Profit", [CY Gross Profit],
+			        "Gross Margin%", [CY Gross Margin%],
+			        "Net Sales", [CY Net Sales],
+			        "Net Profit", [CY Net Profit],
+			        "Net Margin%", [CY Net Margin%],
+			        "Rebates", [CY Rebates],
+			        "Quantity Sold", [CY Quantity Sold],
+			        "Customer Count", [CY Customer Count],
+			        "Sku", [CY Sku],
+			        BLANK()
+			    )
+			
+			VAR LP_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Gross Sales", CALCULATE([CY Gross Sales], FilterApplied),
+			        "Gross Profit", CALCULATE([CY Gross Profit], FilterApplied),
+			        "Gross Margin%", CALCULATE([CY Gross Margin%], FilterApplied),
+			        "Net Sales", CALCULATE([CY Net Sales], FilterApplied),
+			        "Net Profit", CALCULATE([CY Net Profit], FilterApplied),
+			        "Net Margin%", CALCULATE([CY Net Margin%], FilterApplied),
+			        "Rebates", CALCULATE([CY Rebates], FilterApplied),
+			        "Quantity Sold", CALCULATE([CY Quantity Sold], FilterApplied),
+			        "Customer Count", CALCULATE([CY Customer Count], FilterApplied),
+			        "Sku", CALCULATE([CY Sku], FilterApplied),
+			        BLANK()
+			    )
+			
+			VAR Calc = DIVIDE(CP_Value, LP_Value, BLANK()) - 1
+			
+			RETURN
+			
+			IF(
+			    NOT ISBLANK(CP_Value) && NOT ISBLANK(LP_Value),
+			    IF(
+			        Calc < 0,
+			        FORMAT(Calc, "0.#0%") & " " & DownArrow,
+			        FORMAT(Calc, "0.#0%") & " " & UpArrow
+			    ),
+			    BLANK()
+			)
+			
+			```
+		lineageTag: 3afb98a1-096d-4cbe-a489-e381232977e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LYvsCY_MatrixTitle = ```
+			
+			VAR SelectedValue = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR YearPicked = 
+			    CALCULATE( 
+			        MAX('YearComparision_Tbl'[Year Picked]), 
+			        ALLSELECTED('YearComparision_Tbl')
+			    )
+			
+			
+			RETURN
+			    "Details of " & SelectedValue & " " & "(" & YearPicked & " vs LY)"
+			```
+		lineageTag: 9eecfdb5-800a-47e4-abd1-cb1c3fc55aaa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: 21b50b85-f145-4015-bd67-a5985fed8825
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_LYvsCY = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 788bc648f0d947f28cabc3be2c33eb2f
+

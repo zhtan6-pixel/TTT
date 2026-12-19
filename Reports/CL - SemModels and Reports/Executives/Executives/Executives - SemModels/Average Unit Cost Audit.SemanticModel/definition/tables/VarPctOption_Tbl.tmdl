@@ -1,0 +1,35 @@
+table VarPctOption_Tbl
+	lineageTag: 2dbd7434-4795-4262-84b3-9f44deef98f3
+
+	column Seq
+		formatString: 0
+		lineageTag: 6a8fc11f-8d9d-4839-abf0-691325b9c31d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompareMode
+		lineageTag: ddd7bcc6-a208-47d2-9a60-0323c83f1aed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CompareMode]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VarPctOption_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "CompareMode", STRING,
+				    {
+				        {1, "LastestInv vs Prev"},
+				        {2, "AsOfDate vs Prev"}
+				    }
+				)
+
+	annotation PBI_Id = 7f59501c37aa49be943236ee18ddbf30
+

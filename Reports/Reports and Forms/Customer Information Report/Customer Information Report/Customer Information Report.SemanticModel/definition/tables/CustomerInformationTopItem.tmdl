@@ -1,0 +1,167 @@
+table CustomerInformationTopItem
+	lineageTag: b3dc9853-7eb5-4d58-886d-cada01d871bb
+	sourceLineageTag: [master].[CustomerInformationTopItem]
+
+	measure 'GP % Top Item' = DIVIDE(SUM(CustomerInformationTopItem[Margin]),SUM(CustomerInformationTopItem[Sales]),BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9b8f4595-adbc-47b7-aff0-b817d6caaecb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Unit Price' = DIVIDE(SUM(CustomerInformationTopItem[Sales]),SUM(CustomerInformationTopItem[Qty_pur]),BLANK())
+		formatString: #,0.00
+		lineageTag: a1af1652-a13b-45a4-86e7-b7c2f67f1056
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Unit Cost' = DIVIDE(SUM(CustomerInformationTopItem[Cost]),SUM(CustomerInformationTopItem[Qty_pur]),BLANK())
+		formatString: #,0.00
+		lineageTag: 2073d90a-bfd3-497b-9b2d-86f18b129054
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2a2394e6-1bf7-49c3-98bb-a12c4be9e41e
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(48)
+		lineageTag: 68dcec4b-26ec-4dce-a62f-16f9b4295376
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e5188d57-a72b-4ccd-95da-4e4669762ed5
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Times
+		dataType: int64
+		formatString: #,0
+		sourceProviderType: int
+		lineageTag: 054357cb-7b3e-4c69-a46e-e24788b808e8
+		sourceLineageTag: Times
+		summarizeBy: none
+		sourceColumn: Times
+
+		changedProperty = SummarizeBy
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+	column Sales
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dea78ec4-9f65-45ef-bd38-355c9763d250
+		sourceLineageTag: Sales
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 87f9472d-be94-430f-a8e0-2922398e0c21
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Margin
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c3441bc7-8ee8-46cc-b10d-13b089edb428
+		sourceLineageTag: Margin
+		summarizeBy: sum
+		sourceColumn: Margin
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_pur
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3ff6643d-959b-4edc-b460-ee92e19be163
+		sourceLineageTag: Qty_pur
+		summarizeBy: sum
+		sourceColumn: Qty_pur
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 35ff4610-ea73-4c09-8729-41c522890ab8
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ranking
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 376b5961-9360-4b46-8d82-c720944bf66b
+		sourceLineageTag: Ranking
+		summarizeBy: none
+		sourceColumn: Ranking
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column ItemNameChi
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b9e7ecb6-bb5f-4613-901d-55932b1aa7f0
+		sourceLineageTag: ItemNameChi
+		summarizeBy: none
+		sourceColumn: ItemNameChi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationTopItem = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationTopItem
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

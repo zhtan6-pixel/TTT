@@ -1,0 +1,67 @@
+table prm_Dims_v2
+	lineageTag: e1e1edb3-104f-453b-84a8-bb5c38f48110
+
+	column prm_Dims_v2
+		lineageTag: 93b4cb04-0c64-4b7d-8f29-13af31ceb9a0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Dims_v2 Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Dims_v2 Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims_v2 Fields'
+		isHidden
+		lineageTag: f4575741-cdee-414f-904b-3b38f2106d34
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Dims_v2 Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims_v2 Order'
+		isHidden
+		formatString: 0
+		lineageTag: d0065f83-e55e-404c-b772-02341b718828
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dims_v2 =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Dims_v2'[prm_Dims_v2], "Division"), "Division",
+			    CONTAINSSTRING('prm_Dims_v2'[prm_Dims_v2], "Breakdown"), "Department Breakdown v2",
+			    CONTAINSSTRING('prm_Dims_v2'[prm_Dims_v2], "Department"), "Department v2",
+			    CONTAINSSTRING('prm_Dims_v2'[prm_Dims_v2], "Banner"), "Banner",
+			    CONTAINSSTRING('prm_Dims_v2'[prm_Dims_v2], "Category"), "Category",
+			    BLANK()
+			)
+		lineageTag: e0250926-cefd-40e8-9e35-0a7a39e36bf2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Dims_v2 = calculated
+		mode: import
+		source =
+				{
+				    ("Division", NAMEOF('Division'[Division]), 0),
+				    ("Department v2", NAMEOF('Department v2'[Department v2]), 1),
+				    ("Department Breakdown v2", NAMEOF('Department Breakdown v2'[Department Breakdown v2]), 2),
+				    ("Banner", NAMEOF('Banner'[Banner]), 3),
+				    ("Category", NAMEOF('SalesByDeptCat'[Category]), 4)
+				}
+
+	annotation PBI_Id = 97d584d3ce3a4b0492f0eb0c33ca1660
+

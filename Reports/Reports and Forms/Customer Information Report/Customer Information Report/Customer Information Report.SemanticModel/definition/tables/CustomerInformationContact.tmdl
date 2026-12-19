@@ -1,0 +1,74 @@
+table CustomerInformationContact
+	lineageTag: 9d0aece7-c4a3-4c64-b85b-422b27a02214
+	sourceLineageTag: [master].[CustomerInformationContact]
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dd88256a-f08e-405f-929b-93625b73be08
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 566cbcdd-2c4f-4ef1-bfdf-5203fa237704
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 311ce825-d489-4b36-a796-3f27a2074bdd
+		sourceLineageTag: Desc
+		summarizeBy: none
+		sourceColumn: Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Info
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 38043887-3bf8-4bdd-a43a-fab572147ed9
+		sourceLineageTag: Info
+		summarizeBy: none
+		sourceColumn: Info
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purpose
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 024ff311-308a-4086-868d-57f1768f4878
+		sourceLineageTag: Purpose
+		summarizeBy: none
+		sourceColumn: Purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primary
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ebbf0d72-cc9d-4fb3-becf-71e105e2cbdb
+		sourceLineageTag: Primary
+		summarizeBy: sum
+		sourceColumn: Primary
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationContact = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationContact
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

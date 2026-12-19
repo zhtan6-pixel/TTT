@@ -1,0 +1,283 @@
+table CustomerCreditNoteFreeTextInvoice
+	lineageTag: c872cc58-f613-463f-bb0e-84358199211c
+	sourceLineageTag: [master].[CustomerCreditNoteFreeTextInvoice]
+
+	measure 'Date as of' =
+			
+			CALCULATE (
+			    MAX ( CustomerCreditNoteFreeTextInvoice[InvoiceDate] ),
+			    ALL ( CustomerCreditNoteFreeTextInvoice )
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: b90c3bea-e704-4f2f-85f7-959e67913ca8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a105c4aa-a97b-4b10-bd69-83b2a5e53731
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 711775b6-d29d-4ab7-aa40-6a9fffaf5d31
+		sourceLineageTag: InvNumber
+		summarizeBy: none
+		sourceColumn: InvNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		sourceProviderType: varchar(17)
+		lineageTag: ac493dcc-b1c3-4729-994e-2bacbecf755d
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 46fd7139-a95d-4e43-93da-c7dc910b45e8
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Customer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f20965dc-d3c1-4851-88b8-d2c66d1446cf
+		sourceLineageTag: Customer
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ac4117fd-c1b4-4d61-8580-318632b625d2
+		sourceLineageTag: InvoiceAccount
+		summarizeBy: none
+		sourceColumn: InvoiceAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0f39495f-d280-49cf-8c12-d2c97522f6d9
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Industry
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d52b4f52-dfe3-4241-b2ae-9dc9a762ec8d
+		sourceLineageTag: Industry
+		summarizeBy: none
+		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Types
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 73c8d6a4-7752-4188-a442-d55ee66f3ab8
+		sourceLineageTag: Types
+		summarizeBy: none
+		sourceColumn: Types
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7e6e6354-2ec0-4d32-aa92-f5e38c752bfc
+		sourceLineageTag: Market
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cffb5e3e-7fba-4118-8a34-3b34fb49ecd4
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 57b12768-26ec-4197-a57b-fe8195dd4696
+		sourceLineageTag: ItemGroup
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c1083508-1e90-412d-a332-37ab8082607b
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8ec5f1ad-94b3-40ad-830b-e4a741235976
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1487d95f-a82f-4a89-8f63-d6891a606401
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MainAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 09049f68-165a-4c19-a657-4af31e35db99
+		sourceLineageTag: MainAccount
+		summarizeBy: none
+		sourceColumn: MainAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinDimension
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d27bfffc-ff92-4f15-9f22-9035375e5bf0
+		sourceLineageTag: FinDimension
+		summarizeBy: none
+		sourceColumn: FinDimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 27fc3ea0-d95a-40d8-ada8-8e1e6fac18d9
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2e26219b-5d33-4aa1-9164-3fb75addbb78
+		sourceLineageTag: Reason
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReasonComment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ad40fcaa-6803-4426-8a9e-685045dc4804
+		sourceLineageTag: ReasonComment
+		summarizeBy: none
+		sourceColumn: ReasonComment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bc63c014-b3e9-4708-b12d-f8fb87755aac
+		sourceLineageTag: Desc
+		summarizeBy: none
+		sourceColumn: Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTax
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 65747023-7f9f-4511-932b-b0a7e73ce7fd
+		sourceLineageTag: SalesTax
+		summarizeBy: none
+		sourceColumn: SalesTax
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemSalesTax
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c991b70a-110a-4ae6-9da9-d0b0383b11c3
+		sourceLineageTag: ItemSalesTax
+		summarizeBy: none
+		sourceColumn: ItemSalesTax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: eb84f47b-c8e1-4ce8-a674-f5ffa57fccb6
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition CustomerCreditNoteFreeTextInvoice = entity
+		mode: directLake
+		source
+			entityName: CustomerCreditNoteFreeTextInvoice
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

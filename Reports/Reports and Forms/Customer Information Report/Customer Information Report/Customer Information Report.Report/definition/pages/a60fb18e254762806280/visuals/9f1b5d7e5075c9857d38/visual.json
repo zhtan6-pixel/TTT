@@ -1,0 +1,474 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "9f1b5d7e5075c9857d38",
+    "position": {
+        "x": 0,
+        "y": 79.22420480993019,
+        "z": 0,
+        "height": 640.2172226532196,
+        "width": 1380,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationCustomers"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "CustomerInformationCustomers.Site",
+                            "nativeQueryRef": "Site"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationContact"
+                                        }
+                                    },
+                                    "Property": "CustomerCode"
+                                }
+                            },
+                            "queryRef": "CustomerInformationContact.CustomerCode",
+                            "nativeQueryRef": "CustomerCode"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationCustomers"
+                                        }
+                                    },
+                                    "Property": "CustomerName"
+                                }
+                            },
+                            "queryRef": "CustomerInformationCustomers.CustomerName",
+                            "nativeQueryRef": "CustomerName"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationContact"
+                                        }
+                                    },
+                                    "Property": "Primary"
+                                }
+                            },
+                            "queryRef": "Sum(CustomerInformationContact.Primary)",
+                            "nativeQueryRef": "Primary"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationContact"
+                                        }
+                                    },
+                                    "Property": "Type"
+                                }
+                            },
+                            "queryRef": "CustomerInformationContact.Type",
+                            "nativeQueryRef": "Type"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationContact"
+                                        }
+                                    },
+                                    "Property": "Purpose"
+                                }
+                            },
+                            "queryRef": "CustomerInformationContact.Purpose",
+                            "nativeQueryRef": "Purpose"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationContact"
+                                        }
+                                    },
+                                    "Property": "Desc"
+                                }
+                            },
+                            "queryRef": "CustomerInformationContact.Desc",
+                            "nativeQueryRef": "Desc"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationContact"
+                                        }
+                                    },
+                                    "Property": "Info"
+                                }
+                            },
+                            "queryRef": "CustomerInformationContact.Info",
+                            "nativeQueryRef": "Info"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "values": [
+                {
+                    "properties": {}
+                },
+                {
+                    "properties": {
+                        "icon": {
+                            "kind": "Icon",
+                            "layout": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'IconOnly'"
+                                    }
+                                }
+                            },
+                            "verticalAlignment": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'Top'"
+                                    }
+                                }
+                            },
+                            "value": {
+                                "expr": {
+                                    "Conditional": {
+                                        "Cases": [
+                                            {
+                                                "Condition": {
+                                                    "Comparison": {
+                                                        "ComparisonKind": 0,
+                                                        "Left": {
+                                                            "Aggregation": {
+                                                                "Expression": {
+                                                                    "Column": {
+                                                                        "Expression": {
+                                                                            "SourceRef": {
+                                                                                "Entity": "CustomerInformationContact"
+                                                                            }
+                                                                        },
+                                                                        "Property": "Primary"
+                                                                    }
+                                                                },
+                                                                "Function": 0
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Literal": {
+                                                                "Value": "1D"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "Value": {
+                                                    "Literal": {
+                                                        "Value": "'SymbolHigh'"
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "Sum(CustomerInformationContact.Primary)"
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "14D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "221.77066802974002D"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "74D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationAddress.DOW"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "105D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationContact.CustomerCode"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "132D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationContact.Purpose"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "58.47152023246527D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationContact.Type"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "258.5085608078485D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationContact.Desc"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "264.32893880813225D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationContact.Info"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "69.27248265713686D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerInformationContact.Primary)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "404.80439776537173D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationCustomers.CustomerName"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "36D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationCustomers.Site"
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 4,
+                                            "Percent": -0.25
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

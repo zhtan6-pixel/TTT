@@ -1,0 +1,176 @@
+table WMSBinLocation
+	lineageTag: 664f4629-e7bb-4091-93da-094680de707a
+	sourceLineageTag: [master].[WMSBinLocation]
+
+	column PRODUCT
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 94ed2720-0f30-42f4-96d0-d4335857872e
+		sourceLineageTag: PRODUCT
+		summarizeBy: none
+		sourceColumn: PRODUCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 04b15b53-5799-42ab-aad9-fdfb8d3c48f5
+		sourceLineageTag: WAREHOUSE
+		summarizeBy: none
+		sourceColumn: WAREHOUSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column BINLABEL
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 36a85f86-8a5f-4341-b49e-2c66c27f5137
+		sourceLineageTag: BINLABEL
+		summarizeBy: none
+		sourceColumn: BINLABEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTITY
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: a99cfadc-b58c-4f9e-ba94-a912eba3255e
+		sourceLineageTag: QUANTITY
+		summarizeBy: sum
+		sourceColumn: QUANTITY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PACKSIZE
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: 6a2cc01c-b8ea-4246-b7c3-a1dbb2c59d58
+		sourceLineageTag: PACKSIZE
+		summarizeBy: sum
+		sourceColumn: PACKSIZE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EXTENDED_SITE
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: a29a3c5d-1a53-4383-87f8-19b55c202f61
+		sourceLineageTag: EXTENDED_SITE
+		summarizeBy: none
+		sourceColumn: EXTENDED_SITE
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXTENDED_PONUMBER
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 19c6decf-4f32-49aa-8975-6c347d555ca6
+		sourceLineageTag: EXTENDED_PONUMBER
+		summarizeBy: none
+		sourceColumn: EXTENDED_PONUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column PO_NUM
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6a89395d-8f1c-40af-8b25-e4d70e9c494e
+		sourceLineageTag: PO_NUM
+		summarizeBy: none
+		sourceColumn: PO_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXTENDED
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d62e5744-8b06-4695-9efe-804a8d9f7346
+		sourceLineageTag: EXTENDED
+		summarizeBy: none
+		sourceColumn: EXTENDED
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXPIRYDATE
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: varchar(30)
+		lineageTag: 721e141c-eb7a-4ede-ae83-b48c572d91a7
+		sourceLineageTag: EXPIRYDATE
+		summarizeBy: none
+		sourceColumn: EXPIRYDATE
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column CLIENTNAME
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bda7aebe-5353-482e-b78f-b7470cd37b39
+		sourceLineageTag: CLIENTNAME
+		summarizeBy: none
+		sourceColumn: CLIENTNAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMMENT_IN
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7d52d83e-8481-4597-b2fb-d49aefa31dfe
+		sourceLineageTag: COMMENT_IN
+		summarizeBy: none
+		sourceColumn: COMMENT_IN
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESERVED
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7a85fbaf-14ab-4e1d-8971-cf01d6d84794
+		sourceLineageTag: RESERVED
+		summarizeBy: none
+		sourceColumn: RESERVED
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLANNER
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b9ca0487-fddc-4ce0-b9da-bf8fac983aad
+		sourceLineageTag: PLANNER
+		summarizeBy: none
+		sourceColumn: PLANNER
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENDOR
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 99581dc9-234d-4e84-8238-dc74716c15fb
+		sourceLineageTag: VENDOR
+		summarizeBy: none
+		sourceColumn: VENDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WMSBinLocation = entity
+		mode: directLake
+		source
+			entityName: WMSBinLocation
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

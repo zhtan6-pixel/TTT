@@ -1,0 +1,54 @@
+table ClearanceLocOption_Tbl
+	lineageTag: 2098672b-c864-4f36-b02f-563c63040f72
+
+	measure ClearanceOpt = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			VAR CurrMeasure = SUM('PTDSales'[Gross Sales])
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('PTDSales'[Gross Sales]),
+			    CALCULATE(SUM('PTDSales'[Gross Sales]), FILTER('PTDSales', 'PTDSales'[Clearance Loc] = 0))
+			)
+			
+			```
+		lineageTag: 81392c4a-1f5a-455f-a40a-3c94d525c250
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ClearanceRowVisibility =
+			
+			VAR Choice = [ClearanceOpt]
+			VAR IsClearance = SELECTEDVALUE('PTDSales'[Clearance Loc]) = 1
+			RETURN
+			IF(
+			    Choice = "Excluded" && IsClearance,
+			    BLANK(),
+			    1
+			)
+		formatString: 0
+		lineageTag: b3315225-f599-4840-80fa-9a91af10efb3
+
+	column Option
+		lineageTag: 4a074dfa-497f-4489-8606-082ba1e8a308
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Option]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ClearanceLocOption_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Option", STRING,
+				    {
+				        {"Excluded"},
+				        {"Included"}
+				    }
+				)
+
+	annotation PBI_Id = f9f31db7c9e34b69949aec472c1fdd65
+

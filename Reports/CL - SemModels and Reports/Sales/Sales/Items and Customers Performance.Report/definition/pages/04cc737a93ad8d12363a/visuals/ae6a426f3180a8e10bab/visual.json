@@ -1,0 +1,504 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "ae6a426f3180a8e10bab",
+    "position": {
+        "x": 1.2307692307692308,
+        "y": 182.15384615384616,
+        "z": 0,
+        "height": 536.6153846153846,
+        "width": 1278.7692307692307,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Customers"
+                                        }
+                                    },
+                                    "Property": "CustInfo"
+                                }
+                            },
+                            "queryRef": "Customers.CustInfo",
+                            "nativeQueryRef": "CustInfo",
+                            "active": true
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Gross Sales"
+                                }
+                            },
+                            "queryRef": "Measures_General.Gross Sales",
+                            "nativeQueryRef": "Gross Sales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Net Sales"
+                                }
+                            },
+                            "queryRef": "Measures_General.Net Sales",
+                            "nativeQueryRef": "Net Sales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Gross Profit"
+                                }
+                            },
+                            "queryRef": "Measures_General.Gross Profit",
+                            "nativeQueryRef": "Gross Profit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Net Profit"
+                                }
+                            },
+                            "queryRef": "Measures_General.Net Profit",
+                            "nativeQueryRef": "Net Profit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Gross Margin%"
+                                }
+                            },
+                            "queryRef": "Measures_General.Gross Margin%",
+                            "nativeQueryRef": "Gross Margin%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Cost"
+                                }
+                            },
+                            "queryRef": "Measures_General.Cost",
+                            "nativeQueryRef": "Cost"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Quantity Sold"
+                                }
+                            },
+                            "queryRef": "Measures_General.Quantity Sold",
+                            "nativeQueryRef": "Quantity Sold"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Avg Cost"
+                                }
+                            },
+                            "queryRef": "Measures_General.Avg Cost",
+                            "nativeQueryRef": "Avg Cost"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_General"
+                                        }
+                                    },
+                                    "Property": "Sku"
+                                }
+                            },
+                            "queryRef": "Measures_General.Sku",
+                            "nativeQueryRef": "Sku"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Rank&Filter"
+                                        }
+                                    },
+                                    "Property": "TopCustsBySalesMetrics"
+                                }
+                            },
+                            "queryRef": "Measures_Rank&Filter.TopCustsBySalesMetrics",
+                            "nativeQueryRef": "TopCustsBySalesMetrics"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "Customers"
+                                    }
+                                },
+                                "Property": "CustInfo"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#708D81'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineWeight": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#708D81'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#708D81'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "11D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "layout": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Tabular'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#C6D8D3'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "alignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Center'"
+                                }
+                            }
+                        },
+                        "titleAlignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Left'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "rowHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "repeatRowHeaders": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTotals": [
+                {
+                    "properties": {
+                        "rowSubtotalsLabel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Grand Total'"
+                                }
+                            }
+                        },
+                        "perRowLevel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "levelSubtotalEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Types.Type"
+                    }
+                },
+                {
+                    "properties": {
+                        "levelSubtotalEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Banners.Banner"
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "120.07692307692308D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Measures_General.Gross Sales"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "99.53846153846153D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Measures_General.Gross Profit"
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Minimal'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Matrix Tbl'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "d51932f5602b56290c05",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_Rank&Filter"
+                            }
+                        },
+                        "Property": "Custs TopN Filter"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "m",
+                            "Entity": "Measures_Rank&Filter",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Comparison": {
+                                    "ComparisonKind": 0,
+                                    "Left": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Source": "m"
+                                                }
+                                            },
+                                            "Property": "Custs TopN Filter"
+                                        }
+                                    },
+                                    "Right": {
+                                        "Literal": {
+                                            "Value": "1L"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User"
+            }
+        ]
+    }
+}

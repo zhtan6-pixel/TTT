@@ -1,0 +1,808 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+    "displayName": "Items Hit Reorder",
+    "name": "0f702438af9c5c34ce0a",
+    "options": {
+        "targetVisualNames": []
+    },
+    "explorationState": {
+        "version": "1.3",
+        "activeSection": "3f7f9b4a9fa297324a8b",
+        "sections": {
+            "3f7f9b4a9fa297324a8b": {
+                "filters": {
+                    "byExpr": [
+                        {
+                            "name": "1f6baebb062b5d6e00bc",
+                            "type": "Advanced",
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "i",
+                                        "Entity": "InventoryTurnoverReport",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "Comparison": {
+                                                "ComparisonKind": 0,
+                                                "Left": {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "i"
+                                                            }
+                                                        },
+                                                        "Property": "Pick"
+                                                    }
+                                                },
+                                                "Right": {
+                                                    "Literal": {
+                                                        "Value": "0L"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            },
+                            "expression": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReport"
+                                        }
+                                    },
+                                    "Property": "Pick"
+                                }
+                            },
+                            "howCreated": 1
+                        }
+                    ]
+                },
+                "visualContainers": {
+                    "78af5000b23195e83add": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "8599abfb862eab3e346c",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Aggregation": {
+                                            "Expression": {
+                                                "Column": {
+                                                    "Expression": {
+                                                        "SourceRef": {
+                                                            "Entity": "InventoryTurnoverReport"
+                                                        }
+                                                    },
+                                                    "Property": "FiscalPeriod"
+                                                }
+                                            },
+                                            "Function": 3
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "card",
+                            "objects": {}
+                        }
+                    },
+                    "b23a0610fdb875531540": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "71348c68eea41ba777d4",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Item"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Item"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "307bde44c4fd5c4f8cd8": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "9ac141e704244ae89005",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Date as of"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "card",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 1,
+                                    "Expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Date as of"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "e7ad89260d581aaa7b53": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "c80710ae88c13c84b0d2",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Site"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Site"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "4ebf1d0d1c5c94888339": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "25156ff6a767617a7d86",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Planner"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Planner"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "e5e062e90c4f482af106": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "30d374a5071837ccb48c",
+                                    "type": "Advanced",
+                                    "filter": {
+                                        "Version": 2,
+                                        "From": [
+                                            {
+                                                "Name": "i",
+                                                "Entity": "InventoryTurnoverReport",
+                                                "Type": 0
+                                            }
+                                        ],
+                                        "Where": [
+                                            {
+                                                "Condition": {
+                                                    "Comparison": {
+                                                        "ComparisonKind": 1,
+                                                        "Left": {
+                                                            "Measure": {
+                                                                "Expression": {
+                                                                    "SourceRef": {
+                                                                        "Source": "i"
+                                                                    }
+                                                                },
+                                                                "Property": "QtyOrder"
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Literal": {
+                                                                "Value": "0L"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "QtyOrder"
+                                        }
+                                    },
+                                    "howCreated": 1
+                                },
+                                {
+                                    "name": "d4aa86fb3ba7e57dc9ef",
+                                    "type": "Advanced",
+                                    "filter": {
+                                        "Version": 2,
+                                        "From": [
+                                            {
+                                                "Name": "i",
+                                                "Entity": "InventoryTurnoverReport",
+                                                "Type": 0
+                                            }
+                                        ],
+                                        "Where": [
+                                            {
+                                                "Condition": {
+                                                    "Comparison": {
+                                                        "ComparisonKind": 0,
+                                                        "Left": {
+                                                            "Measure": {
+                                                                "Expression": {
+                                                                    "SourceRef": {
+                                                                        "Source": "i"
+                                                                    }
+                                                                },
+                                                                "Property": "Reorder Point"
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Literal": {
+                                                                "Value": "1L"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Reorder Point"
+                                        }
+                                    },
+                                    "howCreated": 1
+                                },
+                                {
+                                    "name": "3a95c8e8a6456969ec93",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Planner"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "b943990b04f6e9aae439",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Site"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "e3e74175eb349c363b26",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Item"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "6f1c023c22ffb7bc8530",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Unit"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "5a3676095110ddaee6d1",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "LeadTime"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "64c2d768e00b037ab87b",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Sellable Days"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "0b0064dfdd35a6c5ed4b",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "AvgQtySold"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "62463b2e5c76c7d04e2d",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "ReorderPointQty"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "5e6ab5cfc3f2dd7b95e7",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "QtyEnd + Total Inbound"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "4d663198eaeee95963f4",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "QtyEnd"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "9811ed2e5dc64ca3c886",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Total On PO"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "1005dac795e118414be5",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Next Arrival"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "e81e2d8beadb9d3289e0",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Vendor"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "tableEx",
+                            "objects": {}
+                        }
+                    },
+                    "cf3f85ec500d4ed8f17b": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "1d5d501da204d93683b9",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Unit"
+                                                }
+                                            },
+                                            "Property": "Unit"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "general": [
+                                        {
+                                            "properties": {
+                                                "filter": {
+                                                    "filter": {
+                                                        "Version": 2,
+                                                        "From": [
+                                                            {
+                                                                "Name": "u",
+                                                                "Entity": "Unit",
+                                                                "Type": 0
+                                                            }
+                                                        ],
+                                                        "Where": [
+                                                            {
+                                                                "Condition": {
+                                                                    "In": {
+                                                                        "Expressions": [
+                                                                            {
+                                                                                "Column": {
+                                                                                    "Expression": {
+                                                                                        "SourceRef": {
+                                                                                            "Source": "u"
+                                                                                        }
+                                                                                    },
+                                                                                    "Property": "Unit"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "Values": [
+                                                                            [
+                                                                                {
+                                                                                    "Literal": {
+                                                                                        "Value": "'Purchase Unit'"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "selection": [
+                                        {
+                                            "properties": {
+                                                "strictSingleSelect": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "true"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Unit"
+                                                }
+                                            },
+                                            "Property": "Unit"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "9614ef7c69d8ee1407d8": {
+                        "singleVisual": {
+                            "visualType": "shape",
+                            "objects": {}
+                        }
+                    },
+                    "f8496992a90f9efa8c17": {
+                        "singleVisual": {
+                            "visualType": "shape",
+                            "objects": {}
+                        }
+                    },
+                    "60e8cce728876a3fe66e": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "70a228a48d00e913bc2a",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Vendor"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryTurnoverReport"
+                                                }
+                                            },
+                                            "Property": "Vendor"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "objects": {
+            "merge": {
+                "outspacePane": [
+                    {
+                        "properties": {
+                            "expanded": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

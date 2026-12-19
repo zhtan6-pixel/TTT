@@ -1,0 +1,150 @@
+table QuarterlySalesBonus_Managers
+	lineageTag: bc0118e4-f6be-4a35-bb68-1561209b118f
+	sourceLineageTag: [datamart].[QuarterlySalesBonus_Managers]
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bb791d08-8b19-4779-bb8c-78bfad1ff02d
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 22ce10bf-db60-42e5-8fdd-beb0a8e91404
+		sourceLineageTag: Period
+		summarizeBy: sum
+		sourceColumn: Period
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Sales'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(38, 3)
+		lineageTag: 29bce827-4a92-4757-ad4c-48aef1de447d
+		sourceLineageTag: Net Sales
+		summarizeBy: sum
+		sourceColumn: Net Sales
+
+		changedProperty = IsHidden
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Net Profit'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: decimal(38, 3)
+		lineageTag: 95125970-ef8d-4616-a256-9d1507bc5f85
+		sourceLineageTag: Net Profit
+		summarizeBy: sum
+		sourceColumn: Net Profit
+
+		changedProperty = IsHidden
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Budget Sales'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: float
+		lineageTag: fd33dd01-d4fa-47d0-b7f3-e768ad228066
+		sourceLineageTag: Budget Sales
+		summarizeBy: sum
+		sourceColumn: Budget Sales
+
+		changedProperty = IsHidden
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Budget Profit'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: float
+		lineageTag: ca803088-f9af-4911-ac74-cb4847f0136a
+		sourceLineageTag: Budget Profit
+		summarizeBy: sum
+		sourceColumn: Budget Profit
+
+		changedProperty = IsHidden
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(7)
+		lineageTag: faf469ce-3e7a-4873-9a9f-47708995b5a1
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LY Sku'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 3ddd11ad-b282-46b2-820e-c1f0bbf88cc4
+		sourceLineageTag: LY Sku
+		summarizeBy: sum
+		sourceColumn: LY Sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CY Sku'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: a4be3dea-5738-4f42-834f-34eef412d26a
+		sourceLineageTag: CY Sku
+		summarizeBy: sum
+		sourceColumn: CY Sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Top Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b08235b4-9dd1-4f82-90cf-138c5a934dc0
+		sourceLineageTag: Top Manager
+		summarizeBy: none
+		sourceColumn: Top Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QuarterlySalesBonus_Managers = entity
+		mode: directLake
+		source
+			entityName: QuarterlySalesBonus_Managers
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

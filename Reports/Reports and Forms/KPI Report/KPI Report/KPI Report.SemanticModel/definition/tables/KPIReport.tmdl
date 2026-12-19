@@ -1,0 +1,547 @@
+table KPIReport
+	lineageTag: 8ca9a0fc-7229-4060-ba9a-d3f63a40c443
+	sourceLineageTag: [master].[KPIReport]
+
+	measure 'Date as of' = ```
+			
+			CALCULATE(
+			    MAX(KPIReport[TransDate]),
+			    REMOVEFILTERS(KPIReport),
+			    FILTER(
+			        ALL(KPIReport),
+			        NOT(ISBLANK(KPIReport[Actual])) &&
+			        LEFT(KPIReport[MainAccount], 6) = "200000"
+			    )
+			)
+			
+			```
+		formatString: yyyy-mm-dd
+		lineageTag: 564c8ad2-1567-4a70-8153-12be75b87c59
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'YTD Actual' = ```
+			
+			CALCULATE(
+			    SUM(KPIReport[Actual]),
+			    REMOVEFILTERS(KPIReport[FiscalPeriod]),
+			    KPIReport[FiscalYear]=VALUE(LEFT(SELECTEDVALUE(KPIReport[FiscalPeriod]),4)) && KPIReport[FiscalMonth]<=VALUE(RIGHT(SELECTEDVALUE(KPIReport[FiscalPeriod]),LEN(SELECTEDVALUE(KPIReport[FiscalPeriod]))-5))
+			)
+			
+			```
+		formatString: #,0.00
+		lineageTag: 0475455e-504e-4f66-8d85-9311cacb7a73
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTD Budget' = ```
+			
+			CALCULATE(
+			    SUM(KPIReport[Budget]),
+			    REMOVEFILTERS(KPIReport[FiscalPeriod]),
+			    KPIReport[FiscalYear]=VALUE(LEFT(SELECTEDVALUE(KPIReport[FiscalPeriod]),4)) && KPIReport[FiscalMonth]<=VALUE(RIGHT(SELECTEDVALUE(KPIReport[FiscalPeriod]),LEN(SELECTEDVALUE(KPIReport[FiscalPeriod]))-5))
+			)
+			
+			```
+		lineageTag: cf9ece59-7277-44ea-b55c-957aef45f4b3
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Achieve %' = DIVIDE([YTD Actual],[YTD Budget],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: bc3a853f-ae30-469f-b500-61a379fb85e9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'LY Actual' = ```
+			
+			CALCULATE(
+			    SUM(KPIReport[Actual]),
+			    REMOVEFILTERS(KPIReport[FiscalPeriod]),
+			    KPIReport[FiscalYear]=VALUE(LEFT(SELECTEDVALUE(KPIReport[FiscalPeriod]),4))-1 && KPIReport[FiscalMonth]=VALUE(RIGHT(SELECTEDVALUE(KPIReport[FiscalPeriod]),LEN(SELECTEDVALUE(KPIReport[FiscalPeriod]))-5))
+			)
+			
+			```
+		lineageTag: e74587d2-e08a-455a-9936-eb65817faf09
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LY Budget' =
+			
+			CALCULATE(
+			    SUM(KPIReport[Budget]),
+			    REMOVEFILTERS(KPIReport[FiscalPeriod]),
+			    KPIReport[FiscalYear]=VALUE(LEFT(SELECTEDVALUE(KPIReport[FiscalPeriod]),4))-1 && KPIReport[FiscalMonth]=VALUE(RIGHT(SELECTEDVALUE(KPIReport[FiscalPeriod]),LEN(SELECTEDVALUE(KPIReport[FiscalPeriod]))-5))
+			)
+		lineageTag: 9bb984ad-b287-4ebb-8ccf-c6a37a17fc5a
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Growth %' = divide(sum(KPIReport[Budget])-[LY Actual],[LY Actual],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b59d64ad-0707-4fad-96b4-3e174ec31563
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Growth' = sum(KPIReport[Actual])- [LY Actual]
+		formatString: #,0.00
+		lineageTag: d0b487ce-8f7d-4edb-9b53-047fc2444eab
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Growth %' = DIVIDE([Actual Growth],[LY Actual],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 52b19e22-7d5e-4768-b030-ce8085f7ec03
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTD LY Actual' =
+			
+			CALCULATE(
+			    SUM(KPIReport[Actual]),
+			    REMOVEFILTERS(KPIReport[FiscalPeriod]),
+			    KPIReport[FiscalYear]=VALUE(LEFT(SELECTEDVALUE(KPIReport[FiscalPeriod]),4))-1 && KPIReport[FiscalMonth]<=VALUE(RIGHT(SELECTEDVALUE(KPIReport[FiscalPeriod]),LEN(SELECTEDVALUE(KPIReport[FiscalPeriod]))-5))
+			)
+		lineageTag: 77972a25-fde5-4472-85e5-b78ae01289e0
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD LY Budget' =
+			
+			CALCULATE(
+			    SUM(KPIReport[Budget]),
+			    REMOVEFILTERS(KPIReport[FiscalPeriod]),
+			    KPIReport[FiscalYear]=VALUE(LEFT(SELECTEDVALUE(KPIReport[FiscalPeriod]),4))-1 && KPIReport[FiscalMonth]<=VALUE(RIGHT(SELECTEDVALUE(KPIReport[FiscalPeriod]),LEN(SELECTEDVALUE(KPIReport[FiscalPeriod]))-5))
+			)
+		lineageTag: 1ccea6d8-442d-470f-b5ef-e436c1acf717
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Actual Growth' = [YTD Actual] - [YTD LY Actual]
+		formatString: #,0.00
+		lineageTag: 56595d2c-e571-4d19-a5c0-495cd1388840
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTD Actual Growth %' = DIVIDE([YTD Actual Growth],[YTD LY Actual],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4bb1f68f-a631-4cb8-8075-defa3fa809fe
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'YTD Budget Growth %' = divide([YTD Budget]-[YTD LY Actual],[YTD LY Actual],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4404efb6-07f0-42d6-adc0-ed88802fd791
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Achieve = SUM(KPIReport[Actual])-SUM(KPIReport[Budget])
+		formatString: #,0.00
+		lineageTag: 4af66c9b-97dc-474b-ab73-5869e1fe92b5
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a805bfc3-5c35-46b5-af80-46bbf03581f2
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: varchar(8000)
+		lineageTag: f74c3faa-d19e-46e1-b997-6bec1d409ca2
+		sourceLineageTag: FiscalYear
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		sourceProviderType: varchar(8000)
+		lineageTag: 93ca3c45-6c26-44de-bf2c-7147c2d07ef1
+		sourceLineageTag: FiscalMonth
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		sourceProviderType: varchar(18)
+		lineageTag: ebbc1699-dc97-43ae-af98-78e0da3ab5a5
+		sourceLineageTag: Section
+		summarizeBy: none
+		sourceColumn: Section
+		sortByColumn: SectionOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f5d88188-1ff4-4b68-bac7-df40b78ae072
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		sourceProviderType: varchar(21)
+		lineageTag: e4f36a81-0c50-49f0-88fa-50bf2568e3ab
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+		sortByColumn: TypeOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column TypeOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: varchar(2)
+		lineageTag: cb903b03-ddd4-4147-8cea-d745e4add180
+		sourceLineageTag: TypeOrder
+		summarizeBy: sum
+		sourceColumn: TypeOrder
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dimension
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 62ba5d1d-f15d-4ed4-a566-f05e2d8ea3a4
+		sourceLineageTag: Dimension
+		summarizeBy: none
+		sourceColumn: Dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column DimensionValue
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 49d4cee7-e356-4601-b12a-6fcefbe49667
+		sourceLineageTag: DimensionValue
+		summarizeBy: none
+		sourceColumn: DimensionValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ace3b368-bfba-40fd-b9d4-67ad38e3bd23
+		sourceLineageTag: Budget
+		summarizeBy: sum
+		sourceColumn: Budget
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: af13d6f8-1f7b-45ec-86ed-fd698d7750a1
+		sourceLineageTag: Actual
+		summarizeBy: sum
+		sourceColumn: Actual
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 20142bd4-6ee0-472e-b335-5ca438602c26
+		sourceLineageTag: FiscalOrder
+		summarizeBy: none
+		sourceColumn: FiscalOrder
+
+		changedProperty = SummarizeBy
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+	column TransDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 886c9cc8-d035-4bd5-ba8f-979829014636
+		sourceLineageTag: TransDate
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column MainAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 46af2889-5eac-4f4b-825b-8653b1b33527
+		sourceLineageTag: MainAccount
+		summarizeBy: none
+		sourceColumn: MainAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e9ba0f6c-6b82-422a-a73f-eeed284e07d7
+		sourceLineageTag: BusinessUnit
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f2bc429c-0e53-4b56-a10b-119d4d304146
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a3b06c8e-4452-4336-a350-afbb781a7396
+		sourceLineageTag: Market
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Industry
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3f18a437-7557-4421-b165-fe1bafb05148
+		sourceLineageTag: Industry
+		summarizeBy: none
+		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Types
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a3e06eb8-c8c2-48fe-9e3c-90970c97d7e6
+		sourceLineageTag: Types
+		summarizeBy: none
+		sourceColumn: Types
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 66ea64a4-5a0c-4dc3-a317-eb8b244f6c0f
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a704a84e-fa1c-453e-9f66-e317b41926b1
+		sourceLineageTag: ItemGroup
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aa9c8bac-6bbd-4c73-9afe-43423979e27b
+		sourceLineageTag: Customer
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4fe92044-3610-431d-83e8-ee8c77b82da6
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 189f8e42-1c23-46af-9959-a2eb860e9635
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectionOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 92861ddb-22ef-444a-88ab-66b6e311e2ea
+		sourceLineageTag: SectionOrder
+		summarizeBy: none
+		sourceColumn: SectionOrder
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9e0b7407-b942-4cb8-8db7-3ab2cc710690
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b48e74ec-79e8-426e-9294-6055bde77cc5
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Version
+		dataType: string
+		sourceProviderType: varchar(33)
+		lineageTag: 11ea39d8-9087-43b7-9652-ab6552ba301c
+		sourceLineageTag: Version
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllocationGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d6b21ac1-78c6-4f46-b5f1-33f983753171
+		sourceLineageTag: AllocationGroup
+		summarizeBy: none
+		sourceColumn: AllocationGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bfee82fa-44a2-4f44-930d-86761dce9a28
+		sourceLineageTag: FiscalPeriod2
+		summarizeBy: none
+		sourceColumn: FiscalPeriod2
+		sortByColumn: FiscalOrder2
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalOrder2
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ca7aecd2-ac6f-4a57-93ca-27ee4a1aeef2
+		sourceLineageTag: FiscalOrder2
+		summarizeBy: none
+		sourceColumn: FiscalOrder2
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column WeekP13
+		dataType: string
+		sourceProviderType: varchar(7)
+		lineageTag: 36b0a46b-a545-4735-b34a-d19fbf593b33
+		sourceLineageTag: WeekP13
+		summarizeBy: none
+		sourceColumn: WeekP13
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KPIReport = entity
+		mode: directLake
+		source
+			entityName: KPIReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

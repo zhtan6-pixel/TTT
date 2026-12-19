@@ -1,0 +1,485 @@
+table Measures_General
+	lineageTag: 2d3cac57-3214-424a-952e-2eddd51e6d74
+
+	measure 'Inventory Qty' = SUM('InventoryAgingByBatch'[Inventory Quantity])
+		lineageTag: 776b3492-1b79-4b50-b6e4-2d558b51cf16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Unit Cost' = DIVIDE( [Inventory Value], [Inventory Qty], BLANK() )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 76b469d9-fcc2-45b6-bd6e-402ee7cdd645
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Inventory Value' = SUM('InventoryAgingByBatch'[Inventory Value])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 476968a6-fbe7-4f5a-966e-b4e9e396d1da
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure CF_Visual = ```
+			
+			VAR CFApply = SELECTEDVALUE(CFApply_Tbl[CF Apply])
+			
+			VAR CurrentMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			VAR CurrentValue = 
+			    SWITCH(CurrentMetric,
+			        "Inventory Quantity", [Inventory Qty],
+			        "Inventory Value",    [Inventory Value],
+			        BLANK()
+			    )
+			
+			VAR RowDimension =
+			    SWITCH(TRUE(),
+			        ISINSCOPE('Items'[ItemInfo]), "Item",
+			        ISINSCOPE('Items'[Sub-Category]), "SubCategory",
+			        ISINSCOPE('Items'[Category]), "Category",
+			        ISINSCOPE('Locations'[Location]), "Location",
+			        ISINSCOPE('Site'[Site]), "Site",
+			        "Total"
+			    )
+			
+			VAR ColumnMin = 
+			    SWITCH(
+			        RowDimension,
+			        "Item",
+			            CALCULATE(
+			                MINX(VALUES('Items'[ItemInfo]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Items'[ItemInfo])
+			            ),
+			        "SubCategory",
+			            CALCULATE(
+			                MINX(VALUES('Items'[Sub-Category]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Items'[Sub-Category])
+			            ),
+			        "Category",
+			            CALCULATE(
+			                MINX(VALUES('Items'[Category]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Items'[Category])
+			            ),
+			        "Location",
+			            CALCULATE(
+			                MINX(VALUES('Locations'[Location]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Locations'[Location])
+			            ),
+			        "Site",
+			            CALCULATE(
+			                MINX(VALUES('Site'[Site]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Site'[Site])
+			            ),
+			        BLANK()
+			    )
+			
+			VAR ColumnMax = 
+			    SWITCH(
+			        RowDimension,
+			        "Item",
+			            CALCULATE(
+			                MAXX(VALUES('Items'[ItemInfo]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Items'[ItemInfo])
+			            ),
+			        "SubCategory",
+			            CALCULATE(
+			                MAXX(VALUES('Items'[Sub-Category]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Items'[Sub-Category])
+			            ),
+			        "Category",
+			            CALCULATE(
+			                MAXX(VALUES('Items'[Category]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Items'[Category])
+			            ),
+			        "Location",
+			            CALCULATE(
+			                MAXX(VALUES('Locations'[Location]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Locations'[Location])
+			            ),
+			        "Site",
+			            CALCULATE(
+			                MAXX(VALUES('Site'[Site]),
+			                    CALCULATE(
+			                        SWITCH(CurrentMetric,
+			                            "Inventory Quantity", [Inventory Qty],
+			                            "Inventory Value",    [Inventory Value]
+			                        )
+			                    )
+			                ),
+			                ALLSELECTED('Site'[Site])
+			            ),
+			        BLANK()
+			    )
+			
+			VAR NormalizedValue = 
+			    IF(
+			        ColumnMax > ColumnMin,
+			        DIVIDE(CurrentValue - ColumnMin, ColumnMax - ColumnMin, 0),
+			        0.5
+			    )
+			
+			VAR ContrastFactor = 8
+			
+			VAR EnhancedValue = 
+			    IF(
+			        ISBLANK(NormalizedValue),
+			        BLANK(),
+			        POWER(NormalizedValue, ContrastFactor)
+			    )
+			
+			
+			RETURN 
+			IF(
+			    CFApply = 1,
+			    EnhancedValue,
+			    BLANK()
+			)
+			```
+		lineageTag: 25e9445e-106d-428b-adaf-6d2f50053867
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ReportTittle_AsOfDate =
+			
+			VAR Fiscal = SELECTEDVALUE('2PrdCalendar'[Fiscal])
+			
+			RETURN
+			"As Of " & Fiscal
+		lineageTag: b60a950a-90f8-4728-af87-72685dfe50dd
+
+	measure ReportTittle = "Inventory Aging & Performance"
+		lineageTag: 7ffbf1ea-72a3-414c-b921-670a32a9754d
+
+	measure 'Gross Sales' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			RETURN
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Gross Sales]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			```
+		lineageTag: a8b46985-1a65-4f5b-8818-4553d31158ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			RETURN
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Gross Profit]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d1abe485-f856-4808-be3e-2e17c9fd8488
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Rebates = SUM('InventoryPerformance'[Rebates])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e8ba8353-ce0d-463d-829f-791391b04f65
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Cost = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			RETURN
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Cost]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6ec5913f-9b9e-47aa-b47c-c270824501a8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin' = ```
+			DIVIDE([Gross Profit], [Gross Sales], BLANK()) 
+			```
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: d375e343-d698-4bdc-85fb-2432ee5ed457
+
+	measure 'Qty Sold' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			RETURN
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Qty Sold]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: c5f6ee64-10a0-41e0-bfe7-c935e894db40
+
+	measure 'Qty Ordered' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			RETURN
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Qty Ordered]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			```
+		formatString: #,0.00
+		lineageTag: 7ec8a82c-9125-496b-9517-f026c6c65463
+
+	measure 'Fill Rate%' = DIVIDE([Qty Sold], [Qty Ordered], BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6c57973d-5e9f-4874-b519-fc9cd68879ea
+
+	measure 'Qty OnPO' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			RETURN
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Qty OnPO]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			```
+		lineageTag: 6c5de077-0f77-47cc-b19d-df0495d0cc13
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Turn Over' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CostInScope =
+			    CALCULATE (
+			        SUM('InventoryPerformance'[Cost]),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			
+			RETURN DIVIDE(CostInScope, [Inventory Value], BLANK())
+			```
+		lineageTag: 5b99ad80-5527-4344-9285-11c4a4e8c288
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Inv/Sales = DIVIDE([Inventory Qty], [Qty Sold], BLANK())
+		lineageTag: 2822eee0-8ed9-493d-b549-ee850930a249
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Days On Hand' = ```
+			
+			VAR SelectedFisc = MAX('2PrdCalendar'[Fiscal])
+			
+			VAR SelectedPeriod = 
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Period]),
+			        FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR CuurKey =
+			    CALCULATE(
+			        MAX('2PrdCalendar'[Key]),
+			         FILTER('2PrdCalendar', '2PrdCalendar'[Fiscal] = SelectedFisc)
+			    )
+			
+			VAR DaysInScope =
+			    CALCULATE (
+			        SUM ( '2PrdCalendar'[DaysInWeek] ),
+			        FILTER (
+			            ALL ( '2PrdCalendar' ),
+			            '2PrdCalendar'[Period] = SelectedPeriod && '2PrdCalendar'[Key] <= CuurKey
+			        )
+			    )
+			
+			RETURN DIVIDE( DaysInScope, [Turn Over], BLANK())
+			
+			```
+		formatString: #,0
+		lineageTag: 9c2449c6-0a91-47d3-a223-66afe13ec02c
+
+	column Value
+		formatString: 0
+		lineageTag: a6241f5d-100b-4293-9532-8185ae9c781a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 8b03c8404c324ed9bf3e44b6436f5671
+

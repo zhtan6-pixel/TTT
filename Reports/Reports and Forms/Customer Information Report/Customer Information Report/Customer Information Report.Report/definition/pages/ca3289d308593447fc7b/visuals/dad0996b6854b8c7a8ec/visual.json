@@ -1,0 +1,490 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "dad0996b6854b8c7a8ec",
+    "position": {
+        "x": 0,
+        "y": 68.44106463878326,
+        "z": 1000,
+        "height": 650.6463878326996,
+        "width": 1379.7718631178707,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationCustomers"
+                                        }
+                                    },
+                                    "Property": "SalesRep"
+                                }
+                            },
+                            "queryRef": "CustomerInformationCustomers.SalesRep",
+                            "nativeQueryRef": "SalesRep"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationCustomers"
+                                        }
+                                    },
+                                    "Property": "SalesManager"
+                                }
+                            },
+                            "queryRef": "CustomerInformationCustomers.SalesManager",
+                            "nativeQueryRef": "SalesManager"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationCustomers"
+                                        }
+                                    },
+                                    "Property": "Customer"
+                                }
+                            },
+                            "queryRef": "CustomerInformationCustomers.Customer",
+                            "nativeQueryRef": "Customer"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "Section"
+                                }
+                            },
+                            "queryRef": "CustomerInformationARCollect.Section",
+                            "nativeQueryRef": "Section"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "StartDate"
+                                }
+                            },
+                            "queryRef": "CustomerInformationARCollect.StartDate",
+                            "nativeQueryRef": "StartDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "EndDate"
+                                }
+                            },
+                            "queryRef": "CustomerInformationARCollect.EndDate",
+                            "nativeQueryRef": "EndDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "Invoice"
+                                }
+                            },
+                            "queryRef": "Sum(CustomerInformationARCollect.Invoice)",
+                            "nativeQueryRef": "Invoice"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "InvoiceAmt"
+                                }
+                            },
+                            "queryRef": "Sum(CustomerInformationARCollect.InvoiceAmt)",
+                            "nativeQueryRef": "InvoiceAmt"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "Payment"
+                                }
+                            },
+                            "queryRef": "Sum(CustomerInformationARCollect.Payment)",
+                            "nativeQueryRef": "Payment"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "PaymentAmt"
+                                }
+                            },
+                            "queryRef": "Sum(CustomerInformationARCollect.PaymentAmt)",
+                            "nativeQueryRef": "PaymentAmt"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerInformationARCollect"
+                                        }
+                                    },
+                                    "Property": "PaymentDays"
+                                }
+                            },
+                            "queryRef": "Sum(CustomerInformationARCollect.PaymentDays)",
+                            "nativeQueryRef": "PaymentDays"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "CustomerInformationARCollect"
+                                    }
+                                },
+                                "Property": "PaymentDays"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "values": [
+                {
+                    "properties": {}
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "14D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "221.77066802974002D"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "78D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationARCollect.Section"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "80D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationARCollect.StartDate"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "80D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationARCollect.EndDate"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "67.60043827611395D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerInformationARCollect.Invoice)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "101.1453562420722D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerInformationARCollect.InvoiceAmt)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "74.79551104869564D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerInformationARCollect.Payment)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "104.60043226403312D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerInformationARCollect.PaymentAmt)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "99.1855188571757D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerInformationARCollect.PaymentDays)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "104.2112319930108D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationCustomers.SalesRep"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "99D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationCustomers.SalesManager"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "353.84879941741434D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerInformationCustomers.Customer"
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 4,
+                                            "Percent": -0.25
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

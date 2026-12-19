@@ -1,0 +1,67 @@
+table prm_SalesMetrics
+	lineageTag: c50c0742-01f9-413f-af00-a0b8b0aae736
+
+	column prm_SalesMetrics
+		lineageTag: 57bf9209-c88f-47c7-85fa-799c2df47295
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_SalesMetrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_SalesMetrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_SalesMetrics Fields'
+		isHidden
+		lineageTag: e3137b00-3ed2-4bfe-8995-4beeeb027ce5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_SalesMetrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_SalesMetrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: b5de2452-840d-4c8e-8531-78c57ac7b7ae
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Gross Sales"), "Gross Sales",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Gross Profit"), "Gross Profit",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Gross Margin%"), "Gross Margin%",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Quantity Sold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Cost"), "Cost",
+			    BLANK()
+			)
+		lineageTag: 47cc303e-51e3-432a-b1b2-98438f0a7588
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_SalesMetrics = calculated
+		mode: import
+		source =
+				{
+				    ("Gross Sales", NAMEOF('Measures_General'[Gross Sales]), 0),
+				    ("Quantity Sold", NAMEOF('Measures_General'[Quantity Sold]), 1),
+				    ("Gross Profit", NAMEOF('Measures_General'[Gross Profit]), 2),
+				    ("Gross Margin%", NAMEOF('Measures_General'[Gross Margin%]), 3),
+				    ("Cost", NAMEOF('Measures_General'[Cost]), 4)
+				}
+
+	annotation PBI_Id = 8cb9752fc7774d47b53a7c42d7e23a80
+

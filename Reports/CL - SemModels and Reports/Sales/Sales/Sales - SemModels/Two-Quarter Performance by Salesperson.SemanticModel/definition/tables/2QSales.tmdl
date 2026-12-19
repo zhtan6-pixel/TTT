@@ -1,0 +1,154 @@
+table 2QSales
+	lineageTag: eeb5991c-cd91-4c4a-9d24-ad385b6d94db
+	sourceLineageTag: [datamart].[2QSales]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: ebbc7e17-dbc3-45b3-9257-46fc8ff64ad6
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 41c86dc7-e5b4-4161-b8f2-424ba56555d3
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 68d5c0e9-06a1-45fe-b920-b574e2c458b3
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6eb26c5d-6df7-4c19-a039-3121c684eda9
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 29813da1-991c-4610-860b-30c55a26511e
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 688bab61-f4b3-4b88-b40d-14f067b2c20e
+		sourceLineageTag: Market
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clearance Loc'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 927c1725-b1d9-40c8-bce9-3b4dbfe0a798
+		sourceLineageTag: Clearance Loc
+		summarizeBy: sum
+		sourceColumn: Clearance Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 97567488-6eb6-44ee-8189-6bf30f2b5572
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5fc22fc6-cfb2-451d-baf9-88d993b157e4
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Sold'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f1c1ca24-55c9-4385-98a4-b8fc6e6b9612
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b2030477-e00e-40fd-8126-9ec703527e2d
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Var'
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: 7ceec6f1-298e-44bb-abbb-0a1120b68304
+		sourceLineageTag: Cost Var
+		summarizeBy: sum
+		sourceColumn: Cost Var
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(21)
+		lineageTag: 398da768-75e2-4726-9475-3b69685dcd82
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 2QSales = entity
+		mode: directLake
+		source
+			entityName: 2QSales
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

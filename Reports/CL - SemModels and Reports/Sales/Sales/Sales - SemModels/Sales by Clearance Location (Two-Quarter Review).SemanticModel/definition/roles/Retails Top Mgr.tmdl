@@ -1,0 +1,7 @@
+role 'Retails Top Mgr'
+	modelPermission: read
+
+	tablePermission SalesByClearanceLocation = RIGHT([Team], 2) = "AM" || RIGHT([Team], 2) = "MM"
+
+	annotation PBI_Id = b0c7edb5ab0b47649340564e219c4a10
+

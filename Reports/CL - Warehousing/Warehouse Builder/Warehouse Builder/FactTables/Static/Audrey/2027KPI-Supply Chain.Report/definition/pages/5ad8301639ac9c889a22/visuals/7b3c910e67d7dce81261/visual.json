@@ -1,0 +1,99 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "7b3c910e67d7dce81261",
+    "position": {
+        "x": 1064.5679168458057,
+        "y": 692.2313547962874,
+        "z": 13,
+        "height": 354.85597228193524,
+        "width": 825.0838370299184,
+        "tabOrder": 13
+    },
+    "visual": {
+        "visualType": "donutChart",
+        "query": {
+            "queryState": {
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "SC Freight CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.SC Freight CAD",
+                            "nativeQueryRef": "SC Freight CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "SC Insurance CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.SC Insurance CAD",
+                            "nativeQueryRef": "SC Insurance CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "SC Tariff CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.SC Tariff CAD",
+                            "nativeQueryRef": "SC Tariff CAD"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "KPI Measure"
+                                    }
+                                },
+                                "Property": "SC Freight CAD"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

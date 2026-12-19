@@ -1,0 +1,214 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+    "name": "92f241dd411001605e7e",
+    "position": {
+        "x": 48.94565134923245,
+        "y": 295.421967072153,
+        "z": 7,
+        "height": 744.6731240990365,
+        "width": 1746.3109177815434,
+        "tabOrder": 7
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "Buyer"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.Buyer",
+                            "nativeQueryRef": "Buyer"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "FirstPONumber"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.FirstPONumber",
+                            "nativeQueryRef": "FirstPONumber"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "FirstPOCreatedDate"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.FirstPOCreatedDate",
+                            "nativeQueryRef": "FirstPOCreatedDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "FirstPOCreatedDateTime"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.FirstPOCreatedDateTime",
+                            "nativeQueryRef": "FirstPOCreatedDateTime"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "ItemID"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.ItemID",
+                            "nativeQueryRef": "ItemID"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "PurchStatus"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.PurchStatus",
+                            "nativeQueryRef": "PurchStatus"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "ReceivedStatus"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.ReceivedStatus",
+                            "nativeQueryRef": "ReceivedStatus"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "Vendor"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.Vendor",
+                            "nativeQueryRef": "Vendor"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "VendorName"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.VendorName",
+                            "nativeQueryRef": "VendorName"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "WorkflowType"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.WorkflowType",
+                            "nativeQueryRef": "WorkflowType"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "kpiFactNewSKU"
+                                                }
+                                            },
+                                            "Property": "NewSKUCountMVP"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(kpiFactNewSKU.NewSKUCountMVP)",
+                            "nativeQueryRef": "Sum of NewSKUCountMVP"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactNewSKU"
+                                        }
+                                    },
+                                    "Property": "KPIStatus"
+                                }
+                            },
+                            "queryRef": "kpiFactNewSKU.KPIStatus",
+                            "nativeQueryRef": "KPIStatus"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactNewSKU"
+                                    }
+                                },
+                                "Property": "Buyer"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

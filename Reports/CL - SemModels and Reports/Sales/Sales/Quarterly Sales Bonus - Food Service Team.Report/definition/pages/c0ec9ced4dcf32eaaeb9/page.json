@@ -1,0 +1,169 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "c0ec9ced4dcf32eaaeb9",
+    "displayName": "Salespersons",
+    "displayOption": "FitToPage",
+    "height": 720,
+    "width": 1280,
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "c7c0a17670033020c32b",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "QuarterlySalesBonus_Salesperson"
+                            }
+                        },
+                        "Property": "Team"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "q",
+                            "Entity": "QuarterlySalesBonus_Salesperson",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Contains": {
+                                    "Left": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Source": "q"
+                                                }
+                                            },
+                                            "Property": "Team"
+                                        }
+                                    },
+                                    "Right": {
+                                        "Literal": {
+                                            "Value": "'FS'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "bcbd103304286a6b1d7d",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "QuarterlySalesBonus_Salesperson"
+                            }
+                        },
+                        "Property": "Salesperson"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "q",
+                            "Entity": "QuarterlySalesBonus_Salesperson",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "In": {
+                                            "Expressions": [
+                                                {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Source": "q"
+                                                            }
+                                                        },
+                                                        "Property": "Salesperson"
+                                                    }
+                                                }
+                                            ],
+                                            "Values": [
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Eunhee Jung'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Kenneth Look'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Yan Liu'"
+                                                        }
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "Literal": {
+                                                            "Value": "'Joey Zhao'"
+                                                        }
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

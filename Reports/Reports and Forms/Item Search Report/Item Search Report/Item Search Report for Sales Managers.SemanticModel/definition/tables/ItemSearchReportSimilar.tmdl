@@ -1,0 +1,139 @@
+table ItemSearchReportSimilar
+	lineageTag: ae78de18-0f3e-436f-a928-30709f96572d
+	sourceLineageTag: [master].[ItemSearchReportSimilar]
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f6debfcb-7910-4dac-998f-d9a5b3a44bc2
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextArrival
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 730d533d-23f7-40ae-8214-13afa38bded1
+		sourceLineageTag: NextArrival
+		summarizeBy: none
+		sourceColumn: NextArrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChineseName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2f6a2a33-3505-4ebf-b10a-1f9543ab09ce
+		sourceLineageTag: ChineseName
+		summarizeBy: none
+		sourceColumn: ChineseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8d2ce954-7276-4035-bc6a-adc9a22df958
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e8b9c15f-fb01-4dc8-adde-885213254547
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChineseBrand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 14eb6ad2-090c-4da4-a9f4-b135fb1a6618
+		sourceLineageTag: ChineseBrand
+		summarizeBy: none
+		sourceColumn: ChineseBrand
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailPhysical
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4991d6fc-8be0-445a-a9f1-3f3ebd41588b
+		sourceLineageTag: AvailPhysical
+		summarizeBy: sum
+		sourceColumn: AvailPhysical
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnOrder
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: eef79260-a8ef-4153-8c8f-309f8ff31572
+		sourceLineageTag: OnOrder
+		summarizeBy: sum
+		sourceColumn: OnOrder
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9ac8369a-74b1-49c8-a557-f6bef7bcbd8c
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo_org
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fb29fef0-18c4-4c13-a4a9-4ea3fcaba3ff
+		sourceLineageTag: ItemNo_org
+		summarizeBy: none
+		sourceColumn: ItemNo_org
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 637c251b-ff96-429d-b8cd-cc20677f1ef8
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c391d6f5-e9ec-411e-b9ea-30f0e2067ffe
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemSearchReportSimilar = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportSimilar
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

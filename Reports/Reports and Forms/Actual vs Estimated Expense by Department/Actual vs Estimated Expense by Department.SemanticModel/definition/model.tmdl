@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DatabaseQuery"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","DaxQueryView_Desktop"]
+
+ref table ActualEstimateExpenseByDepartment
+ref table 'Group by'
+
+ref role 'All Data'
+ref role 'Information Technology'
+ref role 'Human Resources'
+ref role Marketing
+ref role Purchasing
+ref role 'Quality Assurance'
+ref role Sales
+ref role 'Sales Admin'
+ref role 'Warehouse - BC + AB'
+ref role 'Warehouse - ON'
+ref role Admin
+

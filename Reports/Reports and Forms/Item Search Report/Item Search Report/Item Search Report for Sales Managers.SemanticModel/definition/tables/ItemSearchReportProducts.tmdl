@@ -1,0 +1,490 @@
+table ItemSearchReportProducts
+	lineageTag: 7cdb8d5e-4ce8-4b28-b217-aff96113f11b
+	sourceLineageTag: [master].[ItemSearchReportProducts]
+
+	measure PopulateCatalog =
+			
+			SWITCH(
+			    SELECTEDVALUE(Site[Site]),
+			    "BC", MAX(ItemSearchReportProducts[PopulateCatalogBC]),
+			    "ON", MAX(ItemSearchReportProducts[PopulateCatalogON]),
+			    "AB", MAX(ItemSearchReportProducts[PopulateCatalogAB])
+			)
+		lineageTag: 829b80a2-70c3-400a-95d3-8cd174822efa
+
+		changedProperty = Name
+
+	measure CaseDimension = ```
+			
+			// Case Dimension doesn't exist but user want to see a row on report 
+			BLANK()
+			```
+		formatString: 0
+		lineageTag: 095d3c04-7439-4246-83db-d62204c995dd
+
+		changedProperty = Name
+
+	column SalesTaxGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 79eaee27-adbd-4a9c-88d1-d5aaa3f0537d
+		sourceLineageTag: SalesTaxGroup
+		summarizeBy: none
+		sourceColumn: SalesTaxGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column CWProduct
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 39569ce4-00c3-4d45-93e4-785da84678c0
+		sourceLineageTag: CWProduct
+		summarizeBy: none
+		sourceColumn: CWProduct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductionType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b880fac4-7b71-48c8-8f6d-e43a53a65af5
+		sourceLineageTag: ProductionType
+		summarizeBy: none
+		sourceColumn: ProductionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 82494649-5bb7-4979-856d-4f7ac5a0d2aa
+		sourceLineageTag: CostGroup
+		summarizeBy: none
+		sourceColumn: CostGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column IOR
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 315171bf-3ae2-40e7-b87b-4ee5cbff200d
+		sourceLineageTag: IOR
+		summarizeBy: none
+		sourceColumn: IOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LCLArticleNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9ce0b020-5233-4afa-8482-f7c56ad4876d
+		sourceLineageTag: LCLArticleNumber
+		summarizeBy: none
+		sourceColumn: LCLArticleNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WalmartArticleNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1e152a03-cae9-4d63-86f4-3d422acefc29
+		sourceLineageTag: WalmartArticleNumber
+		summarizeBy: none
+		sourceColumn: WalmartArticleNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SobeysArticleNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5d196040-9737-44f4-98fb-d54e87118757
+		sourceLineageTag: SobeysArticleNumber
+		summarizeBy: none
+		sourceColumn: SobeysArticleNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column TNTItemNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f01b346f-aac3-4b5a-983b-149a64562734
+		sourceLineageTag: TNTItemNumber
+		summarizeBy: none
+		sourceColumn: TNTItemNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseTaxGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e9b02173-a0c1-41f9-8e2e-8e0d95d3bfad
+		sourceLineageTag: PurchaseTaxGroup
+		summarizeBy: none
+		sourceColumn: PurchaseTaxGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetWeight
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 12)
+		lineageTag: c46e22bc-9ad5-4c44-8f0c-ccc74ae8af31
+		sourceLineageTag: NetWeight
+		summarizeBy: none
+		sourceColumn: NetWeight
+
+		changedProperty = FormatString
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Duty
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		sourceProviderType: float
+		lineageTag: 597aaf5b-5dd1-4b12-a384-b5422cbd34ef
+		sourceLineageTag: Duty
+		summarizeBy: none
+		sourceColumn: Duty
+
+		changedProperty = SummarizeBy
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column CUFT
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b55d7a3c-f23a-47e3-aa39-5989e27f3611
+		sourceLineageTag: CUFT
+		summarizeBy: none
+		sourceColumn: CUFT
+
+		changedProperty = FormatString
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column CaseUPC
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b7d7bce1-8e28-4560-875e-698ac6c630a9
+		sourceLineageTag: CaseUPC
+		summarizeBy: none
+		sourceColumn: CaseUPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column InnerUPC
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0ed1f7ee-f949-4cd3-b313-f923ff445ee0
+		sourceLineageTag: InnerUPC
+		summarizeBy: none
+		sourceColumn: InnerUPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductUPC
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 10eadff0-d1f3-4863-a52a-31cee76e02ee
+		sourceLineageTag: ProductUPC
+		summarizeBy: none
+		sourceColumn: ProductUPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6c56beee-2101-4473-8570-91ea9a4021f5
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 58e75a04-8a5e-47bb-8915-0eb440f11b6d
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopulateCatalogBC
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0945b3ec-5fdd-407d-932e-ce8cffd33bde
+		sourceLineageTag: PopulateCatalogBC
+		summarizeBy: none
+		sourceColumn: PopulateCatalogBC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopulateCatalogON
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e53aa9c8-6e45-46f1-9c98-4923dc09aa87
+		sourceLineageTag: PopulateCatalogON
+		summarizeBy: none
+		sourceColumn: PopulateCatalogON
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopulateCatalogAB
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 41e3db0f-bfae-441b-8409-3657443dbd0a
+		sourceLineageTag: PopulateCatalogAB
+		summarizeBy: none
+		sourceColumn: PopulateCatalogAB
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pallet
+		dataType: string
+		sourceProviderType: varchar(51)
+		lineageTag: d223263a-67ca-420f-a349-37c4923b9cc2
+		sourceLineageTag: Pallet
+		summarizeBy: none
+		sourceColumn: Pallet
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemChineseDescription
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a643cc7c-c58e-4678-bf97-7c5d877149a3
+		sourceLineageTag: ItemChineseDescription
+		summarizeBy: none
+		sourceColumn: ItemChineseDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandEnglishName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e5673039-fe89-4a29-ae98-41e8d92b06d3
+		sourceLineageTag: BrandEnglishName
+		summarizeBy: none
+		sourceColumn: BrandEnglishName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandChineseName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b5d8bbd2-14f2-4164-b2ea-ee905cfd9c7a
+		sourceLineageTag: BrandChineseName
+		summarizeBy: none
+		sourceColumn: BrandChineseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 91aefebf-2b82-4550-bf92-bbd943f8e624
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialHandling
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 4cfbda39-349a-4c85-a817-f4325f9aa7a8
+		sourceLineageTag: SpecialHandling
+		summarizeBy: none
+		sourceColumn: SpecialHandling
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickingSequence
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0534cbb-9db9-44ba-a560-574279b8ccc1
+		sourceLineageTag: PickingSequence
+		summarizeBy: none
+		sourceColumn: PickingSequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column productinfo
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: 26f71bf7-848b-4ded-9284-931c6a24adcb
+		sourceLineageTag: productinfo
+		summarizeBy: none
+		sourceColumn: productinfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column productname
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: e86953e0-243e-4855-9533-1e3ddd81c9b8
+		sourceLineageTag: productname
+		summarizeBy: none
+		sourceColumn: productname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d4e84f5a-a087-4ee0-98b1-19d19a3a7c6b
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9f9ba868-f55c-403d-8f0a-25a644369823
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8affe0c4-3b9b-433e-8487-a5d46ee07f4e
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitDimensionWHD
+		dataType: string
+		sourceProviderType: varchar(300)
+		lineageTag: 92895aa1-bc5d-4f9f-bde5-f33de8f3e5ed
+		sourceLineageTag: UnitDimensionWHD
+		summarizeBy: none
+		sourceColumn: UnitDimensionWHD
+
+		annotation SummarizationSetBy = Automatic
+
+	column SFCRLicense
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 680baa8b-9159-4f8b-9ff5-243e863bb239
+		sourceLineageTag: SFCRLicense
+		summarizeBy: none
+		sourceColumn: SFCRLicense
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShelfLife
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 00e2413a-6350-43eb-b417-4cd1751bf567
+		sourceLineageTag: ShelfLife
+		summarizeBy: none
+		sourceColumn: ShelfLife
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column HSCode
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: ecacd795-0c54-4b9a-8d59-490734ee8a9b
+		sourceLineageTag: HSCode
+		summarizeBy: none
+		sourceColumn: HSCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SearchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 93442175-961c-4067-b67a-c5196ecdc968
+		sourceLineageTag: SearchName
+		summarizeBy: none
+		sourceColumn: SearchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverwaiteaItemNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 83cb7473-aeb2-4a9d-872d-7d796a2a8ebe
+		sourceLineageTag: OverwaiteaItemNumber
+		summarizeBy: none
+		sourceColumn: OverwaiteaItemNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MasterCaseUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 19138806-7150-4b55-99b7-183fa87f7d7f
+		sourceLineageTag: MasterCaseUnit
+		summarizeBy: none
+		sourceColumn: MasterCaseUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column EncorpReg
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: df1c4b4f-a569-440a-9335-f7f0d0bd409c
+		sourceLineageTag: EncorpReg
+		summarizeBy: none
+		sourceColumn: EncorpReg
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbcrcReg
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6347fcef-a92b-4a58-b416-8ed192129356
+		sourceLineageTag: AbcrcReg
+		summarizeBy: none
+		sourceColumn: AbcrcReg
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemSearchReportProducts = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportProducts
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

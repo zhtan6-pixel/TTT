@@ -1,0 +1,53 @@
+table Salespersons
+	lineageTag: c4d71d6b-614d-4b99-9007-a4d07d82c5df
+	sourceLineageTag: [datamart].[Salespersons]
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aa9c3bb0-22c4-4c41-b1bc-2c43b714091a
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b1cc17ab-58a5-4a85-b91c-b916d7e7c607
+		sourceLineageTag: Email
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8)
+		lineageTag: 8c30fda1-23fa-4eff-87f5-dbfbbaaf632a
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d1a33f34-92aa-41e9-85f0-4611147bc9f2
+		sourceLineageTag: ID
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Salespersons = entity
+		mode: directLake
+		source
+			entityName: Salespersons
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

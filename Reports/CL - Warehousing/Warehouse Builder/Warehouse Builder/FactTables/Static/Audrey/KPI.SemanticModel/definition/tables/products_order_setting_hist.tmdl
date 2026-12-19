@@ -1,0 +1,109 @@
+table products_order_setting_hist
+	lineageTag: b4505925-c462-4960-8711-69a82247d666
+	sourceLineageTag: [snapshots].[products_order_setting_hist]
+
+	column yearperiod
+		dataType: string
+		lineageTag: fe2a0d15-4cab-4536-aa1e-bf640126f250
+		sourceLineageTag: yearperiod
+		summarizeBy: none
+		sourceColumn: yearperiod
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemnumber
+		dataType: string
+		lineageTag: 8de0556d-0c6b-457e-962b-5fe606938ef0
+		sourceLineageTag: itemnumber
+		summarizeBy: none
+		sourceColumn: itemnumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column site
+		dataType: string
+		lineageTag: 2c81eff4-a9f9-470c-aa3a-961f0b823add
+		sourceLineageTag: site
+		summarizeBy: none
+		sourceColumn: site
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f11257b-e12f-4920-aed8-becd0a966e73
+		sourceLineageTag: rank
+		summarizeBy: sum
+		sourceColumn: rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchasestopped
+		dataType: int64
+		formatString: 0
+		lineageTag: c835bf0a-4577-440c-aa2c-c69e478dc7f1
+		sourceLineageTag: purchasestopped
+		summarizeBy: sum
+		sourceColumn: purchasestopped
+
+		annotation SummarizationSetBy = Automatic
+
+	column bottomprice
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e2d4a76f-97ad-417b-89ff-a6fb501a5a5c
+		sourceLineageTag: bottomprice
+		summarizeBy: sum
+		sourceColumn: bottomprice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column replenisher
+		dataType: string
+		lineageTag: ac90b363-250e-4fb2-9496-c731241459c3
+		sourceLineageTag: replenisher
+		summarizeBy: none
+		sourceColumn: replenisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column recid
+		dataType: int64
+		formatString: 0
+		lineageTag: b20476db-c4f1-42ee-a785-f2726c5a2ca8
+		sourceLineageTag: recid
+		summarizeBy: sum
+		sourceColumn: recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 68821484-c582-4d7b-8a20-be56a6e8d562
+		sourceLineageTag: modifiedon
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column snapshotdate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f9a9321-028d-4130-b6cd-daba2bf718f9
+		sourceLineageTag: snapshotdate
+		summarizeBy: none
+		sourceColumn: snapshotdate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products_order_setting_hist = entity
+		mode: directLake
+		source
+			entityName: products_order_setting_hist
+			schemaName: snapshots
+			expressionSource: 'DirectLake - Reporting'
+

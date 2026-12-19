@@ -1,0 +1,18 @@
+table Measures_Time
+	lineageTag: 62449ca3-640c-4c0a-bfc7-eaf6adb1e566
+
+	column Value
+		formatString: 0
+		lineageTag: 6751db4e-ab8b-4060-955a-732f45bfdb9c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Time = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = e8a3173818e54bdb873eac43441efd1f
+

@@ -1,0 +1,78 @@
+table BudgetSalesByCustomerTeam
+	lineageTag: d9182aa8-f66f-49f1-a823-b39b708101d8
+	sourceLineageTag: [datamart].[BudgetSalesByCustomerTeam]
+
+	column Key
+		dataType: string
+		lineageTag: 1355ba06-4a12-40e6-a97d-87b9368792a0
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 7ea12d69-c79c-43f7-aed9-dfbcb770e276
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: 7920a08a-1fd1-4019-a866-57ab27af65fa
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: f38e8398-e53f-40ba-95af-90a2e4aac180
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Sales'
+		dataType: double
+		lineageTag: bfef546b-d0bf-437c-bd95-8f2c08f00aa6
+		sourceLineageTag: Budget Sales
+		summarizeBy: sum
+		sourceColumn: Budget Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Profit'
+		dataType: double
+		lineageTag: 268e35d8-e29b-40ac-9abc-4b440a57d15e
+		sourceLineageTag: Budget Profit
+		summarizeBy: sum
+		sourceColumn: Budget Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer Account'
+		dataType: string
+		lineageTag: d800d876-d58c-4f76-8069-63f868f2f453
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BudgetSalesByCustomerTeam = entity
+		mode: directLake
+		source
+			entityName: BudgetSalesByCustomerTeam
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

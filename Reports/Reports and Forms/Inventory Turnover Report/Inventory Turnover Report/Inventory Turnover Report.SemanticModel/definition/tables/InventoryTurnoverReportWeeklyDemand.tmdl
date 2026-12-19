@@ -1,0 +1,189 @@
+table InventoryTurnoverReportWeeklyDemand
+	lineageTag: 928497ca-ed7b-465e-b649-e3193cf1da9b
+	sourceLineageTag: [master].[InventoryTurnoverReportWeeklyDemand]
+
+	measure 'Demand Weekly' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeeklyDemand[Demand_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeeklyDemand[Demand_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 21731883-25fd-4420-9828-c9dbb1585a2c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Actual Weekly' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeeklyDemand[Actual_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeeklyDemand[Actual_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 848c33bb-9c38-4109-a0ce-f7740c852a1f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: fd5808e0-918e-46ce-9e43-451f81cb6275
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalWeek
+		dataType: string
+		sourceProviderType: varchar(68)
+		lineageTag: 5699f2b8-30ee-492e-a0f9-ba2229da16ea
+		sourceLineageTag: FiscalWeek
+		summarizeBy: none
+		sourceColumn: FiscalWeek
+		sortByColumn: FiscalWeekOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeekOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ed018d0d-3037-40be-9c80-3b9693046577
+		sourceLineageTag: FiscalWeekOrder
+		summarizeBy: none
+		sourceColumn: FiscalWeekOrder
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(43)
+		lineageTag: e340f3fc-139d-4780-862e-ec3f125d6065
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+		sortByColumn: FiscalWeekOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 883e50b7-5bb6-4fed-9cd1-762601953749
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dc2ace15-fbe1-42e3-b578-6a847879cbed
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 33272596-57d8-4bf1-a303-c0fd3ddf8507
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 415e36b6-b81a-48d4-8f6b-37d2fbba2d7a
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demand_inv
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 9e7d2523-3da9-47bc-a8fa-b8b7b039be03
+		sourceLineageTag: Demand_inv
+		summarizeBy: sum
+		sourceColumn: Demand_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Demand_pur
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 9c1d6966-8fd4-44a1-9b47-0b61fadc0685
+		sourceLineageTag: Demand_pur
+		summarizeBy: sum
+		sourceColumn: Demand_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual_inv
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3866d1f6-20e4-4f1b-a48a-78c5189ce64e
+		sourceLineageTag: Actual_inv
+		summarizeBy: sum
+		sourceColumn: Actual_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual_pur
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c06755ff-c794-4d8a-9c4b-54b47f260550
+		sourceLineageTag: Actual_pur
+		summarizeBy: sum
+		sourceColumn: Actual_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyWeekly
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8e270bb2-15cc-4907-9999-4873abfe65dc
+		sourceLineageTag: KeyWeekly
+		summarizeBy: none
+		sourceColumn: KeyWeekly
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryTurnoverReportWeeklyDemand = entity
+		mode: directLake
+		source
+			entityName: InventoryTurnoverReportWeeklyDemand
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

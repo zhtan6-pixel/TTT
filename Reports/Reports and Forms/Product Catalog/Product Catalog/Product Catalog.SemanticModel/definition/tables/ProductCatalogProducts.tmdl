@@ -1,0 +1,185 @@
+table ProductCatalogProducts
+	lineageTag: 97461547-9739-4ab5-8b61-678c3e3bb5f9
+	sourceLineageTag: [master].[ProductCatalogProducts]
+
+	column SalesSite
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4616b12c-a728-47bf-9ae9-8f55abfebf2f
+		sourceLineageTag: SalesSite
+		summarizeBy: none
+		sourceColumn: SalesSite
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseUPC
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f7856c81-9eae-4fe0-92c3-925be3ab4f8d
+		sourceLineageTag: CaseUPC
+		summarizeBy: none
+		sourceColumn: CaseUPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fb68e1bb-c5ac-4f55-9355-a82036c9a61b
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aae08b5b-eef3-47d8-a328-b74ca1ac8eea
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 29f58e3b-4c74-4f26-942f-89315596a932
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c49b9d20-7049-4a4f-a4aa-db4fb07aa212
+		sourceLineageTag: Channel
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cuisine
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bd934e89-fc81-454a-9b2b-b1bbe0963b09
+		sourceLineageTag: Cuisine
+		summarizeBy: none
+		sourceColumn: Cuisine
+
+		annotation SummarizationSetBy = Automatic
+
+	column MasterCaseUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 16f0b5ee-760b-41f4-a101-94740079a275
+		sourceLineageTag: MasterCaseUnit
+		summarizeBy: none
+		sourceColumn: MasterCaseUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTax
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 077d3170-47ff-4005-b304-ae3d73f931dd
+		sourceLineageTag: SalesTax
+		summarizeBy: none
+		sourceColumn: SalesTax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pallet
+		dataType: string
+		sourceProviderType: varchar(51)
+		lineageTag: 704159da-a93e-40fa-a17a-8f89ea5f367e
+		sourceLineageTag: Pallet
+		summarizeBy: none
+		sourceColumn: Pallet
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossWeight
+		dataType: double
+		sourceProviderType: decimal(38, 12)
+		lineageTag: 24b4dd53-c935-4b18-8116-5a23c8cdabc3
+		sourceLineageTag: GrossWeight
+		summarizeBy: sum
+		sourceColumn: GrossWeight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CountryOfOrigin
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab06af7e-9677-460c-97fe-ed4d7bcf1993
+		sourceLineageTag: CountryOfOrigin
+		summarizeBy: none
+		sourceColumn: CountryOfOrigin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemUPC
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d49fe7d4-0d73-463e-b477-24617412582e
+		sourceLineageTag: ItemUPC
+		summarizeBy: none
+		sourceColumn: ItemUPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: db3a4acd-f7ea-47b2-8eba-a3b09c8ba79e
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SearchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b5d30c74-4b42-45cc-a39e-357e8ef6c559
+		sourceLineageTag: SearchName
+		summarizeBy: none
+		sourceColumn: SearchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6908eb60-2ddc-40c9-a184-f689a307fd8b
+		sourceLineageTag: ItemDesc
+		summarizeBy: none
+		sourceColumn: ItemDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemChiDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: befda3ce-a98a-4e3f-a37b-2ce3e526778b
+		sourceLineageTag: ItemChiDesc
+		summarizeBy: none
+		sourceColumn: ItemChiDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductCatalogProducts = entity
+		mode: directLake
+		source
+			entityName: ProductCatalogProducts
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

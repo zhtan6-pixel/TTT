@@ -1,0 +1,98 @@
+table Measures_InvoiceDetails
+	lineageTag: 9c44ab0f-0c5b-4232-ae88-e3c1dee69c7f
+
+	measure 'Sales Amount' = SUM('SalesInvoiceDetails'[Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7cb052d2-7c71-4a5f-ab37-3cf5f7547df7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Quantity = SUM('SalesInvoiceDetails'[Quantity])
+		formatString: #,0.00
+		lineageTag: f36b8868-e261-460f-9da2-6703e8e6c1a8
+
+	measure 'Cw Quantity' = SUM('SalesInvoiceDetails'[Cw Quantity])
+		formatString: #,0.00
+		lineageTag: 61602752-e856-4b02-a06e-f38d5008be54
+
+	measure Cost = SUM('SalesInvoiceDetails'[Cost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a41177b7-0cfd-4255-93f7-e5fca506c716
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Bottom Price' = SUM('SalesInvoiceDetails'[Bottom Price])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 09c1910d-128c-48cc-836d-68e5b8b3f168
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Bottom Price Amt' = SUM('SalesInvoiceDetails'[Bottom Price Amount])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: bf1ebae2-5f47-46a6-b566-499bf1a830dd
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Margin% = DIVIDE ( [Profit$], [Sales Amount], BLANK() )
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: de6d3713-9315-4d38-9e8f-470707fd35c0
+
+	measure IsMarginInRange =
+			
+			VAR Salesperson = SELECTEDVALUE('SalesInvoiceDetails'[Salesperson])
+			VAR MinSelected = SELECTEDVALUE('MarginRange_Tbl'[Min], -9999999)
+			VAR MaxSelected = SELECTEDVALUE('MarginRange_Tbl'[Max], 9999999)
+			VAR CurrentMargin = [InvMargin%]
+			
+			RETURN
+			IF(
+			    NOT CONTAINSSTRING(Salesperson, "staffsales.") && NOT CONTAINSSTRING(Salesperson, "Admin") &&
+			    CurrentMargin >= MinSelected && CurrentMargin <= MaxSelected,
+			    1,
+			    0
+			)
+		formatString: 0
+		lineageTag: 7e7835ad-f487-4daa-9a8f-7f69d169f53a
+
+	measure InvMargin% = ```
+			
+			VAR T =
+			    SUMMARIZE (
+			        'SalesInvoiceDetails',
+			        'SalesInvoiceDetails'[Invoice Num],
+			        'SalesInvoiceDetails'[Packing Slip],
+			        'SalesInvoiceDetails'[RMA Num],
+			        'SalesInvoiceDetails'[Item],
+			        'SalesInvoiceDetails'[Batch],
+			        "Sales", SUM ( 'SalesInvoiceDetails'[Amount] ),
+			        "Cost",  SUM ( 'SalesInvoiceDetails'[Cost] )
+			    )
+			VAR SumSales  = SUMX ( T, [Sales] )
+			VAR SumProfit = SUMX ( T, [Sales] - [Cost] )
+			RETURN DIVIDE ( SumProfit, SumSales )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e034a2f-ed62-46ac-a010-d015b1bd6320
+
+	measure Profit$ = [Sales Amount] - [Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2d10ef29-5518-463e-bd68-175f858f2983
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Value
+		formatString: 0
+		lineageTag: 7d60a1b8-8c44-450b-8391-b2aba20bcfca
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_InvoiceDetails = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 10cc51bf00834f0c8dc7b8bc09ca018d
+

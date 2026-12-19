@@ -1,0 +1,89 @@
+table ItemSearchReportUOM
+	lineageTag: 8025cdcb-0595-455d-b411-44acd41b38bf
+	sourceLineageTag: [master].[ItemSearchReportUOM]
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7988933a-6966-4f9e-ab4e-ae331a7cf66c
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: da2ed1a5-3510-4503-80c3-6d4cb19bcb32
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Factor
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 16)
+		lineageTag: bc47c507-678d-47cc-a8cc-738c8e23fcfd
+		sourceLineageTag: Factor
+		summarizeBy: none
+		sourceColumn: Factor
+
+		changedProperty = FormatString
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column InvUnit
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c49a3220-4d59-487e-8bdc-b35bf5e226e3
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column PurUnit
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 47cefd48-7928-43d3-92be-818df920b4f2
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column SalesUnit
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2517ad2b-3106-4b65-9e2a-1ddd425826fa
+		sourceLineageTag: SalesUnit
+		summarizeBy: none
+		sourceColumn: SalesUnit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	partition ItemSearchReportUOM = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportUOM
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

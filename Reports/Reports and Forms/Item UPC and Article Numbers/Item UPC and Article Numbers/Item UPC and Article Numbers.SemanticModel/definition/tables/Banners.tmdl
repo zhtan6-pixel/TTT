@@ -1,0 +1,54 @@
+table Banners
+	lineageTag: 159303bb-3556-4c04-8eab-89059d60a482
+
+	column Banners
+		lineageTag: b49cd2b7-702a-4437-b471-5452632fe71f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Banners Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Banners Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Banners Fields'
+		isHidden
+		lineageTag: 75e22070-c0f3-4828-8f41-d71a1ca9e9b5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Banners Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Banners Order'
+		isHidden
+		formatString: 0
+		lineageTag: a2a68163-19a6-46d8-b5be-afd8ff7e9168
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Banners = calculated
+		mode: import
+		source = ```
+				{
+				    ("LCL", NAMEOF('ItemSearchReportProducts'[LCLArticleNumber]), 0),
+				    ("T&T", NAMEOF('ItemSearchReportProducts'[TNTItemNumber]), 1),
+				    ("Walmart", NAMEOF('ItemSearchReportProducts'[WalmartArticleNumber]), 2),
+				    ("Sobeys", NAMEOF('ItemSearchReportProducts'[SobeysArticleNumber]), 3),
+				    ("Overwaitea", NAMEOF('ItemSearchReportProducts'[OverwaiteaItemNumber]), 4)
+				    
+				    
+				}
+				```
+
+	annotation PBI_Id = a4ceecdd8e43477da57dd5de617829e6
+

@@ -1,0 +1,20 @@
+table kpidimbuyer
+	lineageTag: 18859284-a979-4aeb-ab0b-829c3dbde557
+	sourceLineageTag: [datamart].[kpidimbuyer]
+
+	column buyer
+		dataType: string
+		lineageTag: 79c3e7c4-471e-43d6-ad40-16b980618c23
+		sourceLineageTag: buyer
+		summarizeBy: none
+		sourceColumn: buyer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpidimbuyer = entity
+		mode: directLake
+		source
+			entityName: kpidimbuyer
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

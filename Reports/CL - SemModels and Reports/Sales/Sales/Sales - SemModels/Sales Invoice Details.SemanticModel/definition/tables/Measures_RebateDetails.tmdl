@@ -1,0 +1,30 @@
+table Measures_RebateDetails
+	lineageTag: e48cfa8a-b6b1-4426-bb10-2ef68e8658c3
+
+	measure Rebates = SUM('SalesRebateDetails'[Rebates])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e2799f9e-4d50-4546-a631-bb9a8e3f8d44
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Sales' = SUM('SalesRebateDetails'[Gross Sales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b2c91694-ed68-4938-8b44-48996ccb599a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Value
+		formatString: 0
+		lineageTag: afa8b6d2-ae44-468d-bd5f-77b5a22059ea
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_RebateDetails = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = f7b47baca8344b3ca66c0586101d5664
+

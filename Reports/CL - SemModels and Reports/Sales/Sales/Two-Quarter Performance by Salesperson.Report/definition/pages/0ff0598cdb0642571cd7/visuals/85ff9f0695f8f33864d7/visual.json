@@ -1,0 +1,1050 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "85ff9f0695f8f33864d7",
+    "position": {
+        "x": 0,
+        "y": 173.49911449489693,
+        "z": 0,
+        "height": 545.9239378503222,
+        "width": 1278.8081283891108,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Divisions"
+                                        }
+                                    },
+                                    "Property": "Division"
+                                }
+                            },
+                            "queryRef": "Divisions.Division",
+                            "nativeQueryRef": "Division",
+                            "active": false,
+                            "displayName": "Division"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesManagers"
+                                        }
+                                    },
+                                    "Property": "Sales Manager"
+                                }
+                            },
+                            "queryRef": "SalesManagers.Sales Manager",
+                            "nativeQueryRef": "Sales Manager",
+                            "active": false,
+                            "displayName": "Sales Manager"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Salespersons"
+                                        }
+                                    },
+                                    "Property": "Salesperson"
+                                }
+                            },
+                            "queryRef": "Salespersons.Salesperson",
+                            "nativeQueryRef": "Salesperson",
+                            "active": true,
+                            "displayName": "Salesperson"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Types"
+                                        }
+                                    },
+                                    "Property": "Type"
+                                }
+                            },
+                            "queryRef": "Types.Type",
+                            "nativeQueryRef": "Type",
+                            "active": false,
+                            "displayName": "Type"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Markets"
+                                        }
+                                    },
+                                    "Property": "Market"
+                                }
+                            },
+                            "queryRef": "Markets.Market",
+                            "nativeQueryRef": "Market",
+                            "active": false,
+                            "displayName": "Market"
+                        }
+                    ],
+                    "fieldParameters": [
+                        {
+                            "parameterExpr": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "prm_Dim"
+                                        }
+                                    },
+                                    "Property": "prm_Dim"
+                                }
+                            },
+                            "index": 0,
+                            "length": 5
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "PTD-GrossSales"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.PTD-GrossSales",
+                            "nativeQueryRef": "PTD-GrossSales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "PTD-Rebates"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.PTD-Rebates",
+                            "nativeQueryRef": "PTD-Rebates"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "PTD-NetSales"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.PTD-NetSales",
+                            "nativeQueryRef": "PTD-NetSales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "PTD-NetProfit"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.PTD-NetProfit",
+                            "nativeQueryRef": "PTD-NetProfit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "PTD-NetMargin%"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.PTD-NetMargin%",
+                            "nativeQueryRef": "PTD-NetMargin%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "CurrPeriod Budget NetSales"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.CurrPeriod Budget NetSales",
+                            "nativeQueryRef": "CurrPeriod Budget NetSales"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "CurrPeriod Budget NetProfit"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.CurrPeriod Budget NetProfit",
+                            "nativeQueryRef": "CurrPeriod Budget NetProfit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_PTD"
+                                        }
+                                    },
+                                    "Property": "CurrPeriod Budget NetMargin%"
+                                }
+                            },
+                            "queryRef": "Measures_PTD.CurrPeriod Budget NetMargin%",
+                            "nativeQueryRef": "CurrPeriod Budget NetMargin%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Ach"
+                                        }
+                                    },
+                                    "Property": "PTD-SalesACH.$"
+                                }
+                            },
+                            "queryRef": "Measures_Ach.PTD-SalesACH.$",
+                            "nativeQueryRef": "PTD-SalesACH.$"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Ach"
+                                        }
+                                    },
+                                    "Property": "PTD-SalesACH.%"
+                                }
+                            },
+                            "queryRef": "Measures_Ach.PTD-SalesACH.%",
+                            "nativeQueryRef": "PTD-SalesACH.%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Ach"
+                                        }
+                                    },
+                                    "Property": "PTD-ProfitACH.$"
+                                }
+                            },
+                            "queryRef": "Measures_Ach.PTD-ProfitACH.$",
+                            "nativeQueryRef": "PTD-ProfitACH.$"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Ach"
+                                        }
+                                    },
+                                    "Property": "PTD-ProfitACH.%"
+                                }
+                            },
+                            "queryRef": "Measures_Ach.PTD-ProfitACH.%",
+                            "nativeQueryRef": "PTD-ProfitACH.%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Ach"
+                                        }
+                                    },
+                                    "Property": "PTD-Margin%Target"
+                                }
+                            },
+                            "queryRef": "Measures_Ach.PTD-Margin%Target",
+                            "nativeQueryRef": "PTD-Margin%Target"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "SalesManagers"
+                                    }
+                                },
+                                "Property": "Sales Manager"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#A98467'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineWeight": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#A98467'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#A98467'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "layout": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Tabular'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D5BDAF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "alignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Center'"
+                                }
+                            }
+                        },
+                        "titleAlignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Center'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "rowHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "alignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Left'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTotals": [
+                {
+                    "properties": {
+                        "rowSubtotalsLabel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Grand Total'"
+                                }
+                            }
+                        },
+                        "perRowLevel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "valuesOnRow": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {},
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "Measures_PTD.PTD-GrossSales"
+                    }
+                },
+                {
+                    "properties": {},
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "Measures_Ach.PTD-SalesACH.%"
+                    }
+                }
+            ],
+            "columnFormatting": [
+                {
+                    "properties": {
+                        "dataBars": {
+                            "positiveColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'#2EC4B6'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "negativeColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'#CBF3F0'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "axisColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'foreground'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "reverseDirection": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            },
+                            "hideText": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            },
+                            "totalMatchingOption": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "1L"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Measures_Ach.PTD-SalesACH.%"
+                    }
+                },
+                {
+                    "properties": {
+                        "dataBars": {
+                            "positiveColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'#2EC4B6'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "negativeColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'#CBF3F0'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "axisColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'foreground'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "reverseDirection": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            },
+                            "hideText": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            },
+                            "totalMatchingOption": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "1L"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Measures_Ach.PTD-ProfitACH.%"
+                    }
+                },
+                {
+                    "properties": {
+                        "dataBars": {
+                            "positiveColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'#2EC4B6'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "negativeColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'#CBF3F0'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "axisColor": {
+                                "solid": {
+                                    "color": {
+                                        "expr": {
+                                            "Literal": {
+                                                "Value": "'foreground'"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+                            "reverseDirection": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            },
+                            "hideText": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            },
+                            "totalMatchingOption": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "1L"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Measures_Ach.PTD-Margin%Target"
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Minimal'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Measures_Titles"
+                                        }
+                                    },
+                                    "Property": "PTD Matrix Title"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "18D"
+                                }
+                            }
+                        },
+                        "alignment": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'center'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#004E98'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "e4c8d5e37b4b33ade1a7",
+                "ordinal": 0,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "PTDSales"
+                            }
+                        },
+                        "Property": "Clearance Loc"
+                    }
+                },
+                "type": "Advanced",
+                "howCreated": "User"
+            },
+            {
+                "name": "87614172e06934b3b075",
+                "ordinal": 1,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "CurrPeriod Budget NetMargin%"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "21e3caeac45e881e9b90",
+                "ordinal": 2,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "CurrPeriod Budget NetProfit"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "9579ee1ec7b0913b7040",
+                "ordinal": 3,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "CurrPeriod Budget NetSales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "61de04852377c9177182",
+                "ordinal": 4,
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Divisions"
+                            }
+                        },
+                        "Property": "Division"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "398688e26a7726e55a4e",
+                "ordinal": 5,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "PTD-GrossSales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "3ee462cd9635917e9ec9",
+                "ordinal": 6,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_Ach"
+                            }
+                        },
+                        "Property": "PTD-Margin%Target"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "af80173e7b6e99477cea",
+                "ordinal": 7,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "PTD-NetMargin%"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "c98a093fa1300e6095d5",
+                "ordinal": 8,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "PTD-NetProfit"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "169624b35325d371ec56",
+                "ordinal": 9,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "PTD-NetSales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "d45a49bf3b84339e8928",
+                "ordinal": 10,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_Ach"
+                            }
+                        },
+                        "Property": "PTD-ProfitACH.%"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "d07b09d7a072cea6b4c0",
+                "ordinal": 11,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_Ach"
+                            }
+                        },
+                        "Property": "PTD-ProfitACH.$"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "10c300d64d2476c6e804",
+                "ordinal": 12,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_PTD"
+                            }
+                        },
+                        "Property": "PTD-Rebates"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "4503aab40a48dc024e53",
+                "ordinal": 13,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_Ach"
+                            }
+                        },
+                        "Property": "PTD-SalesACH.%"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "4ce3785f69d22ea28ac7",
+                "ordinal": 14,
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Measures_Ach"
+                            }
+                        },
+                        "Property": "PTD-SalesACH.$"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "d40c13a8db58d4dd1c9a",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Salespersons"
+                            }
+                        },
+                        "Property": "Salesperson"
+                    }
+                },
+                "type": "Categorical",
+                "objects": {
+                    "general": [
+                        {
+                            "properties": {
+                                "isInvertedSelectionMode": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "true"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ],
+        "filterSortOrder": "Custom"
+    }
+}

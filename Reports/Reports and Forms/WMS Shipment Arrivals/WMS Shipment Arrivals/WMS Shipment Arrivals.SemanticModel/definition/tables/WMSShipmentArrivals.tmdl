@@ -1,0 +1,208 @@
+table WMSShipmentArrivals
+	lineageTag: f17a9beb-72d5-4aab-991b-c4c85141f974
+	sourceLineageTag: [master].[WMSShipmentArrivals]
+
+	column TIMESTMPORG
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2481bfcf-2d0c-4d9e-89b8-735efdf017e7
+		sourceLineageTag: TIMESTMPORG
+		summarizeBy: none
+		sourceColumn: TIMESTMPORG
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIMESTMP
+		dataType: string
+		sourceProviderType: varchar(66)
+		lineageTag: 2f9895f7-cf1c-469e-80ff-5313eed9ab74
+		sourceLineageTag: TIMESTMP
+		summarizeBy: none
+		sourceColumn: TIMESTMP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIMESTMPSTRING
+		dataType: dateTime
+		formatString: yyyy-mm-dd  hh:mm
+		sourceProviderType: varchar(100)
+		lineageTag: e3417b7b-65ea-477b-8125-9668e150cfc9
+		sourceLineageTag: TIMESTMPSTRING
+		summarizeBy: none
+		sourceColumn: TIMESTMPSTRING
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column TIMESTMPSTRINGFULL
+		dataType: string
+		sourceProviderType: varchar(117)
+		lineageTag: 6ca0c8b4-a9d7-4ec2-88ec-9ca9902e8f5e
+		sourceLineageTag: TIMESTMPSTRINGFULL
+		summarizeBy: none
+		sourceColumn: TIMESTMPSTRINGFULL
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPLOADSTATUS
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97919396-f622-4698-9fb4-b3fc61389f84
+		sourceLineageTag: UPLOADSTATUS
+		summarizeBy: none
+		sourceColumn: UPLOADSTATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENT
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 068fb520-3967-42b1-9bc0-80d7fda01e6e
+		sourceLineageTag: CLIENT
+		summarizeBy: none
+		sourceColumn: CLIENT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PO_NUM
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: df8e2df0-1cd2-448c-9a5e-af1cdb8c6c02
+		sourceLineageTag: PO_NUM
+		summarizeBy: none
+		sourceColumn: PO_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINE_NUM
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b5cda33b-7cb7-417a-8f2b-71595e3f2155
+		sourceLineageTag: LINE_NUM
+		summarizeBy: none
+		sourceColumn: LINE_NUM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 875d5de9-69f6-4d60-b990-447b64e52733
+		sourceLineageTag: PRODUCT
+		summarizeBy: none
+		sourceColumn: PRODUCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRIPT
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7f70fef5-d05b-4e87-ae9a-49347109c942
+		sourceLineageTag: DESCRIPT
+		summarizeBy: none
+		sourceColumn: DESCRIPT
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTY_ORDER
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: 0e523513-3616-4927-a803-ed6c990d7b73
+		sourceLineageTag: QTY_ORDER
+		summarizeBy: sum
+		sourceColumn: QTY_ORDER
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTY_RECVD
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: b50b66fe-1f24-46e5-973b-db18495f2eda
+		sourceLineageTag: QTY_RECVD
+		summarizeBy: sum
+		sourceColumn: QTY_RECVD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARTONS
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: 120b9ad2-8c32-4d77-b6ef-bc6a0984cb10
+		sourceLineageTag: CARTONS
+		summarizeBy: sum
+		sourceColumn: CARTONS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTY_SUBTOT
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: ac45f328-2f29-49ac-b0c2-7cb205731df5
+		sourceLineageTag: QTY_SUBTOT
+		summarizeBy: sum
+		sourceColumn: QTY_SUBTOT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DATE_EXPRY
+		dataType: string
+		sourceProviderType: varchar(30)
+		lineageTag: 2845c3ca-eb7b-48f4-b2d1-89ee4fc4fde4
+		sourceLineageTag: DATE_EXPRY
+		summarizeBy: none
+		sourceColumn: DATE_EXPRY
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATCHNO
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ac900a49-4387-454e-87e7-bfe708b28331
+		sourceLineageTag: BATCHNO
+		summarizeBy: none
+		sourceColumn: BATCHNO
+
+		annotation SummarizationSetBy = Automatic
+
+	column WAREHOUSE
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ee225b4d-a284-496d-868f-ed48eb7f6d36
+		sourceLineageTag: WAREHOUSE
+		summarizeBy: none
+		sourceColumn: WAREHOUSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLANNER
+		dataType: string
+		sourceProviderType: varchar(1000)
+		lineageTag: c533a749-8900-468d-81d7-a7d211092212
+		sourceLineageTag: PLANNER
+		summarizeBy: none
+		sourceColumn: PLANNER
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WMSShipmentArrivals = entity
+		mode: directLake
+		source
+			entityName: WMSShipmentArrivals
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

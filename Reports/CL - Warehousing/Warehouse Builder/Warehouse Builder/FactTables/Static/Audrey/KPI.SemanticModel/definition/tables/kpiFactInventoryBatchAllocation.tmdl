@@ -1,0 +1,163 @@
+table kpiFactInventoryBatchAllocation
+	lineageTag: e42e3684-2ae6-4c89-b658-c890ec2a7c3e
+	sourceLineageTag: [datamart].[kpiFactInventoryBatchAllocation]
+
+	column recid
+		dataType: string
+		lineageTag: 9ce22437-85b3-4ca4-be1c-1fd04fa5fce3
+		sourceLineageTag: recid
+		summarizeBy: none
+		sourceColumn: recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemid
+		dataType: string
+		lineageTag: 3b29640a-9062-4bb5-856a-eb37860941a1
+		sourceLineageTag: itemid
+		summarizeBy: none
+		sourceColumn: itemid
+
+		annotation SummarizationSetBy = Automatic
+
+	column lotid
+		dataType: string
+		lineageTag: c73e5cba-ee59-4d42-b31f-680289e9ca69
+		sourceLineageTag: lotid
+		summarizeBy: none
+		sourceColumn: lotid
+
+		annotation SummarizationSetBy = Automatic
+
+	column batchid
+		dataType: string
+		lineageTag: c97f5180-60da-46dc-ba01-d85060484959
+		sourceLineageTag: batchid
+		summarizeBy: none
+		sourceColumn: batchid
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchKey
+		dataType: string
+		lineageTag: dfe15cc6-c224-4783-8288-89178432b990
+		sourceLineageTag: BatchKey
+		summarizeBy: none
+		sourceColumn: BatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesorder
+		dataType: string
+		lineageTag: 79ad9283-416e-4f30-bf43-5b1eaef32a96
+		sourceLineageTag: salesorder
+		summarizeBy: none
+		sourceColumn: salesorder
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountnum
+		dataType: string
+		lineageTag: 515bfd0f-64ad-41d1-9cbe-289b123ea9f6
+		sourceLineageTag: accountnum
+		summarizeBy: none
+		sourceColumn: accountnum
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 5d9b18d0-e147-4812-8bad-1ed060bf508e
+		sourceLineageTag: name
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoicenumber
+		dataType: string
+		lineageTag: cd1724a4-d1ba-4956-99f0-e701b6d4f25f
+		sourceLineageTag: invoicenumber
+		summarizeBy: none
+		sourceColumn: invoicenumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column siteid
+		dataType: string
+		lineageTag: 00ed1bd2-301f-4ccc-bd11-cdec4a8ede02
+		sourceLineageTag: siteid
+		summarizeBy: none
+		sourceColumn: siteid
+
+		annotation SummarizationSetBy = Automatic
+
+	column issueqty
+		dataType: double
+		lineageTag: fcfb4d65-9009-4f99-946a-5f7f0c301f60
+		sourceLineageTag: issueqty
+		summarizeBy: sum
+		sourceColumn: issueqty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inventoryunit
+		dataType: string
+		lineageTag: 7841f00f-2fce-4836-85b4-8d109a0184c1
+		sourceLineageTag: inventoryunit
+		summarizeBy: none
+		sourceColumn: inventoryunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column cwqty
+		dataType: double
+		lineageTag: 8593adde-d12b-4618-9ff5-812adfd29fb7
+		sourceLineageTag: cwqty
+		summarizeBy: sum
+		sourceColumn: cwqty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cwunit
+		dataType: string
+		lineageTag: 4209f18f-28c1-45cd-8847-37cca54bdcb1
+		sourceLineageTag: cwunit
+		summarizeBy: none
+		sourceColumn: cwunit
+
+		annotation SummarizationSetBy = Automatic
+
+	column costamountposted
+		dataType: double
+		lineageTag: 4843a674-9e53-4c3f-9e35-98caece5787b
+		sourceLineageTag: costamountposted
+		summarizeBy: sum
+		sourceColumn: costamountposted
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costamountadjustment
+		dataType: double
+		lineageTag: 475f83a4-27d2-440e-a715-f13bc859006f
+		sourceLineageTag: costamountadjustment
+		summarizeBy: sum
+		sourceColumn: costamountadjustment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition kpiFactInventoryBatchAllocation = entity
+		mode: directLake
+		source
+			entityName: kpiFactInventoryBatchAllocation
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

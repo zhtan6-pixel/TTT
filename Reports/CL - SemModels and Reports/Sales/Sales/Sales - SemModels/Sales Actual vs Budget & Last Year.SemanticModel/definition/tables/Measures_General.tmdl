@@ -1,0 +1,332 @@
+table Measures_General
+	lineageTag: 67fba665-6f61-4511-853c-f02ae22bf979
+
+	measure DyTitleGraph_LYvsCY =
+			
+			VAR SelectedMetric = MAX('Metrics_Tbl'[Metrics])
+			
+			RETURN
+			    "Trend of " & SelectedMetric & " Vs LY Value"
+		lineageTag: d72d24a0-0c24-4b71-9a69-3ad35e952ce2
+
+	measure DyLabel_LYvsCY = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR SelMetric = MAX('Metrics_Tbl'[Metrics])
+			
+			VAR CY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_CY'[CY Net Sales],
+			        "Net Profit", 'Measures_CY'[CY Net Profit],
+			        "Net Margin%", 'Measures_CY'[CY Net Margin%],
+			        "Quantity Sold", 'Measures_CY'[CY Quantity Sold],
+			        "Sku", 'Measures_CY'[CY Sku],
+			        "Customer Count", 'Measures_CY'[CY Customer Count],
+			        BLANK()
+			    )
+			
+			VAR LY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_LY'[LY Net Sales],
+			        "Net Profit", 'Measures_LY'[LY Net Profit],
+			        "Net Margin%", 'Measures_LY'[LY Net Margin%],
+			        "Quantity Sold", 'Measures_LY'[LY Quantity Sold],
+			        "Sku", 'Measures_LY'[LY Sku],
+			        "Customer Count", 'Measures_LY'[LY Customer Count],
+			        BLANK()
+			    )
+			
+			VAR Calc =     
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value > 0, 1,
+			        LY_Value = 0 && CY_Value < 0, -1,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        (
+			            LY_Value < 0 && CY_Value > 0) || 
+			            (LY_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			    )
+			    
+			RETURN
+			IF( 
+			    NOT ISBLANK(CY_Value) && NOT ISBLANK(LY_Value),
+			    IF( 
+			        Calc < 0, 
+			        FORMAT(Calc, "0.#0%") & " " & DownArrow,
+			        FORMAT(Calc, "0.#0%") & " " & UpArrow
+			    ),
+			    BLANK()
+			)
+			```
+		lineageTag: 6344afb8-49db-47f8-b02d-c9cf02a3a9c1
+
+	measure CFDyLabel_LYvsCY = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR SelMetric = MAX('Metrics_Tbl'[Metrics])
+			
+			VAR CY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_CY'[CY Net Sales],
+			        "Net Profit", 'Measures_CY'[CY Net Profit],
+			        "Net Margin%", 'Measures_CY'[CY Net Margin%],
+			        "Quantity Sold", 'Measures_CY'[CY Quantity Sold],
+			        "Sku", 'Measures_CY'[CY Sku],
+			        "Customer Count", 'Measures_CY'[CY Customer Count],
+			        BLANK()
+			    )
+			
+			VAR LY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_LY'[LY Net Sales],
+			        "Net Profit", 'Measures_LY'[LY Net Profit],
+			        "Net Margin%", 'Measures_LY'[LY Net Margin%],
+			        "Quantity Sold", 'Measures_LY'[LY Quantity Sold],
+			        "Sku", 'Measures_LY'[LY Sku],
+			        "Customer Count", 'Measures_LY'[LY Customer Count],
+			        BLANK()
+			    )
+			
+			VAR Calc =     
+			    SWITCH(
+			        TRUE(),
+			        LY_Value = 0 && CY_Value = 0, 0,
+			        LY_Value = 0 && CY_Value > 0, 1,
+			        LY_Value = 0 && CY_Value < 0, -1,
+			        LY_Value < 0 && CY_Value = 0, 0,
+			        (
+			            LY_Value < 0 && CY_Value > 0) || 
+			            (LY_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+			    )
+			
+			RETURN
+			IF(
+			    Calc < 0,
+			    -1,
+			    1
+			)
+			```
+		formatString: 0
+		lineageTag: 2df13470-da35-4442-9316-119d108335b7
+
+	measure DyYaxis_Max = ```
+			
+			VAR SelMetric = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			
+			VAR CY_Max =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", MAXX(ALL('Calendar'), [CY Net Sales]),
+			        "Net Profit", MAXX(ALL('Calendar'), [CY Net Profit]),
+			        "Net Margin%", MAXX(ALL('Calendar'), [CY Net Margin%]),
+			        "Quantity Sold", MAXX(ALL('Calendar'), [CY Quantity Sold]),
+			        "Customer Count", MAXX(ALL('Calendar'), [CY Customer Count]),
+			        "Sku", MAXX(ALL('Calendar'), [CY Sku]),
+			        BLANK()
+			    )
+			
+			VAR LY_Max =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", MAXX(ALL('Calendar'), [LY Net Sales]),
+			        "Net Profit", MAXX(ALL('Calendar'), [LY Net Profit]),
+			        "Net Margin%", MAXX(ALL('Calendar'), [LY Net Margin%]),
+			        "Quantity Sold", MAXX(ALL('Calendar'), [LY Quantity Sold]),
+			        "Customer Count", MAXX(ALL('Calendar'), [LY Customer Count]),
+			        "Sku", MAXX(ALL('Calendar'), [LY Sku]),
+			        BLANK()
+			    )
+			
+			
+			VAR BaseMax = MAX ( CY_Max, LY_Max )
+			
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    SelMetric = "Customer Count", BaseMax * 2,
+			    SelMetric = "Sku", BaseMax * 1.5,
+			    BaseMax * 0.5
+			)
+			
+			```
+		lineageTag: adc8df70-5a57-4ff0-9b09-339722daa078
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DyLabel_CYvsBud = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR SelMetric = MAX('Metrics_Tbl'[Metrics])
+			VAR MetricType =
+			    LOOKUPVALUE (
+			        'Metrics_Tbl'[Type],
+			        'Metrics_Tbl'[Metrics], SelMetric
+			    )
+			
+			VAR IsShown =
+			    MetricType = "Financial"
+			
+			VAR CY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_CY'[CY Net Sales],
+			        "Net Profit", 'Measures_CY'[CY Net Profit],
+			        "Net Margin%", 'Measures_CY'[CY Net Margin%],
+			        BLANK()
+			    )
+			
+			VAR Bud_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_CY'[Budget NetSales],
+			        "Net Profit", 'Measures_CY'[Budget NetProfit],
+			        "Net Margin%", 'Measures_CY'[Budget NetMargin%],
+			        BLANK()
+			    )
+			
+			VAR Calc =     
+			    SWITCH(
+			        TRUE(),
+			        Bud_Value = 0 && CY_Value = 0, 0,
+			        Bud_Value = 0 && CY_Value > 0, 1,
+			        Bud_Value = 0 && CY_Value < 0, -1,
+			        Bud_Value < 0 && CY_Value = 0, 0,
+			        (
+			            Bud_Value < 0 && CY_Value > 0) || 
+			            (Bud_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(Bud_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, Bud_Value, BLANK()) - 1
+			    )
+			    
+			RETURN
+			IF( 
+			    IsShown && NOT ISBLANK(CY_Value) && NOT ISBLANK(Bud_Value),
+			    IF( 
+			        Calc < 0, 
+			        FORMAT(Calc, "0.#0%") & " " & DownArrow,
+			        FORMAT(Calc, "0.#0%") & " " & UpArrow
+			    ),
+			    BLANK()
+			)
+			```
+		lineageTag: 27a81c99-91c8-4637-bce4-820696252fc3
+
+	measure CFDyLabel_CYvsBud = ```
+			
+			VAR UpArrow = UNICHAR(129129)
+			VAR DownArrow = UNICHAR(129131)
+			VAR SelMetric = MAX('Metrics_Tbl'[Metrics])
+			VAR MetricType =
+			    LOOKUPVALUE (
+			        'Metrics_Tbl'[Type],
+			        'Metrics_Tbl'[Metrics], SelMetric
+			    )
+			
+			VAR IsShown =
+			    MetricType = "Financial"
+			
+			VAR CY_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_CY'[CY Net Sales],
+			        "Net Profit", 'Measures_CY'[CY Net Profit],
+			        "Net Margin%", 'Measures_CY'[CY Net Margin%],
+			        BLANK()
+			    )
+			
+			VAR Bud_Value =
+			    SWITCH(
+			        SelMetric,
+			        "Net Sales", 'Measures_CY'[Budget NetSales],
+			        "Net Profit", 'Measures_CY'[Budget NetProfit],
+			        "Net Margin%", 'Measures_CY'[Budget NetMargin%],
+			        BLANK()
+			    )
+			
+			VAR Calc =     
+			    SWITCH(
+			        TRUE(),
+			        Bud_Value = 0 && CY_Value = 0, 0,
+			        Bud_Value = 0 && CY_Value > 0, 1,
+			        Bud_Value = 0 && CY_Value < 0, -1,
+			        Bud_Value < 0 && CY_Value = 0, 0,
+			        (
+			            Bud_Value < 0 && CY_Value > 0) || 
+			            (Bud_Value < 0 && CY_Value < 0
+			        ), DIVIDE(CY_Value, ABS(Bud_Value), BLANK()) - 1,
+			        DIVIDE(CY_Value, Bud_Value, BLANK()) - 1
+			    )
+			    
+			RETURN
+			IF(
+			    IsShown, 
+			    IF(
+			        Calc < 0,
+			        -1,
+			        1
+			    ), 
+			    0
+			)
+			```
+		formatString: 0
+		lineageTag: 87d27c7e-6c53-4ee0-9837-b88d0373cd4c
+
+	measure DyTitleGraph_CYvsBud =
+			
+			VAR SelectedMetric = MAX('Metrics_Tbl'[Metrics])
+			
+			RETURN
+			IF(
+			    NOT ISBLANK(SelectedMetric),
+			    "Trend of " & SelectedMetric & " Vs Budget Value",
+			    "Metric Does not Have Budget Value"
+			)
+		lineageTag: c65d619b-8aa8-477b-af68-385c55bf2722
+
+	measure DyTitleDetailMatrix_CYvsBud =
+			
+			VAR SelectedMetric = MAX('Metrics_Tbl'[Metrics])
+			
+			RETURN
+			IF(
+			    NOT ISBLANK(SelectedMetric),
+			    "Details of " & SelectedMetric & " Vs Budget Value",
+			    "Metric Does not Have Budget Value"
+			)
+		lineageTag: 4cdcaca1-60a7-4620-80c3-152847382ac4
+
+	measure DyTitleDetailMatrix_LYvsCY =
+			
+			VAR SelectedMetric = MAX('Metrics_Tbl'[Metrics])
+			
+			RETURN
+			    "Details of " & SelectedMetric & " Vs LY Value"
+		lineageTag: 818074be-bef3-4851-b0e3-be0932875dd0
+
+	column Value
+		formatString: 0
+		lineageTag: 6d76514a-407e-4ff3-b203-a65fbbcd735f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 198c4a40a5264a86aeef6dec2eba5f98
+

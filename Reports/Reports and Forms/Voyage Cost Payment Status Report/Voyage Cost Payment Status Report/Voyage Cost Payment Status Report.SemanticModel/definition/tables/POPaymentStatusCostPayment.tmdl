@@ -1,0 +1,163 @@
+table POPaymentStatusCostPayment
+	lineageTag: 1b82e4c3-d539-4dc8-9019-3db5b607f763
+	sourceLineageTag: [master].[POPaymentStatusCostPayment]
+
+	column costrecid
+		dataType: string
+		isHidden
+		sourceProviderType: bigint
+		lineageTag: 20e66fd1-e1c3-4808-afb1-14d824f04231
+		sourceLineageTag: costrecid
+		summarizeBy: none
+		sourceColumn: costrecid
+
+		changedProperty = SummarizeBy
+
+		changedProperty = IsHidden
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceVoucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 78ac90de-8ad5-47a6-a3c5-c84c86dc1efe
+		sourceLineageTag: InvoiceVoucher
+		summarizeBy: none
+		sourceColumn: InvoiceVoucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6cb93bf8-b4b6-4e3b-ae3c-9f09ef54a0fb
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 47ca47cf-2add-4e49-a31e-2cd4327b0fc1
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PaymentVoucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4ce7504e-409c-4508-b64c-291a0bb6242e
+		sourceLineageTag: PaymentVoucher
+		summarizeBy: none
+		sourceColumn: PaymentVoucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentJournalNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3a8456ea-7c4d-4f44-b749-fe14ca81c7ea
+		sourceLineageTag: PaymentJournalNum
+		summarizeBy: none
+		sourceColumn: PaymentJournalNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentPostedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 684cfc87-ba16-4059-a74b-25060b58606f
+		sourceLineageTag: PaymentPostedDate
+		summarizeBy: none
+		sourceColumn: PaymentPostedDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PaymentApprover
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 316b5a09-efc0-4bd2-be0c-99459e02dc4a
+		sourceLineageTag: PaymentApprover
+		summarizeBy: none
+		sourceColumn: PaymentApprover
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentAmount
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6f8b65ba-d984-49f3-bcd4-db03e0f27c29
+		sourceLineageTag: PaymentAmount
+		summarizeBy: sum
+		sourceColumn: PaymentAmount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentCurrency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7f3bb08a-6fb5-4bc9-ae63-478babb5dbd9
+		sourceLineageTag: PaymentCurrency
+		summarizeBy: none
+		sourceColumn: PaymentCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTerms
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dbebac69-f6b3-4a0c-8137-7213f5f03126
+		sourceLineageTag: PaymentTerms
+		summarizeBy: none
+		sourceColumn: PaymentTerms
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f0fca8e9-8549-43e0-a059-0b90f4653f0b
+		sourceLineageTag: PaymentMethod
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dd4145f2-6f0e-4165-a331-610ba39dd9d2
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition POPaymentStatusCostPayment = entity
+		mode: directLake
+		source
+			entityName: POPaymentStatusCostPayment
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,75 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "d2723ef69bb1589b00ab",
+    "position": {
+        "x": 1187.3863636363635,
+        "y": 150.34090909090907,
+        "z": 6000,
+        "height": 908.1818181818181,
+        "width": 647.3863636363636,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "clusteredBarChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "SalespersonID"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.SalespersonID",
+                            "nativeQueryRef": "SalespersonID",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Profit by Rep"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Profit by Rep",
+                            "nativeQueryRef": "Sales Profit by Rep"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiSalesIncentiveBySalesRep"
+                                    }
+                                },
+                                "Property": "Sales Profit by Rep"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

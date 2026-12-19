@@ -1,0 +1,156 @@
+table SalesRebateDetails
+	lineageTag: f46ffc2c-b462-40f7-8a25-e464a6227a69
+	sourceLineageTag: [datamart].[SalesRebateDetails]
+
+	column Fiscal
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: 1b84cdaa-04c4-4dfe-8aa9-86bf01d6020c
+		sourceLineageTag: Fiscal
+		summarizeBy: none
+		sourceColumn: Fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 7ce184b3-6b87-43eb-a83f-0ab293509670
+		sourceLineageTag: Invoice Date
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Order Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3c38d4f8-2225-4f7d-a78f-d42042d5df81
+		sourceLineageTag: Order Num
+		summarizeBy: none
+		sourceColumn: Order Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a70a675e-b10a-4671-8e92-54651bbf52db
+		sourceLineageTag: Invoice Num
+		summarizeBy: none
+		sourceColumn: Invoice Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Account'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2550d5b9-9652-40a4-bad7-769b1487cc40
+		sourceLineageTag: Invoice Account
+		summarizeBy: none
+		sourceColumn: Invoice Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Account'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c88a2a9d-8094-4d24-a5da-903d67317be0
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ced21f73-57e6-4442-8b0a-9b56250b4285
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 008a71fd-6fe5-45d8-bac3-6325dccdfd4c
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0dad659c-9d77-40a5-b488-34e740c5bc5d
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c7fc0c09-2211-490d-97b1-b2368df465e9
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 739427b3-12a0-4c83-a49c-3cac7d7d79cc
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 230be007-c789-4c14-9c46-6dcfad9c227a
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(21)
+		lineageTag: 015cdce9-c702-4dc2-979f-2c3181c8a5a0
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesRebateDetails = entity
+		mode: directLake
+		source
+			entityName: SalesRebateDetails
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,184 @@
+table WarehouseBluePallet
+	lineageTag: bc5f10a8-bb5b-47d4-a709-add132b539c7
+	sourceLineageTag: [datamart].[WarehouseBluePallet]
+
+	column 'Requested Ship Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 9afbd2fc-39bc-4aac-ae26-178501bedb9d
+		sourceLineageTag: Requested Ship Date
+		summarizeBy: none
+		sourceColumn: Requested Ship Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Delivery Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: b38d8804-a215-44d7-9e6b-e896fa9175e8
+		sourceLineageTag: Delivery Date
+		summarizeBy: none
+		sourceColumn: Delivery Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Class
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f1dee39b-5810-43f3-a138-de061436f9f5
+		sourceLineageTag: Class
+		summarizeBy: none
+		sourceColumn: Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CHEP Account'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6be0e5ae-620f-4543-a82b-3a295a3c420d
+		sourceLineageTag: CHEP Account
+		summarizeBy: none
+		sourceColumn: CHEP Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7eb59b94-5caf-46f5-b695-ffd9b7cccfec
+		sourceLineageTag: Customer
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Search Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 34eb80c3-a3b8-44fe-9895-4ab9a2a586aa
+		sourceLineageTag: Customer Search Name
+		summarizeBy: none
+		sourceColumn: Customer Search Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c160f9f4-40e6-418b-92a7-439fe6235617
+		sourceLineageTag: Customer Name
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3b046ca6-65af-42b9-9788-edc88c027b73
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4c58cc56-4864-4495-87e1-e5ab13ba35bc
+		sourceLineageTag: Order Num
+		summarizeBy: none
+		sourceColumn: Order Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purch Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4fda0040-0933-400a-9799-1a3d25447f8d
+		sourceLineageTag: Purch Num
+		summarizeBy: none
+		sourceColumn: Purch Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Num Of Orders'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3442af6d-34af-4bff-bfa0-e869125f75f1
+		sourceLineageTag: Num Of Orders
+		summarizeBy: sum
+		sourceColumn: Num Of Orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 33f78ab6-b857-43c0-93d9-84abfd8e2279
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(46)
+		lineageTag: cb011b9e-40c7-4b29-9bd7-9ade10d42503
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 323279aa-2cbc-498d-8b7d-82706cc19f90
+		sourceLineageTag: Direction
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column Equipment
+		dataType: string
+		sourceProviderType: varchar(24)
+		lineageTag: 75fe3ebe-1da4-4242-9682-2823f682fab2
+		sourceLineageTag: Equipment
+		summarizeBy: none
+		sourceColumn: Equipment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WarehouseBluePallet = entity
+		mode: directLake
+		source
+			entityName: WarehouseBluePallet
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

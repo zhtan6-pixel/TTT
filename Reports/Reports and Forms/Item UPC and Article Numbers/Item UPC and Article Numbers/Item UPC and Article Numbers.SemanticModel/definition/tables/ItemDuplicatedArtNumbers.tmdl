@@ -1,0 +1,89 @@
+table ItemDuplicatedArtNumbers
+	lineageTag: ca88341b-4cc7-402e-b94f-5d1b66c2abe1
+	sourceLineageTag: [master].[ItemDuplicatedArtNumbers]
+
+	measure RowBand1 = MOD(RANKX(ALLSELECTED(ItemDuplicatedArtNumbers), CALCULATE(MAX(ItemDuplicatedArtNumbers[ArtNumber])), ,ASC, Dense),2)
+		formatString: 0
+		lineageTag: faa537f4-0d83-4848-9dd2-00642666a524
+
+		changedProperty = Name
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a190572c-7db8-43e5-9883-4e71fecc2370
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column ArtNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 435d7443-7aaa-4693-ace5-9a2fc414e5ce
+		sourceLineageTag: ArtNumber
+		summarizeBy: none
+		sourceColumn: ArtNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b62466ed-36fb-4f77-8003-4b30cd94b8ea
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Searchname
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4a9679f6-ea57-4abb-8a3e-34268395d2a9
+		sourceLineageTag: Searchname
+		summarizeBy: none
+		sourceColumn: Searchname
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab6d5dcd-6569-435a-b3df-f05df771dda0
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bb8de2a0-fd49-4a41-883d-7046c15785b5
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4f6a461c-73e7-45ea-a516-2e591d32731b
+		sourceLineageTag: Customer
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemDuplicatedArtNumbers = entity
+		mode: directLake
+		source
+			entityName: ItemDuplicatedArtNumbers
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,229 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "fd2365411ff71c24e90f",
+    "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "height": 240,
+        "width": 450,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerAgingReportPeriodic"
+                                        }
+                                    },
+                                    "Property": "TransDate"
+                                }
+                            },
+                            "queryRef": "CustomerAgingReportPeriodic.TransDate",
+                            "nativeQueryRef": "TransDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerAgingReportPeriodic"
+                                        }
+                                    },
+                                    "Property": "InvNumber"
+                                }
+                            },
+                            "queryRef": "CustomerAgingReportPeriodic.InvNumber",
+                            "nativeQueryRef": "Invoice #",
+                            "displayName": "Invoice #"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerAgingReportPeriodic"
+                                        }
+                                    },
+                                    "Property": "OrderNumber"
+                                }
+                            },
+                            "queryRef": "CustomerAgingReportPeriodic.OrderNumber",
+                            "nativeQueryRef": "Order #",
+                            "displayName": "Order #"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "CustomerAgingReportPeriodic"
+                                                }
+                                            },
+                                            "Property": "OpenAmt"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(CustomerAgingReportPeriodic.OpenAmt)",
+                            "nativeQueryRef": "OpenAmt",
+                            "displayName": "OpenAmt"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "CustomerAgingReportPeriodic"
+                                        }
+                                    },
+                                    "Property": "Voucher"
+                                }
+                            },
+                            "queryRef": "CustomerAgingReportPeriodic.Voucher",
+                            "nativeQueryRef": "Voucher"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Aggregation": {
+                                "Expression": {
+                                    "Column": {
+                                        "Expression": {
+                                            "SourceRef": {
+                                                "Entity": "CustomerAgingReportPeriodic"
+                                            }
+                                        },
+                                        "Property": "OpenAmt"
+                                    }
+                                },
+                                "Function": 0
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "85D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(CustomerAgingReportPeriodic.OpenAmt)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "79D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerAgingReportPeriodic.TransDate"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "82D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerAgingReportPeriodic.InvNumber"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "86D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerAgingReportPeriodic.OrderNumber"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "97D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "CustomerAgingReportPeriodic.Voucher"
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 4,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

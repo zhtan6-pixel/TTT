@@ -1,0 +1,91 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "ebdba52a584e54057c51",
+    "position": {
+        "x": 721.0227272727273,
+        "y": 349.77272727272725,
+        "z": 3000,
+        "height": 297.6136363636363,
+        "width": 555.340909090909,
+        "tabOrder": 3000
+    },
+    "visual": {
+        "visualType": "stackedAreaChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimDate"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriod"
+                                }
+                            },
+                            "queryRef": "kpiDimDate.FiscalPeriod",
+                            "nativeQueryRef": "FiscalPeriod",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiFactSalesInvoiceLine"
+                                        }
+                                    },
+                                    "Property": "Active SKU"
+                                }
+                            },
+                            "queryRef": "kpiFactSalesInvoiceLine.Active SKU",
+                            "nativeQueryRef": "SKU Count",
+                            "displayName": "SKU Count"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiFactSalesInvoiceLine"
+                                    }
+                                },
+                                "Property": "Active SKU"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "lineStyles": [
+                {
+                    "properties": {
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

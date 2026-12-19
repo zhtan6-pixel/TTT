@@ -1,0 +1,37 @@
+table BottomN
+	lineageTag: f639c7ba-38e6-48fb-80cb-92151b927d72
+
+	measure 'BottomN MaxValue' =
+			
+			IF(
+			    ISFILTERED('BottomN'[BottomN Value]),
+			    MAX('BottomN'[BottomN Value]),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 9b752b2d-ba24-482c-8059-3ba5cc02fa27
+
+	measure 'BottomN MinValue' =
+			
+			IF(
+			    ISFILTERED('BottomN'[BottomN Value]),
+			    MIN('BottomN'[BottomN Value]),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: 94248e80-618d-40d5-a6d9-0ac2c4133581
+
+	column 'BottomN Value'
+		formatString: 0
+		lineageTag: b3e0d710-f73c-4404-90a3-74af39de5865
+		summarizeBy: sum
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BottomN = calculated
+		mode: import
+		source = GENERATESERIES(1, 101, 1)
+
+	annotation PBI_Id = 59268d6d0e9c42428538536d75ebea7c
+

@@ -1,0 +1,46 @@
+table 'Department v2'
+	lineageTag: 0f298f3d-fe87-47a6-be0e-f4943fc2998f
+
+	column Seq
+		formatString: 0
+		lineageTag: d9b101d4-5775-4e8d-9673-2b8578cc9721
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dptv2
+		lineageTag: f6d3faef-cfa3-4547-beb7-56dc5109dda4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dptv2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department v2'
+		lineageTag: cc26cb82-0d94-4153-896b-e9f0f7d92c13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department v2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Department v2' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Dptv2", STRING,
+				    "Department v2", STRING,
+				    {
+				        {1 ,"FS", "1/ FS"},
+				        {2 ,"LCL", "2/ LCL"},
+				        {3 ,"Retail Others", "3/ Retail Others"},
+				        {4 ,"NonProfit", "4/ Others"}
+				    }
+				)
+
+	annotation PBI_Id = 467fec45dae34188b4a8e6ed2609c650
+

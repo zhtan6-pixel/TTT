@@ -1,0 +1,30 @@
+relationship 138a4f89-5661-a7c8-6737-a0e25abdcb2f
+	fromColumn: SalesHistory.Item
+	toColumn: Items.Item
+
+relationship 896d3a2c-07bc-fc3a-35d5-c63238585b56
+	fromColumn: SalesHistory.YearPeriod
+	toColumn: YrPrd_Calendar.YearPeriod
+
+relationship d90fe162-e81c-ffd7-2365-d3f60a81578c
+	fromColumn: SalesHistory.'Customer Account'
+	toColumn: Customers.'Customer Account'
+
+relationship 369547b7-37eb-32fb-9a59-6a56d38534ad
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_LYSalesMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 8b239fd3-77c3-d1f6-a250-fc3af0292cd4
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_SalesMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 117386d0-31b0-e045-8550-be7bface2143
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_CYSalesMetrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+

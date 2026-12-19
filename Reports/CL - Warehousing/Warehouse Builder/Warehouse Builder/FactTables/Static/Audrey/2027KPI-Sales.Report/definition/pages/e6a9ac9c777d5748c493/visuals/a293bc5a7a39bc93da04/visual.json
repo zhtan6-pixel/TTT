@@ -1,0 +1,75 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "a293bc5a7a39bc93da04",
+    "position": {
+        "x": 1290.1704545454545,
+        "y": 349.77272727272725,
+        "z": 4000,
+        "height": 297.6136363636363,
+        "width": 604.4318181818181,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "lineStackedColumnComboChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriodKey"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.FiscalPeriodKey",
+                            "nativeQueryRef": "Count of FiscalPeriodKey",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiSalesIncentiveBySalesRep"
+                                        }
+                                    },
+                                    "Property": "Sales Profit by Rep"
+                                }
+                            },
+                            "queryRef": "kpiSalesIncentiveBySalesRep.Sales Profit by Rep",
+                            "nativeQueryRef": "Sales Profit by Rep"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "kpiSalesIncentiveBySalesRep"
+                                    }
+                                },
+                                "Property": "Sales Profit by Rep"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

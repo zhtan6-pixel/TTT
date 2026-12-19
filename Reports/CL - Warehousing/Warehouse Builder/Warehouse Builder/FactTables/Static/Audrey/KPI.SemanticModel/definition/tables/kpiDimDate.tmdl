@@ -1,0 +1,147 @@
+table kpiDimDate
+	lineageTag: 06efc98e-406d-4bbf-8421-f2fd96e0c708
+	sourceLineageTag: [datamart].[kpiDimDate]
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f216cd8a-442c-4381-bfbe-10325c652964
+		sourceLineageTag: DateKey
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b77c3a68-bed9-4190-ad17-c17e8b53631c
+		sourceLineageTag: CalendarDate
+		summarizeBy: none
+		sourceColumn: CalendarDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		formatString: 0
+		lineageTag: bf96a293-344b-4115-8b9a-435b9a4ace0f
+		sourceLineageTag: CalendarYear
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 704f6f92-e090-451f-83b7-2f36ea8b3336
+		sourceLineageTag: CalendarMonth
+		summarizeBy: sum
+		sourceColumn: CalendarMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: f155c057-c06e-420e-93f3-b32db2839300
+		sourceLineageTag: MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f32bda2-947f-42e3-b5f7-8a10fa030895
+		sourceLineageTag: CalendarQuarter
+		summarizeBy: sum
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2959e9da-7e7b-46f8-9e3a-f6f6b2af2643
+		sourceLineageTag: YearMonthKey
+		summarizeBy: count
+		sourceColumn: YearMonthKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: 1972c540-7aee-4521-870f-e74ab21e0ce4
+		sourceLineageTag: DayName
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: string
+		lineageTag: d85286cc-9ee8-4c13-b54a-9e9d66b1bd91
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: cc4ec967-e712-4070-b98e-0b909fb3c2bc
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: sum
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 580697fc-dae3-460c-ab9b-9fb71bce9881
+		sourceLineageTag: FiscalPeriodKey
+		summarizeBy: none
+		sourceColumn: FiscalPeriodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodLabel
+		dataType: string
+		lineageTag: 196b4f80-48ab-45ab-9767-6f9ae9254759
+		sourceLineageTag: FiscalPeriodLabel
+		summarizeBy: none
+		sourceColumn: FiscalPeriodLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeekStart
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7973e365-bbaa-4f65-94d5-c1aa90534676
+		sourceLineageTag: FiscalWeekStart
+		summarizeBy: none
+		sourceColumn: FiscalWeekStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeekEnd
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3d3a0bfd-573a-4723-8ed6-2ee23b94e5b2
+		sourceLineageTag: FiscalWeekEnd
+		summarizeBy: none
+		sourceColumn: FiscalWeekEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiDimDate = entity
+		mode: directLake
+		source
+			entityName: kpiDimDate
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

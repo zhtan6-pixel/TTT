@@ -1,0 +1,84 @@
+table prm_LYSalesMetrics
+	lineageTag: b59f9112-0da3-4eae-af7d-ed4269a77477
+
+	column prm_LYSalesMetrics
+		lineageTag: 5f758c4c-a63c-4269-94d2-1ad2f8f8e7ed
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_LYSalesMetrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_LYSalesMetrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYSalesMetrics Fields'
+		isHidden
+		lineageTag: 5b5616dc-8095-4ce8-a09c-725132f7338c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_LYSalesMetrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYSalesMetrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: 25b22eb9-0de2-4eb6-80fc-880ee9157b2f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Avg Cost"), "Avg Cost",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Gross Sales"), "Gross Sales",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Gross Profit"), "Gross Profit",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Gross Margin%"), "Gross Margin%",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Net Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Net Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Net Margin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Sku"), "Sku",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Quantity Sold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Customer Count"), "Customer Count",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Avg Unit Price"), "Avg Unit Price",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Cost"), "Cost",
+			    CONTAINSSTRING('prm_LYSalesMetrics'[prm_LYSalesMetrics], "Rebates"), "Rebates",
+			    BLANK()
+			)
+		lineageTag: 1af4a3e7-c968-447f-98c5-3908bb874161
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_LYSalesMetrics = calculated
+		mode: import
+		source =
+				{
+				    ("LY Gross Sales", NAMEOF('Measures_LY'[LY Gross Sales]), 0),
+				    ("LY Gross Profit", NAMEOF('Measures_LY'[LY Gross Profit]), 1),
+				    ("LY Gross Margin%", NAMEOF('Measures_LY'[LY Gross Margin%]), 2),
+				
+				    ("LY Net Sales", NAMEOF('Measures_LY'[LY Net Sales]), 3),
+				    ("LY Net Profit", NAMEOF('Measures_LY'[LY Net Profit]), 4),
+				    ("LY Net Margin%", NAMEOF('Measures_LY'[LY Net Margin%]), 5),
+				
+				    ("LY Sku", NAMEOF('Measures_LY'[LY Sku]), 6),
+				    ("LY Quantity Sold", NAMEOF('Measures_LY'[LY Quantity Sold]), 7),
+				    ("LY Customer Count", NAMEOF('Measures_LY'[LY Customer Count]), 8),
+				    ("LY Rebates", NAMEOF('Measures_LY'[LY Rebates]), 9),
+				
+				    ("LY Avg Cost", NAMEOF('Measures_LY'[LY Avg Cost]), 10)
+				}
+
+	annotation PBI_Id = 9d982db99a1e491eabb1fe0e7f63df56
+

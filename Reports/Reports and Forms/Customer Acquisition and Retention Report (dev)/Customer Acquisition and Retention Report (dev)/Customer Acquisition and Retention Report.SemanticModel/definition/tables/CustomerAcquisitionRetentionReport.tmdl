@@ -1,0 +1,202 @@
+table CustomerAcquisitionRetentionReport
+	lineageTag: 27cc1da7-5297-452d-abe0-b9219940bc71
+	sourceLineageTag: [master].[CustomerAcquisitionRetentionReport]
+
+	measure 'Retention Rate' = AVERAGE(CustomerAcquisitionRetentionReport[Retain])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bb7e5125-77d4-45ac-b0d3-ebb6e585fc2d
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column FirstPeriodYear
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: 307eb127-e4f0-4db8-bddb-4ebb950063a6
+		sourceLineageTag: FirstPeriodYear
+		summarizeBy: none
+		sourceColumn: FirstPeriodYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPeriod
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: 6d50a58f-cddf-485a-a6f5-d7e5ccae86c2
+		sourceLineageTag: FirstPeriod
+		summarizeBy: none
+		sourceColumn: FirstPeriod
+		sortByColumn: FirstPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 809b4ccb-c7db-4d7c-a741-71e704e45692
+		sourceLineageTag: FirstPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FirstPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstInvDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 84c996ea-e959-49b1-8189-950745d47af8
+		sourceLineageTag: FirstInvDate
+		summarizeBy: none
+		sourceColumn: FirstInvDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 92c9baa8-c8fb-4e08-9f00-212adbfceca4
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column NewCustomer
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f5d0f3a0-213a-42a2-8d38-829ef44d1c17
+		sourceLineageTag: NewCustomer
+		summarizeBy: sum
+		sourceColumn: NewCustomer
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5f5a9eab-1fec-4ba8-a887-fdb963084c76
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a760d1de-c411-4013-9fea-f2a6abc3d43e
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 246af99a-e5cc-440c-b268-748b38d47e31
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subsegment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9d545fc3-8bef-42f8-82fa-918491887c62
+		sourceLineageTag: Subsegment
+		summarizeBy: none
+		sourceColumn: Subsegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Industry
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d7f470d4-ac4a-4a73-8dda-9a0161001b3a
+		sourceLineageTag: Industry
+		summarizeBy: none
+		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d172ae79-639e-4f79-b576-63119db19eea
+		sourceLineageTag: Market
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column Types
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a5489637-1050-49d3-9a06-24f5519a45aa
+		sourceLineageTag: Types
+		summarizeBy: none
+		sourceColumn: Types
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bd4d726d-3cea-4ee8-86a2-7d43e9f3e6c0
+		sourceLineageTag: Group
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(41)
+		lineageTag: d0f02a5e-79fb-4611-8325-3146b99f5e24
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Retain
+		dataType: double
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2e6ab296-7781-45b3-87f9-29d72939cb83
+		sourceLineageTag: Retain
+		summarizeBy: sum
+		sourceColumn: Retain
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition CustomerAcquisitionRetentionReport = entity
+		mode: directLake
+		source
+			entityName: CustomerAcquisitionRetentionReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

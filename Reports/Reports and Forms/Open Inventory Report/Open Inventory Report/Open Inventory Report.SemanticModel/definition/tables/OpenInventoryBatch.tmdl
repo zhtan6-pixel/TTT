@@ -1,0 +1,157 @@
+table OpenInventoryBatch
+	lineageTag: 6cc6cfdb-e282-4e5e-863d-e3ef00b9d8fe
+	sourceLineageTag: [master].[OpenInventoryBatch]
+
+	measure 'Date as of' =
+			
+			CALCULATE(
+			    MAX(OpenInventoryBatch[DateAsOf]),
+			    REMOVEFILTERS(OpenInventoryBatch)
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: d281ed72-7d0d-449d-8740-31b744538760
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8d11e1de-3cef-4e2e-a81c-a19983fddc0f
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b0d62648-594b-4f78-9ab5-9881caf04e85
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f890f9e4-3787-4363-8ad6-f30e04243d41
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 87dc0a35-e136-4e5a-838c-3956fa93b93a
+		sourceLineageTag: BatchId
+		summarizeBy: none
+		sourceColumn: BatchId
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a6f83fc2-6da1-494e-844a-bd31a8b9c924
+		sourceLineageTag: OpenQty
+		summarizeBy: sum
+		sourceColumn: OpenQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column NotInvoicedQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8731d69c-bf1a-4731-a10d-5f742936ded4
+		sourceLineageTag: NotInvoicedQty
+		summarizeBy: sum
+		sourceColumn: NotInvoicedQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column RecvNotInvoicedQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2954707d-af6f-4042-b70e-92c272ac6205
+		sourceLineageTag: RecvNotInvoicedQty
+		summarizeBy: sum
+		sourceColumn: RecvNotInvoicedQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 89c66332-0a24-4b60-8e7b-be1e09b17ae6
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b9ba5a99-1089-4382-b47c-1a4343911307
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecvOrderNum
+		dataType: string
+		sourceProviderType: varchar(-1)
+		lineageTag: 0956e92b-ed7c-46ef-ad19-0fdf31760f99
+		sourceLineageTag: RecvOrderNum
+		summarizeBy: none
+		sourceColumn: RecvOrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAsOf
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: d2e02852-a23a-4fcd-a2eb-4f72c2a9318b
+		sourceLineageTag: DateAsOf
+		summarizeBy: none
+		sourceColumn: DateAsOf
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OpenInventoryBatch = entity
+		mode: directLake
+		source
+			entityName: OpenInventoryBatch
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

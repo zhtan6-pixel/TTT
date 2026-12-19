@@ -1,0 +1,180 @@
+table QuarterlyRejectDeliveryReport
+	lineageTag: 02afe558-ba88-4aa2-836e-6c02fb7e929a
+	sourceLineageTag: [master].[QuarterlyRejectDeliveryReport]
+
+	column FiscalQuarter
+		dataType: string
+		sourceProviderType: varchar(26)
+		lineageTag: fc3d2681-25f4-42c9-87ba-dd3baa7d3027
+		sourceLineageTag: FiscalQuarter
+		summarizeBy: none
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterDesc
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: 44523fb5-0691-416c-a95f-ce68ec504e51
+		sourceLineageTag: QuarterDesc
+		summarizeBy: none
+		sourceColumn: QuarterDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanySite
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1adca6d5-5bc9-4438-9425-dfe146881b8e
+		sourceLineageTag: CompanySite
+		summarizeBy: none
+		sourceColumn: CompanySite
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 71804a4c-1c30-4586-9f44-f6f87029ea33
+		sourceLineageTag: AccountNumber
+		summarizeBy: none
+		sourceColumn: AccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickerID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 16adfe4a-97d3-42db-88ce-eca7f444a0fa
+		sourceLineageTag: PickerID
+		summarizeBy: none
+		sourceColumn: PickerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3bf8de3b-8c8a-44cb-bbfd-e20a1835247e
+		sourceLineageTag: PickerName
+		summarizeBy: none
+		sourceColumn: PickerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DriverName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a12d3b82-3d5f-447f-9f46-48410148b203
+		sourceLineageTag: DriverName
+		summarizeBy: none
+		sourceColumn: DriverName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: e39da609-7ada-4f7a-b108-c7bb05ac608e
+		sourceLineageTag: DeliveryDate
+		summarizeBy: none
+		sourceColumn: DeliveryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column InvoiceNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 10bc971e-e296-4121-97d2-0af6cbdf7e17
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 202631ab-5123-4589-a967-50ba15c2084e
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7eda7669-25bc-4bd5-ba11-9e7ace95e5ab
+		sourceLineageTag: SKU
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 99bd88b7-2917-4e69-9d2f-b82033d937f5
+		sourceLineageTag: ItemDesc
+		summarizeBy: none
+		sourceColumn: ItemDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6a0602e4-c65a-4202-9b2a-e7813c3a4c49
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitOfMeasure
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 12de9716-122a-4cf7-b4cf-684e13e28bda
+		sourceLineageTag: UnitOfMeasure
+		summarizeBy: none
+		sourceColumn: UnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	column RejectQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e2d1de72-211f-4096-9729-161f2b015e3e
+		sourceLineageTag: RejectQuantity
+		summarizeBy: sum
+		sourceColumn: RejectQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemRejectReason
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 681c83c6-d15e-4cf7-8cf0-607ca83c6c93
+		sourceLineageTag: ItemRejectReason
+		summarizeBy: none
+		sourceColumn: ItemRejectReason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QuarterlyRejectDeliveryReport = entity
+		mode: directLake
+		source
+			entityName: QuarterlyRejectDeliveryReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

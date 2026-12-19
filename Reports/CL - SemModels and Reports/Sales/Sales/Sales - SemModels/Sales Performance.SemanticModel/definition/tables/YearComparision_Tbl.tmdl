@@ -1,0 +1,37 @@
+table YearComparision_Tbl
+	lineageTag: a5662c1b-653b-4bc8-a8c6-4da6911e27a1
+
+	column Comparision
+		lineageTag: 614b82d5-998a-4f40-a2c8-7973fbb0e1fd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Comparision]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Picked'
+		formatString: 0
+		lineageTag: 4f692b9e-cd96-4976-aa80-5acf325cc7c3
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Picked]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition YearComparision_Tbl = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Year Picked", INTEGER,
+				    "Comparision", STRING,
+				    {   
+				        { 0 , "None"},
+				        { 2025, "2024 vs 2025"},
+				        { 2026, "2025 vs 2026"}
+				    }
+				)
+				```
+
+	annotation PBI_Id = a6e3e3f8050046ba96b96feef1fdc00c
+

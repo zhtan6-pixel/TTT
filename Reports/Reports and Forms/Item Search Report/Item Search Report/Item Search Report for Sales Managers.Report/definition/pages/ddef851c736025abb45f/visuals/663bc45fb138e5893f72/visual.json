@@ -1,0 +1,843 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "663bc45fb138e5893f72",
+    "position": {
+        "x": 326.08223429014737,
+        "y": 91.85415050426687,
+        "z": 2000,
+        "height": 807.1683475562451,
+        "width": 331,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Columns": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportProducts"
+                                        }
+                                    },
+                                    "Property": "productinfo"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportProducts.productinfo",
+                            "nativeQueryRef": "productinfo",
+                            "active": true
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "CostGroup"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.CostGroup)",
+                            "nativeQueryRef": "Cost Group",
+                            "displayName": "Cost Group"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "CWProduct"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.CWProduct)",
+                            "nativeQueryRef": "CW Product",
+                            "displayName": "CW Product"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "Category"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.Category)",
+                            "nativeQueryRef": "Category",
+                            "displayName": "Category"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "Subcategory"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.Subcategory)",
+                            "nativeQueryRef": "Subcategory",
+                            "displayName": "Subcategory"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "BrandEnglishName"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.BrandEnglishName)",
+                            "nativeQueryRef": "Brand",
+                            "displayName": "Brand"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "BrandChineseName"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.BrandChineseName)",
+                            "nativeQueryRef": "Brand Chinese",
+                            "displayName": "Brand Chinese"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "MasterCaseUnit"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.MasterCaseUnit)",
+                            "nativeQueryRef": "Master Case Unit",
+                            "displayName": "Master Case Unit"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "ShelfLife"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "CountNonNull(ItemSearchReportProducts.ShelfLife)",
+                            "nativeQueryRef": "Shelf Life",
+                            "displayName": "Shelf Life"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "ProductionType"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.ProductionType)",
+                            "nativeQueryRef": "Production Type",
+                            "displayName": "Production Type"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "PickingSequence"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.PickingSequence)",
+                            "nativeQueryRef": "Picking Sequence",
+                            "displayName": "Picking Sequence"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "PurchaseTaxGroup"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.PurchaseTaxGroup)",
+                            "nativeQueryRef": "Purchase Tax",
+                            "displayName": "Purchase Tax"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "SalesTaxGroup"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.SalesTaxGroup)",
+                            "nativeQueryRef": "SalesTaxGroup",
+                            "displayName": "SalesTaxGroup"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "Pallet"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.Pallet)",
+                            "nativeQueryRef": "Pallet (TI X HI)",
+                            "displayName": "Pallet (TI X HI)"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "UnitDimensionWHD"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.UnitDimensionWHD)",
+                            "nativeQueryRef": "Unit Dimension (W x H x D)",
+                            "displayName": "Unit Dimension (W x H x D)"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportProducts"
+                                        }
+                                    },
+                                    "Property": "CaseDimension"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportProducts.CaseDimension",
+                            "nativeQueryRef": "Case Dimension (W x H x D)",
+                            "displayName": "Case Dimension (W x H x D)"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "NetWeight"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "CountNonNull(ItemSearchReportProducts.NetWeight)",
+                            "nativeQueryRef": "Net Weight",
+                            "displayName": "Net Weight"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "CUFT"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "CountNonNull(ItemSearchReportProducts.CUFT)",
+                            "nativeQueryRef": "CUFT",
+                            "displayName": "CUFT"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "Country"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.Country)",
+                            "nativeQueryRef": "Country",
+                            "displayName": "Country"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportProducts"
+                                        }
+                                    },
+                                    "Property": "PopulateCatalog"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportProducts.PopulateCatalog",
+                            "nativeQueryRef": "Populate Catalog",
+                            "displayName": "Populate Catalog"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "ProductUPC"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.ProductUPC)",
+                            "nativeQueryRef": "Product UPC",
+                            "displayName": "Product UPC"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "InnerUPC"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.InnerUPC)",
+                            "nativeQueryRef": "Inner UPC",
+                            "displayName": "Inner UPC"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "CaseUPC"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.CaseUPC)",
+                            "nativeQueryRef": "Case UPC",
+                            "displayName": "Case UPC"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "LCLArticleNumber"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.LCLArticleNumber)",
+                            "nativeQueryRef": "Loblaws",
+                            "displayName": "Loblaws"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "SobeysArticleNumber"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.SobeysArticleNumber)",
+                            "nativeQueryRef": "Sobeys",
+                            "displayName": "Sobeys"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "TNTItemNumber"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.TNTItemNumber)",
+                            "nativeQueryRef": "T&T",
+                            "displayName": "T&T"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "WalmartArticleNumber"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.WalmartArticleNumber)",
+                            "nativeQueryRef": "Walmart",
+                            "displayName": "Walmart"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "ItemSearchReportProducts"
+                                                }
+                                            },
+                                            "Property": "OverwaiteaItemNumber"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(ItemSearchReportProducts.OverwaiteaItemNumber)",
+                            "nativeQueryRef": "Overwaitea",
+                            "displayName": "Overwaitea"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "values": [
+                {
+                    "properties": {
+                        "valuesOnRow": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTotals": [
+                {
+                    "properties": {
+                        "columnSubtotals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "rowSubtotals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "694.9611881220156D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "scopeId": {
+                                    "Comparison": {
+                                        "ComparisonKind": 0,
+                                        "Left": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "ItemSearchReportProducts"
+                                                    }
+                                                },
+                                                "Property": "productname"
+                                            }
+                                        },
+                                        "Right": {
+                                            "Literal": {
+                                                "Value": "'PRODUCT NAME'"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "197.9917918285752D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "scopeId": {
+                                    "Comparison": {
+                                        "ComparisonKind": 0,
+                                        "Left": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "ItemSearchReportProducts"
+                                                    }
+                                                },
+                                                "Property": "productinfo"
+                                            }
+                                        },
+                                        "Right": {
+                                            "Literal": {
+                                                "Value": "'PRODUCT INFO'"
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "121.39098302184972D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Min(ItemSearchReportProducts.CostGroup)"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "202D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportProducts.HSCode"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "202D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportProducts.OverwaiteaItemNumber"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "202D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemSearchReportProducts.MasterCaseUnit"
+                    }
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "14D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 9,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "autoSizeColumnWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

@@ -1,0 +1,53 @@
+table Measures_General
+	lineageTag: 763ff651-143c-4171-8d70-1735708623d5
+
+	measure 'Quantity Sold' = SUM('SalesByItemBatchVendor'[Qty Sold])
+		formatString: #,0.00
+		lineageTag: 70e8e8aa-cc36-479e-a811-8533390fabb5
+
+	measure 'Gross Sales' = SUM('SalesByItemBatchVendor'[Gross Sales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 576116d0-5795-46a0-b8cf-be784550d4d1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Cost = SUM('SalesByItemBatchVendor'[Cost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 44cfe8ba-1393-41cb-b892-03576e12bd59
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' = [Gross Sales] - [Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0b4e3b3d-2bae-49f9-ab60-ec2960427a8e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin%' = DIVIDE( [Gross Profit], [Gross Sales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 04d0140a-5a20-4850-bbfc-f8b413c2bbee
+
+	measure DyTitle =
+			
+			VAR SelectedDims = CONCATENATEX(VALUES('prm_Dims'[Dims]), 'prm_Dims'[Dims], " & ")
+			VAR SelectedMetris = SELECTEDVALUE('Metrics_Tbl'[Metrics])
+			
+			RETURN
+			SelectedMetris & " Overview By " & SelectedDims
+		lineageTag: ba7a1d62-549f-4dcc-9afd-8aa54260f3ce
+
+	column Value
+		formatString: 0
+		lineageTag: a190cdc3-c72f-4e03-a6c9-63719e658ee5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = d8419cb8a20f493a950f6281e17e9172
+

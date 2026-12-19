@@ -1,0 +1,149 @@
+table InventoryTurnoverReportWeeklyOnOrdered
+	lineageTag: f6d94ba5-f7d6-4767-818d-9870ac54fdf2
+	sourceLineageTag: [master].[InventoryTurnoverReportWeeklyOnOrdered]
+
+	measure OnOrdered =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeeklyOnOrdered[OnOrdered_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeeklyOnOrdered[OnOrdered_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 4a7084f8-f9fe-4065-ba4a-3bd395926d06
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column Type
+		dataType: string
+		sourceProviderType: varchar(14)
+		lineageTag: edc58e73-45da-45bf-8152-5c80d2522e78
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4fd77b80-4a61-4218-82ca-1be4d77c9baf
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dc0b41ad-ec07-4880-b901-996f133db397
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9a99d2c8-d34c-415f-9f19-dc18f9678f0c
+		sourceLineageTag: OrderNum
+		summarizeBy: none
+		sourceColumn: OrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column GIT
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 14eaca15-e98d-4e82-830a-7dd6de9ed892
+		sourceLineageTag: GIT
+		summarizeBy: none
+		sourceColumn: GIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETA
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 08e28561-557b-40cf-83e8-2d47d9d04b58
+		sourceLineageTag: ETA
+		summarizeBy: none
+		sourceColumn: ETA
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d3d12c4e-86f4-4561-a0f9-26b0a3a993ea
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Delayed
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2eba6bea-eadd-4d3e-a5f0-092be5405ec8
+		sourceLineageTag: Delayed
+		summarizeBy: none
+		sourceColumn: Delayed
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column OnOrdered_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a9354aa0-8f9a-4433-8e03-0c24720fa763
+		sourceLineageTag: OnOrdered_pur
+		summarizeBy: sum
+		sourceColumn: OnOrdered_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrdered_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 376ac77f-7b5f-4e02-a6a5-26f3b4be8ccd
+		sourceLineageTag: OnOrdered_inv
+		summarizeBy: sum
+		sourceColumn: OnOrdered_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column KeyWeekly
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 279db925-a2ab-487e-96e4-769ac3baa3a5
+		sourceLineageTag: KeyWeekly
+		summarizeBy: none
+		sourceColumn: KeyWeekly
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryTurnoverReportWeeklyOnOrdered = entity
+		mode: directLake
+		source
+			entityName: InventoryTurnoverReportWeeklyOnOrdered
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

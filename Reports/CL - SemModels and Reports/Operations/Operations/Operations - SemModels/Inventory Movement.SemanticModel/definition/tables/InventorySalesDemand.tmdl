@@ -1,0 +1,76 @@
+table InventorySalesDemand
+	lineageTag: 9e3418aa-38c5-4a3e-b4e9-516c0cfdaab0
+	sourceLineageTag: [datamart].[InventorySalesDemand]
+
+	column Key
+		dataType: string
+		lineageTag: 47fde09b-c054-4606-885b-0c4a9ebe15e6
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: db8ec258-aa12-4058-8417-f366053dc0bc
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		lineageTag: b68d7ce5-2ab0-4237-9563-2d25d877d866
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 6640a02c-fcbf-48d5-b130-9047b02635f3
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 317d9bf0-ee83-48ce-881c-8e3362093d31
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		lineageTag: 871fda1c-1202-4af5-b082-81cda31d776b
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: double
+		lineageTag: 41591753-bee6-4bf4-a7b7-ba8777e1e63e
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition InventorySalesDemand = entity
+		mode: directLake
+		source
+			entityName: InventorySalesDemand
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

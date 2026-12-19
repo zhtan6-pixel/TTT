@@ -1,0 +1,447 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+    "name": "9397acb54ee041bf958e",
+    "position": {
+        "x": 33.359073359073356,
+        "y": 85.3992277992278,
+        "z": 0,
+        "height": 353.6061776061776,
+        "width": 926.0478764478764,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Banner"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Banner",
+                            "nativeQueryRef": "Banner",
+                            "active": true
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "TotalGrossSales"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.TotalGrossSales",
+                            "nativeQueryRef": "TotalGrossSales",
+                            "format": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Rebates"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Rebates",
+                            "nativeQueryRef": "Net Rebates",
+                            "format": "\\$#,0.00;-\\$#,0.00;\\$#,0.00"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "YearlySales_base"
+                                                }
+                                            },
+                                            "Property": "Rebates"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(YearlySales_base.Rebates)",
+                            "nativeQueryRef": "Rebates",
+                            "displayName": "Rebates"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "YearlySales_base"
+                                                }
+                                            },
+                                            "Property": "Add Rebates"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(YearlySales_base.Add Rebates)",
+                            "nativeQueryRef": "Add Rebates",
+                            "displayName": "Add Rebates"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Sales Deduction GL"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Sales Deduction GL",
+                            "nativeQueryRef": "Sales Deduction GL",
+                            "format": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "YearlySales_base"
+                                                }
+                                            },
+                                            "Property": "Sales Misc"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(YearlySales_base.Sales Misc)",
+                            "nativeQueryRef": "Sales Misc",
+                            "displayName": "Sales Misc"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "YearlySales_base"
+                                                }
+                                            },
+                                            "Property": "Sales Disc"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(YearlySales_base.Sales Disc)",
+                            "nativeQueryRef": "Sales Disc",
+                            "displayName": "Sales Disc"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "YearlySales_base"
+                                                }
+                                            },
+                                            "Property": "Deal Sheet"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(YearlySales_base.Deal Sheet)",
+                            "nativeQueryRef": "Deal Sheet",
+                            "displayName": "Deal Sheet"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Sales"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Sales",
+                            "nativeQueryRef": "Net Sales",
+                            "format": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Cost"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Cost",
+                            "nativeQueryRef": "Net Cost",
+                            "format": "\\$#,0.00;(\\$#,0.00);\\$#,0.00"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Net Profit"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Net Profit",
+                            "nativeQueryRef": "Net Profit"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Margin%"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Margin%",
+                            "nativeQueryRef": "Margin%",
+                            "format": "0.00 %;-0.00 %;0.00 %"
+                        }
+                    ]
+                }
+            }
+        },
+        "expansionStates": [
+            {
+                "roles": [
+                    "Rows"
+                ],
+                "levels": [
+                    {
+                        "queryRefs": [
+                            "YearlySales_base.Banner"
+                        ],
+                        "isCollapsed": true,
+                        "identityKeys": [
+                            {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Banner"
+                                }
+                            }
+                        ],
+                        "isPinned": true
+                    }
+                ],
+                "root": {
+                    "children": [
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'NOFRILLS'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        },
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'RCSS'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        },
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'RCWC'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        }
+                    ]
+                }
+            }
+        ],
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Net Profit by Banner - Before A&P Support Allocation'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "c27abecfbe427c3c0d6e",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Banner"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "e51e53a3552204bc70d8",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "TotalGrossSales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "9e7281a140357257df80",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Rebates"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "de4d5ba646aa6754770f",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Sales Deduction GL"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "9af5400dca891c21f648",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Sales"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "91618569f35050dbbba7",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Cost"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "587d234b1fd08f0c5b4a",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Net Profit"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "ee1392135c922f99f55a",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Margin%"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

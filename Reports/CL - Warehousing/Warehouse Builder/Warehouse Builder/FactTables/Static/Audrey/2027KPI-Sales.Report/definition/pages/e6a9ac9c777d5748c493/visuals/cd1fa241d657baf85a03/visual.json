@@ -1,0 +1,64 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "cd1fa241d657baf85a03",
+    "position": {
+        "x": 1590.8522727272725,
+        "y": 53.69318181818181,
+        "z": 8000,
+        "height": 92.04545454545453,
+        "width": 216.30681818181816,
+        "tabOrder": 8000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpidimsalesperson"
+                                        }
+                                    },
+                                    "Property": "salesmanager"
+                                }
+                            },
+                            "queryRef": "kpidimsalesperson.salesmanager",
+                            "nativeQueryRef": "salesmanager",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "salesmanager",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

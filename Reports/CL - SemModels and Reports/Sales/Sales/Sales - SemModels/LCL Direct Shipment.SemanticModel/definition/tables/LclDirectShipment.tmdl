@@ -1,0 +1,307 @@
+table LclDirectShipment
+	lineageTag: cff77c41-a22b-4f7c-9c0c-5e0324fdf0b3
+	sourceLineageTag: [datamart].[LclDirectShipment]
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 05997ae0-ab27-4c55-a7ff-99d36da142d4
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 23767a2e-0f20-491e-99b1-515fd7186748
+		sourceLineageTag: PO Num
+		summarizeBy: none
+		sourceColumn: PO Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Status'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 62757d23-7cc0-42a7-8155-b78e2c424d35
+		sourceLineageTag: PO Status
+		summarizeBy: none
+		sourceColumn: PO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SO Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8fab5e6c-d601-4cce-9c7a-018e6bc4489f
+		sourceLineageTag: SO Num
+		summarizeBy: none
+		sourceColumn: SO Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SO Status'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7c476164-afbc-4c79-b51e-48e2a619e2e9
+		sourceLineageTag: SO Status
+		summarizeBy: none
+		sourceColumn: SO Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Reference'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4bba1098-ba7a-4157-95c5-02f0afe81ac6
+		sourceLineageTag: Customer Reference
+		summarizeBy: none
+		sourceColumn: Customer Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bf742577-6dc4-4aa8-b1fb-62a860851b7a
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Article
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dc1e215e-9cbb-4a4e-bad0-a07a8793e4e8
+		sourceLineageTag: Article
+		summarizeBy: none
+		sourceColumn: Article
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c04791f0-6319-41ff-9e3f-983b3679f4bc
+		sourceLineageTag: Item Name
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Quantity'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 007e8a8c-4220-4df8-9e3b-eef9b1991e66
+		sourceLineageTag: PO Quantity
+		summarizeBy: sum
+		sourceColumn: PO Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO Amount'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 34b6f65c-3d01-4563-b8f4-32a88b11d5c7
+		sourceLineageTag: PO Amount
+		summarizeBy: sum
+		sourceColumn: PO Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 387d867d-c3f5-43b4-b1a3-51509e14a4fa
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price List'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2968573b-c635-4f51-ac70-78022e3270f6
+		sourceLineageTag: Unit Price List
+		summarizeBy: sum
+		sourceColumn: Unit Price List
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SO Quantity'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9c896f5e-f49c-4de0-9b0f-47d3c1f1a394
+		sourceLineageTag: SO Quantity
+		summarizeBy: sum
+		sourceColumn: SO Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SO Amount'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 16b6515a-447e-4e2e-af88-59d10f776c1a
+		sourceLineageTag: SO Amount
+		summarizeBy: sum
+		sourceColumn: SO Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'GIT Satus'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b7f9ff54-3039-4fcc-9095-79abe20ee129
+		sourceLineageTag: GIT Satus
+		summarizeBy: none
+		sourceColumn: GIT Satus
+
+		annotation SummarizationSetBy = Automatic
+
+	column GIT
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b70189b4-5a73-49f4-b2d7-85e733406076
+		sourceLineageTag: GIT
+		summarizeBy: none
+		sourceColumn: GIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voyage
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 316d08c2-cea1-4d86-919d-95388542e893
+		sourceLineageTag: Voyage
+		summarizeBy: none
+		sourceColumn: Voyage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Voyage satus'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 44c5e332-c1b2-4779-8679-279898751bc5
+		sourceLineageTag: Voyage satus
+		summarizeBy: none
+		sourceColumn: Voyage satus
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Container'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 36ccac68-0422-4cd5-8bce-ae0b145a6827
+		sourceLineageTag: Ship Container
+		summarizeBy: none
+		sourceColumn: Ship Container
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GIT Quantity'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 248ac38a-bb89-4495-9e07-f81a18d7a986
+		sourceLineageTag: GIT Quantity
+		summarizeBy: sum
+		sourceColumn: GIT Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO Created  Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 7179fc8a-5108-4463-afea-5c49e4770b90
+		sourceLineageTag: PO Created  Date
+		summarizeBy: none
+		sourceColumn: PO Created  Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'On Board Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 6b7fb1b5-8bac-421a-b4fe-991e02889dff
+		sourceLineageTag: On Board Date
+		summarizeBy: none
+		sourceColumn: On Board Date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'ETA Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 09dcfc4e-ff8a-4557-8257-3db29acf8fe5
+		sourceLineageTag: ETA Date
+		summarizeBy: none
+		sourceColumn: ETA Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'GIT - ETA Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: afab773a-d609-498a-9530-030c1e0302f4
+		sourceLineageTag: GIT - ETA Date
+		summarizeBy: none
+		sourceColumn: GIT - ETA Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition LclDirectShipment = entity
+		mode: directLake
+		source
+			entityName: LclDirectShipment
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

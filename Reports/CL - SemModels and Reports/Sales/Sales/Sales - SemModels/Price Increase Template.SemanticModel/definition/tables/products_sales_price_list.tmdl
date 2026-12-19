@@ -1,0 +1,135 @@
+table products_sales_price_list
+	lineageTag: 45acf042-f1a9-4be1-86db-6e7014d17013
+	sourceLineageTag: [master].[products_sales_price_list]
+
+	column accountcode
+		dataType: string
+		lineageTag: 1bc7e7e1-44eb-4223-b3dc-6888f3aefdc4
+		sourceLineageTag: accountcode
+		summarizeBy: none
+		sourceColumn: accountcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column accountrelation
+		dataType: string
+		lineageTag: 3ddf856a-e602-4f2c-839b-83d652a1c7ab
+		sourceLineageTag: accountrelation
+		summarizeBy: none
+		sourceColumn: accountrelation
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemcode
+		dataType: string
+		lineageTag: 37a968db-1ed1-4080-bc21-5bf397eaee6f
+		sourceLineageTag: itemcode
+		summarizeBy: none
+		sourceColumn: itemcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemrelation
+		dataType: string
+		lineageTag: 8a8f3980-732e-459e-a3c3-23e8593cdce2
+		sourceLineageTag: itemrelation
+		summarizeBy: none
+		sourceColumn: itemrelation
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 2714e835-39a0-4b5f-8107-82d11e39f87d
+		sourceLineageTag: amount
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column currency
+		dataType: string
+		lineageTag: 2c58c63b-53b4-481f-ad6c-acb1c99ae032
+		sourceLineageTag: currency
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column unitid
+		dataType: string
+		lineageTag: d120f221-e1bf-4134-9692-0b1b7270c44c
+		sourceLineageTag: unitid
+		summarizeBy: none
+		sourceColumn: unitid
+
+		annotation SummarizationSetBy = Automatic
+
+	column fromdate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0751dfe7-d4d5-458f-b5eb-b9d912c39c2d
+		sourceLineageTag: fromdate
+		summarizeBy: none
+		sourceColumn: fromdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column todate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9a38bbcc-2ffd-48d5-8d31-b95c036e0937
+		sourceLineageTag: todate
+		summarizeBy: none
+		sourceColumn: todate
+
+		annotation SummarizationSetBy = Automatic
+
+	column site
+		dataType: string
+		lineageTag: 62769fa2-6618-4268-8e81-1d18a8ada430
+		sourceLineageTag: site
+		summarizeBy: none
+		sourceColumn: site
+
+		annotation SummarizationSetBy = Automatic
+
+	column recid
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ec11eb9-829a-43e0-acc2-50b6b218cf02
+		sourceLineageTag: recid
+		summarizeBy: sum
+		sourceColumn: recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4647c70e-a79f-46bc-ae36-9cd0823893e9
+		sourceLineageTag: modifiedon
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column findnext
+		dataType: int64
+		formatString: 0
+		lineageTag: 2350ec9a-4193-4ac6-aa49-a8bd02d3af65
+		sourceLineageTag: findnext
+		summarizeBy: sum
+		sourceColumn: findnext
+
+		annotation SummarizationSetBy = Automatic
+
+	partition products_sales_price_list = entity
+		mode: directLake
+		source
+			entityName: products_sales_price_list
+			schemaName: master
+			expressionSource: 'DirectLake - LH_CSF_D365_Insights'
+

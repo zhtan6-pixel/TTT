@@ -1,0 +1,202 @@
+table ItemSearchReportOnOrderTrans
+	lineageTag: 48451479-38b3-49bd-bd96-d45d0ed6f774
+	sourceLineageTag: [master].[ItemSearchReportOnOrderTrans]
+
+	measure UnitTrans =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(ItemSearchReportOnOrderTrans[Unit_inv]),
+			    "Purchase Unit", MAX(ItemSearchReportOnOrderTrans[Unit_pur])
+			)
+		lineageTag: e0e8e642-2c06-4bbc-9238-4cb15c6c12e6
+
+		changedProperty = Name
+
+	measure QtyTrans =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(ItemSearchReportOnOrderTrans[Qty_inv]),
+			    "Purchase Unit", SUM(ItemSearchReportOnOrderTrans[Qty_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 10d0ed30-88eb-473a-9a43-2bec36f78732
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7dd676ce-8fb9-4c31-9ef3-f596df17a100
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b680d2ea-732e-4dfb-94f8-30747fa5607d
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7a27c2b6-3159-4f76-a085-fa934f30f1d9
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 70189011-9c01-4e2e-8a16-5ce2aad1dd48
+		sourceLineageTag: TransType
+		summarizeBy: none
+		sourceColumn: TransType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransRefId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: afa67603-075d-4c47-a332-579b3c6ab7d4
+		sourceLineageTag: TransRefId
+		summarizeBy: none
+		sourceColumn: TransRefId
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab4f3cb6-f422-41fa-a0c1-7f1f26c9c09a
+		sourceLineageTag: BatchId
+		summarizeBy: none
+		sourceColumn: BatchId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fa73ac9e-3029-473a-add7-24b9fa898c16
+		sourceLineageTag: LotId
+		summarizeBy: none
+		sourceColumn: LotId
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b754ae1b-b44d-4af2-9d29-ecf78dedbaac
+		sourceLineageTag: DocStatus
+		summarizeBy: none
+		sourceColumn: DocStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a899dafb-4b20-4257-bdb2-63ac7dee7b40
+		sourceLineageTag: Qty_inv
+		summarizeBy: sum
+		sourceColumn: Qty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_inv
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 02fe9ec7-7784-4032-b027-3dea3af4f4bc
+		sourceLineageTag: Unit_inv
+		summarizeBy: none
+		sourceColumn: Unit_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dafd9d60-7d63-4887-95cc-7a4354b8b3f5
+		sourceLineageTag: Qty_pur
+		summarizeBy: sum
+		sourceColumn: Qty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_pur
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4141c903-cace-455d-9d32-424ee662a2ce
+		sourceLineageTag: Unit_pur
+		summarizeBy: none
+		sourceColumn: Unit_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 073224a6-a14c-4265-bd99-4b18a3adeb40
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column CreatedBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9ee44b1f-a812-421a-817c-c89dfb8cbc96
+		sourceLineageTag: CreatedBy
+		summarizeBy: none
+		sourceColumn: CreatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateExpected
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 9fdfea46-18a8-4858-89bd-4b266263721a
+		sourceLineageTag: DateExpected
+		summarizeBy: none
+		sourceColumn: DateExpected
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition ItemSearchReportOnOrderTrans = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportOnOrderTrans
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,502 @@
+table PurchaseOrderDetails
+	lineageTag: e3b1d52c-c784-44cd-8a13-ddc58ef6cfa9
+	sourceLineageTag: [datamart].[PurchaseOrderDetails]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 5d7bff5d-7dc7-4672-903f-16046e82fb95
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Est Arrival Date'
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 86f8dddb-928a-4c46-adbb-98f4e7b3eed7
+		sourceLineageTag: Est Arrival Date
+		summarizeBy: none
+		sourceColumn: Est Arrival Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Number'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0e8f4a69-e991-4f3d-aec5-e781e47cce01
+		sourceLineageTag: PO Number
+		summarizeBy: none
+		sourceColumn: PO Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purch Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b1c85e46-8208-4786-ac5c-0a8ca6c75516
+		sourceLineageTag: Purch Type
+		summarizeBy: none
+		sourceColumn: Purch Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Purch Status'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6f5d4e55-cfdf-4e58-aa75-8fc2e3b5b7aa
+		sourceLineageTag: Purch Status
+		summarizeBy: none
+		sourceColumn: Purch Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Doc Status'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c61b2dff-adc5-4ff2-bca0-570594b5df41
+		sourceLineageTag: Doc Status
+		summarizeBy: none
+		sourceColumn: Doc Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 06f8dbda-1091-4918-8784-7976681eb0ac
+		sourceLineageTag: Vendor
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fd718ec3-b91b-4da0-ba46-5c2c6ffc9437
+		sourceLineageTag: Vendor Name
+		summarizeBy: none
+		sourceColumn: Vendor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b93f03fe-3f1a-4812-98e0-f0e0de2277e2
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty OnPO'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a430003b-cd50-4f42-962a-983ca1bdedc3
+		sourceLineageTag: Qty OnPO
+		summarizeBy: sum
+		sourceColumn: Qty OnPO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PO Amount'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 34589b08-207b-4d30-a0bf-e949b41ac6c4
+		sourceLineageTag: PO Amount
+		summarizeBy: sum
+		sourceColumn: PO Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 206fa3e2-8ba2-43fc-8bac-7b1e7ffe921a
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: 0e96422d-ac5e-4b9e-a930-f2645c590573
+		sourceLineageTag: Exchange Rate
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UOM
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 57e24949-dcda-430b-ba9d-12359e24260c
+		sourceLineageTag: UOM
+		summarizeBy: none
+		sourceColumn: UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6e36f9dd-30a5-43bd-b724-e4c8da044cf3
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sage Item'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 82105a98-9b43-4959-ad0d-125e9f8943f3
+		sourceLineageTag: Sage Item
+		summarizeBy: none
+		sourceColumn: Sage Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 757247e9-92b6-497a-a6b6-3414b9aba6d2
+		sourceLineageTag: Item Name
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c8266490-c0b5-4af3-b979-d6d239721c7b
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3dc8df12-c1df-4fa1-8a05-bc3fea32b251
+		sourceLineageTag: Sub-Category
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0bc728e9-867f-4ae5-878d-67785853966e
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Group'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b91cfe23-b955-4cfb-abf6-3f0d12599dec
+		sourceLineageTag: Item Group
+		summarizeBy: none
+		sourceColumn: Item Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d40fb71e-6273-461b-89ee-95258858a180
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storage Cond'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c88f51d8-398d-4627-b75f-7ad959a4e415
+		sourceLineageTag: Storage Cond
+		summarizeBy: none
+		sourceColumn: Storage Cond
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orig Country'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2dbb0147-81d5-4979-91d4-275d73c326c4
+		sourceLineageTag: Orig Country
+		summarizeBy: none
+		sourceColumn: Orig Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column IOR
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 64a26abc-248a-404e-8115-1dbc5558a629
+		sourceLineageTag: IOR
+		summarizeBy: none
+		sourceColumn: IOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Largest UOM'
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: c9d166a8-64c3-469e-ade8-3c5397990c96
+		sourceLineageTag: Largest UOM
+		summarizeBy: none
+		sourceColumn: Largest UOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Factor
+		dataType: double
+		sourceProviderType: decimal(38, 16)
+		lineageTag: 6fbcd5af-9aae-43e4-bab1-d26c20b215ac
+		sourceLineageTag: Factor
+		summarizeBy: sum
+		sourceColumn: Factor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Weight'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: 5e0cf2fb-d538-4866-8bc5-0c54a75f4231
+		sourceLineageTag: Net Weight
+		summarizeBy: sum
+		sourceColumn: Net Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unit Volume'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: bb54e27a-5eda-40a4-8131-5501565ac8d0
+		sourceLineageTag: Unit Volume
+		summarizeBy: sum
+		sourceColumn: Unit Volume
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TixHi
+		dataType: string
+		sourceProviderType: varchar(5)
+		lineageTag: 118a9dc0-0d1c-4f9b-9d22-c30fc48e81b4
+		sourceLineageTag: TixHi
+		summarizeBy: none
+		sourceColumn: TixHi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HS Code'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b2d9199d-3b70-4c1a-86d0-abf77cf6e52e
+		sourceLineageTag: HS Code
+		summarizeBy: none
+		sourceColumn: HS Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CBSA Certificate'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5d598ac9-d245-4d5d-959c-5058557cf54f
+		sourceLineageTag: CBSA Certificate
+		summarizeBy: none
+		sourceColumn: CBSA Certificate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CBSA Ingredient List'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 08dc8ba5-199d-4040-ba8a-048759b85e91
+		sourceLineageTag: CBSA Ingredient List
+		summarizeBy: none
+		sourceColumn: CBSA Ingredient List
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CBSA Product Label'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2b1033be-c224-4395-b325-621da698582a
+		sourceLineageTag: CBSA Product Label
+		summarizeBy: none
+		sourceColumn: CBSA Product Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fish Commodity'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 55f2bf0b-f520-470a-9ce4-c1268c325726
+		sourceLineageTag: Fish Commodity
+		summarizeBy: none
+		sourceColumn: Fish Commodity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fish Inspection Rate'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: 1c2a3d9b-3925-405d-9435-4cd8171d116c
+		sourceLineageTag: Fish Inspection Rate
+		summarizeBy: sum
+		sourceColumn: Fish Inspection Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Duty
+		dataType: double
+		sourceProviderType: decimal(23, 7)
+		lineageTag: bc96a53e-0ac8-4a83-9837-4ce990417aee
+		sourceLineageTag: Duty
+		summarizeBy: sum
+		sourceColumn: Duty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SFCR Category'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 66103e8e-dbcc-4c6d-b5f3-f8b9e15a7719
+		sourceLineageTag: SFCR Category
+		summarizeBy: none
+		sourceColumn: SFCR Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SFCR License'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 863ccd14-b129-49ee-b091-c2da16d60995
+		sourceLineageTag: SFCR License
+		summarizeBy: none
+		sourceColumn: SFCR License
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Special Handling'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 128ca390-cb6c-44d7-9972-c36aded95dbc
+		sourceLineageTag: Special Handling
+		summarizeBy: none
+		sourceColumn: Special Handling
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PO Amount (CAD)'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d26bb580-0924-4fd9-ab43-fdf9ba122667
+		sourceLineageTag: PO Amount (CAD)
+		summarizeBy: sum
+		sourceColumn: PO Amount (CAD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Duty$ Per Case'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f1715246-775d-4935-942f-4d672b219b69
+		sourceLineageTag: Duty$ Per Case
+		summarizeBy: sum
+		sourceColumn: Duty$ Per Case
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Duty$ By Item (CAD)'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c6128d0d-78d6-42fe-b722-67f9b9f317a0
+		sourceLineageTag: Duty$ By Item (CAD)
+		summarizeBy: sum
+		sourceColumn: Duty$ By Item (CAD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Converted Insp Rate per CS'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4d08ff32-5249-452d-9f15-59ee124c7d8b
+		sourceLineageTag: Converted Insp Rate per CS
+		summarizeBy: sum
+		sourceColumn: Converted Insp Rate per CS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Subtotal Insp Fee $ By Item (CAD)'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 711913bd-6c12-47ed-b789-b5ca8a3ca69b
+		sourceLineageTag: Subtotal Insp Fee $ By Item (CAD)
+		summarizeBy: sum
+		sourceColumn: Subtotal Insp Fee $ By Item (CAD)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fish CS Net Weight'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: 9d49d81e-d05d-4cd8-aaaf-d98bbaccfa12
+		sourceLineageTag: Fish CS Net Weight
+		summarizeBy: sum
+		sourceColumn: Fish CS Net Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PurchaseOrderDetails = entity
+		mode: directLake
+		source
+			entityName: PurchaseOrderDetails
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

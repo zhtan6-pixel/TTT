@@ -1,0 +1,207 @@
+table InventoryExpiringBatches
+	lineageTag: 8a50bf87-a972-4dc3-97f3-2f6f43e8ff4b
+	sourceLineageTag: [master].[InventoryExpiringBatches]
+
+	measure QtyBatch =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryExpiringBatches[Qty_inv]),
+			    "Purchase Unit", SUM(InventoryExpiringBatches[Qty_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 555ec407-a413-4d29-82d4-9cb9eebffdc9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure UnitBatch =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(InventoryExpiringBatches[InvUnit]),
+			    "Purchase Unit", MAX(InventoryExpiringBatches[PurUnit])
+			)
+		lineageTag: 58053b5a-fb16-4509-9239-164914751dc0
+
+		changedProperty = Name
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 35733d72-7a3c-46f9-9648-c4348e30e5e5
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 305ee26e-2275-4c8d-8e75-8becbb6ff45d
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8e1ed417-23a3-4070-9f5e-8cd729b469c8
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 192ddd75-b44e-4174-9323-ab4ae83b7c3f
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 99c4fbe2-44a7-4f67-8e95-e90dbac7db40
+		sourceLineageTag: Planner
+		summarizeBy: none
+		sourceColumn: Planner
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3c4f47bf-334d-4748-904f-ab5a7b77b1f5
+		sourceLineageTag: BatchNum
+		summarizeBy: none
+		sourceColumn: BatchNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinCost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a1fb23ca-04cc-428c-a434-72d064b53bbd
+		sourceLineageTag: FinCost
+		summarizeBy: sum
+		sourceColumn: FinCost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c72adb92-b7b2-4a15-b2e3-940815eb0e12
+		sourceLineageTag: Qty_inv
+		summarizeBy: sum
+		sourceColumn: Qty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7699ee59-ddcb-4176-9cc5-dcc5f559a2d5
+		sourceLineageTag: Qty_pur
+		summarizeBy: sum
+		sourceColumn: Qty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BestBeforeDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 6e7243a4-01e4-421e-a254-e698ad51b397
+		sourceLineageTag: BestBeforeDate
+		summarizeBy: none
+		sourceColumn: BestBeforeDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 48c56b19-192d-4376-8dd2-b3d01acf3f78
+		sourceLineageTag: ExpiryDate
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column DaysToExpire
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fe7e5349-1215-40f3-afa2-75c2cbfad64f
+		sourceLineageTag: DaysToExpire
+		summarizeBy: sum
+		sourceColumn: DaysToExpire
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthsToExpire
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d24a6770-94fa-4880-93f0-2c9076580b2c
+		sourceLineageTag: MonthsToExpire
+		summarizeBy: sum
+		sourceColumn: MonthsToExpire
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 73cf8535-e00c-4950-89c7-ba3de6196414
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 89f5fa79-01b8-4538-a10f-a07a659edf7f
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryExpiringBatches = entity
+		mode: directLake
+		source
+			entityName: InventoryExpiringBatches
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

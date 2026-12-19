@@ -1,0 +1,26 @@
+table Types
+	lineageTag: 803e7dcc-70e0-45ac-a48a-e8fc0c8ab3e0
+
+	column Type
+		lineageTag: e31a068e-9464-47b9-8bc5-121e46205ce9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Types = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Type", STRING,
+				    {
+				        { "Food Service"},
+				        { "Grocery"},
+				        { "Seafood"}
+				    }
+				)
+
+	annotation PBI_Id = 5f13253ac0c447ad95bded314d2607b6
+

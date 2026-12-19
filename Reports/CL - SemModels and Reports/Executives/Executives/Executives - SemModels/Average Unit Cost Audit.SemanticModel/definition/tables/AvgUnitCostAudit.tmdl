@@ -1,0 +1,108 @@
+table AvgUnitCostAudit
+	lineageTag: dc6c450b-6076-4b30-94e8-cdf73faea7fe
+	sourceLineageTag: [datamart].[AvgUnitCostAudit]
+
+	column UpdatedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: f58835a6-8e74-4a54-8b2f-4217f2008b65
+		sourceLineageTag: UpdatedOn
+		summarizeBy: none
+		sourceColumn: UpdatedOn
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 1bb25ccb-39cb-43ed-a324-d7ee1986e6e5
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 59db9434-6f1b-42db-b889-16739f9fd033
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PrevMonthEnd Record'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: b9e139e2-4dbf-450a-86be-59111e2ce398
+		sourceLineageTag: PrevMonthEnd Record
+		summarizeBy: sum
+		sourceColumn: PrevMonthEnd Record
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ItemInfo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c9f3ef80-28a1-4153-bc77-fba75fed6da6
+		sourceLineageTag: ItemInfo
+		summarizeBy: none
+		sourceColumn: ItemInfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AsOfDate Record'
+		dataType: double
+		sourceProviderType: decimal(19, 3)
+		lineageTag: bd46c37e-931d-478b-9df3-41eab26efa83
+		sourceLineageTag: AsOfDate Record
+		summarizeBy: sum
+		sourceColumn: AsOfDate Record
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'LastestInvoice Record'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c4f0ded2-9b13-4522-8ca6-9583326f42fa
+		sourceLineageTag: LastestInvoice Record
+		summarizeBy: sum
+		sourceColumn: LastestInvoice Record
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Reference
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2bab0ac0-c453-4325-ba9a-c0da73767a77
+		sourceLineageTag: Reference
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AvgUnitCostAudit = entity
+		mode: directLake
+		source
+			entityName: AvgUnitCostAudit
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

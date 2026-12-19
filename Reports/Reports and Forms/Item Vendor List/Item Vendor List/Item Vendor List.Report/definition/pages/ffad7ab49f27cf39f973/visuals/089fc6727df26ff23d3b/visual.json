@@ -1,0 +1,114 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "089fc6727df26ff23d3b",
+    "position": {
+        "x": 425.01163692785104,
+        "y": 0,
+        "z": 2,
+        "height": 63.55314197051978,
+        "width": 325.70985259891387,
+        "tabOrder": 2
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportVendors"
+                                        }
+                                    },
+                                    "Property": "VendorCode"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportVendors.VendorCode",
+                            "nativeQueryRef": "VendorCode",
+                            "active": true
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportVendors"
+                                        }
+                                    },
+                                    "Property": "VendorName"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportVendors.VendorName",
+                            "nativeQueryRef": "VendorName",
+                            "active": false
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "selfFilterEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "75fe2375290135758e67",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemSearchReportVendors"
+                            }
+                        },
+                        "Property": "VendorCode"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "21adde4034ae373a1eac",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemSearchReportVendors"
+                            }
+                        },
+                        "Property": "VendorName"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

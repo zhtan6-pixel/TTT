@@ -1,0 +1,111 @@
+table POVoyageCostInvoiceReportVoyageCost
+	lineageTag: fc6c86b1-173d-4879-b6e4-02fb1c794082
+	sourceLineageTag: [master].[POVoyageCostInvoiceReportVoyageCost]
+
+	column OrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 021f0eb6-005c-4712-b8af-eb04528fba5d
+		sourceLineageTag: OrderNum
+		summarizeBy: none
+		sourceColumn: OrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e8c28dad-b4ed-4cf9-aae3-e9e22f4a8396
+		sourceLineageTag: CostType
+		summarizeBy: none
+		sourceColumn: CostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 634186d1-498d-4290-b16a-0945d9711126
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estimate
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b5e8717f-5403-410d-b158-4d1597de82b1
+		sourceLineageTag: Estimate
+		summarizeBy: sum
+		sourceColumn: Estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Actual
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 859f14be-0b77-4d4e-a1fd-4a539e753002
+		sourceLineageTag: Actual
+		summarizeBy: sum
+		sourceColumn: Actual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstimateCAD
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5c11ae2e-64b6-4d0c-99c9-abda94bdecf5
+		sourceLineageTag: EstimateCAD
+		summarizeBy: sum
+		sourceColumn: EstimateCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualCAD
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2d81081a-a0e6-4e7c-833c-16d822b51d8c
+		sourceLineageTag: ActualCAD
+		summarizeBy: sum
+		sourceColumn: ActualCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b178dc95-a913-4fd8-a442-4f791772e527
+		sourceLineageTag: Invoice
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 171a98c3-f4d3-4758-b225-b97fbdb638dd
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	partition POVoyageCostInvoiceReportVoyageCost = entity
+		mode: directLake
+		source
+			entityName: POVoyageCostInvoiceReportVoyageCost
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

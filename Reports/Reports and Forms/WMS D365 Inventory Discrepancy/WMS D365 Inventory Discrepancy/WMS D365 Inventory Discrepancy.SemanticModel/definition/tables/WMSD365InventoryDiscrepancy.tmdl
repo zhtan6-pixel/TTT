@@ -1,0 +1,335 @@
+table WMSD365InventoryDiscrepancy
+	lineageTag: 7544247e-2b89-4d80-a05d-e4ee80bd31b4
+	sourceLineageTag: [master].[WMSD365InventoryDiscrepancy]
+
+	measure WMSQty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(WMSD365InventoryDiscrepancy[WMSQtyInvUnit]),
+			    "Purchase Unit", SUM(WMSD365InventoryDiscrepancy[WMSQtyPurUnit])
+			)
+		formatString: #,0
+		lineageTag: bc1ce986-e87a-42fa-b856-e2314c2f0356
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure D365Qty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(WMSD365InventoryDiscrepancy[D365QtyInvUnit]),
+			    "Purchase Unit", SUM(WMSD365InventoryDiscrepancy[D365QtyPurUnit])
+			)
+		formatString: #,0
+		lineageTag: 704b1185-cdbe-4bd0-bf01-6905a376ba77
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Unit =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(WMSD365InventoryDiscrepancy[InvUnit]),
+			    "Purchase Unit", MAX(WMSD365InventoryDiscrepancy[PurUnit])
+			)
+		lineageTag: 859fd620-a15c-4474-aa1b-65e4da088d43
+
+		changedProperty = Name
+
+	measure DiffQty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(WMSD365InventoryDiscrepancy[DiffQtyInvUnit]),
+			    "Purchase Unit", SUM(WMSD365InventoryDiscrepancy[DiffQtyPurUnit])
+			)
+		formatString: #,0
+		lineageTag: 154d34ca-ff4a-4a7f-92e9-ff4081715f32
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column DataSource
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: c092a427-3ae1-48c8-9d55-51d8a5b9a962
+		sourceLineageTag: DataSource
+		summarizeBy: none
+		sourceColumn: DataSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ebadcb6b-c324-430a-aa62-98843bf7d18c
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1cfda023-f69e-4e4a-b4e5-01d20d86fb3f
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3337e081-c53b-4db1-827d-35f5da2f409d
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c7e0954f-6716-4f9f-8b3c-0f26e889d7f6
+		sourceLineageTag: BatchNumber
+		summarizeBy: none
+		sourceColumn: BatchNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WMSExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 8630bbb6-2730-4bd8-9cee-39d261bdebea
+		sourceLineageTag: WMSExpiryDate
+		summarizeBy: none
+		sourceColumn: WMSExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column WMSQtyInvUnit
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: be33798e-a253-4718-a7ba-ad155f20bea0
+		sourceLineageTag: WMSQtyInvUnit
+		summarizeBy: sum
+		sourceColumn: WMSQtyInvUnit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4bac765f-dce5-43c9-969e-d27c4da7e2d6
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column D365ExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: bf924ecc-8b4f-4dc4-ae3d-8aa2a299ec7a
+		sourceLineageTag: D365ExpiryDate
+		summarizeBy: none
+		sourceColumn: D365ExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column FinCostAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: fb761de7-a7bb-4895-b0e7-b0951b72b39e
+		sourceLineageTag: FinCostAmt
+		summarizeBy: sum
+		sourceColumn: FinCostAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column D365QtyInvUnit
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 46d1e396-fae4-4b0c-89b9-d41a9d06f4e9
+		sourceLineageTag: D365QtyInvUnit
+		summarizeBy: sum
+		sourceColumn: D365QtyInvUnit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column D365ModifiedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 139474b5-c707-4895-8ade-c563475dfdea
+		sourceLineageTag: D365ModifiedOn
+		summarizeBy: none
+		sourceColumn: D365ModifiedOn
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column SameExpiry
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b5efdb68-5fb9-4413-b538-9c77fa61aef3
+		sourceLineageTag: SameExpiry
+		summarizeBy: none
+		sourceColumn: SameExpiry
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column SameQty
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 81656ef3-3b69-4838-a935-10b6cb2eef09
+		sourceLineageTag: SameQty
+		summarizeBy: none
+		sourceColumn: SameQty
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column CostGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 24a6d55f-905f-4eb9-960d-cd2bae81a25f
+		sourceLineageTag: CostGroup
+		summarizeBy: none
+		sourceColumn: CostGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 478d64a9-b6da-4ba5-b9ad-24bde07a6e44
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WMSQtyPurUnit
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3dca0726-c24b-4868-92ea-372cfe52fa1a
+		sourceLineageTag: WMSQtyPurUnit
+		summarizeBy: sum
+		sourceColumn: WMSQtyPurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1422503b-5632-439c-a1e6-7f17bb684792
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column D365QtyPurUnit
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d4679856-5b67-4253-81ed-a1256ea10fcd
+		sourceLineageTag: D365QtyPurUnit
+		summarizeBy: sum
+		sourceColumn: D365QtyPurUnit
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiffQtyInvUnit
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 12323ba7-8a74-40ff-9afe-0d91b019cc2d
+		sourceLineageTag: DiffQtyInvUnit
+		summarizeBy: sum
+		sourceColumn: DiffQtyInvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiffQtyPurUnit
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: de1e9c15-1c33-4f8e-abc2-940d15f7fa91
+		sourceLineageTag: DiffQtyPurUnit
+		summarizeBy: sum
+		sourceColumn: DiffQtyPurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvPlanner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 39d0aef9-bbca-4a8c-b88e-a5c892c0e1b2
+		sourceLineageTag: InvPlanner
+		summarizeBy: none
+		sourceColumn: InvPlanner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WMSD365InventoryDiscrepancy = entity
+		mode: directLake
+		source
+			entityName: WMSD365InventoryDiscrepancy
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

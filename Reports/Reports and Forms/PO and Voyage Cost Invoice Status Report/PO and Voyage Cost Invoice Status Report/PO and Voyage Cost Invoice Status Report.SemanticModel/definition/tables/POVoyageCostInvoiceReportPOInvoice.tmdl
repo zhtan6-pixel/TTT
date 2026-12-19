@@ -1,0 +1,102 @@
+table POVoyageCostInvoiceReportPOInvoice
+	lineageTag: 5da53c11-0e4b-427b-ad02-0503c1814954
+	sourceLineageTag: [master].[POVoyageCostInvoiceReportPOInvoice]
+
+	column OrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1319a45d-f690-4861-9320-426b12bbfd44
+		sourceLineageTag: OrderNum
+		summarizeBy: none
+		sourceColumn: OrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 388d5081-eeee-4286-b898-484ba84d8ce0
+		sourceLineageTag: InvoiceNum
+		summarizeBy: none
+		sourceColumn: InvoiceNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 8f26bd41-761b-4493-b7b4-cf5e979476f3
+		sourceLineageTag: InvDate
+		summarizeBy: none
+		sourceColumn: InvDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 541ce144-fec0-4a74-bc74-9eb835e887a4
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvAmount
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 625bd28b-7f49-4e1f-b60b-5531ce6d377d
+		sourceLineageTag: InvAmount
+		summarizeBy: sum
+		sourceColumn: InvAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5d4c5bef-fb80-49df-8267-5398bd649e7b
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvAmountCAD
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d5b131fb-8b4d-467c-b94e-f89b4121f13b
+		sourceLineageTag: InvAmountCAD
+		summarizeBy: sum
+		sourceColumn: InvAmountCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 88703406-278d-4b15-9002-a5a420cbb904
+		sourceLineageTag: InvoiceBy
+		summarizeBy: none
+		sourceColumn: InvoiceBy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition POVoyageCostInvoiceReportPOInvoice = entity
+		mode: directLake
+		source
+			entityName: POVoyageCostInvoiceReportPOInvoice
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

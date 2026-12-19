@@ -1,0 +1,33 @@
+table InsuranceRate
+	lineageTag: 8cf57f18-c907-4e9d-9b5a-9991ec6011f7
+
+	measure 'InsuranceRate Value' = SELECTEDVALUE('InsuranceRate'[InsuranceRate])
+		formatString: 0.00000%;-0.00000%;0.00000%
+		lineageTag: f3434b3b-c7e1-4505-b8de-833ac60a4105
+
+	column InsuranceRate
+		formatString: 0.00000%;-0.00000%;0.00000%
+		lineageTag: 931216e5-96a8-48e7-82d7-b36a8cff9fee
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [InsuranceRate]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InsuranceRate = calculated
+		mode: import
+		source = ```
+				
+				VAR Base = GENERATESERIES(0, 0.01, 0.000001)   
+				VAR Extra = ROW("Value", 0.0013725)
+				
+				RETURN
+				SELECTCOLUMNS(
+				    UNION(Base, Extra),
+				    "InsuranceRate", [Value]
+				)
+				
+				```
+
+	annotation PBI_Id = 0aed00d6a20d4549aa9cc59ae676a18f
+

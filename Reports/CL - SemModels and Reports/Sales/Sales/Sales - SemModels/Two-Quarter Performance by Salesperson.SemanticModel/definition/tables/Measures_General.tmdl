@@ -1,0 +1,145 @@
+table Measures_General
+	lineageTag: 3afd00df-8996-4dcf-9a0f-25ebec979b30
+
+	measure GrossSales = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('2QSales'[Gross Sales]),
+			    CALCULATE(SUM('2QSales'[Gross Sales]), FILTER('2QSales', '2QSales'[Clearance Loc] = 0))
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b6a2da74-3510-497a-b9e4-5f0756d0044d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Rebates = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('2QSales'[Rebates]),
+			    CALCULATE(SUM('2QSales'[Rebates]), FILTER('2QSales', '2QSales'[Clearance Loc] = 0))
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2889e6c9-e537-41d9-a9fb-cc9fe59a37e8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure NetProfit = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			VAR Cost = 
+			    IF(
+			        UserOpt = "Included", SUM('2QSales'[Cost]),
+			        CALCULATE(SUM('2QSales'[Cost]), FILTER('2QSales', '2QSales'[Clearance Loc] = 0))
+			    )
+			
+			RETURN
+			[NetSales] - Cost - [CostVariance]
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: ad7ca7c7-e914-4ee2-9085-946fc2368f51
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure NetSales = [GrossSales] - [Rebates]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 367636f6-de26-4e22-bb6d-6f4f2b5452e6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure NetMargin% = DIVIDE( [NetProfit], [NetSales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 53973922-8393-45a1-936a-c512a4519a65
+
+	measure 'Budget NetSales' =
+			
+			IF(
+			    ISBLANK(SELECTEDVALUE('2QCalendar'[Period])),
+			    BLANK(),
+			    CALCULATE(
+			        SUM('2QBudgetS'[Budget Sales]),
+			        REMOVEFILTERS('2QCalendar'[Week]),
+			        REMOVEFILTERS('PTDCalendar'[Date])
+			    )
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4a8b98e1-7f2f-44b3-9a6d-8551a43bdfe8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Budget NetProfit' =
+			
+			IF(
+			    ISBLANK(SELECTEDVALUE('2QCalendar'[Period])),
+			    BLANK(),
+			CALCULATE(
+			    SUM('2QBudgetS'[Budget Profit]),
+			    REMOVEFILTERS('2QCalendar'[Week]),
+			    REMOVEFILTERS('PTDCalendar'[Date])
+			)
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f871ce84-e252-413d-9671-a7478293547f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Budget NetMargin%' = DIVIDE( [Budget NetProfit], [Budget NetSales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 55b31c0e-5131-4b07-8f3d-a6dd7f849828
+
+	measure CostVariance = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('2QSales'[Cost Var]),
+			    CALCULATE(SUM('2QSales'[Cost Var]), FILTER('2QSales', '2QSales'[Clearance Loc] = 0))
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 812277fe-c332-429b-af08-9d1eb3fc3539
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Cost Selected' =
+			
+			VAR UserOpt =
+			    SELECTEDVALUE('ClearanceLocOption_Tbl'[Option])
+			
+			RETURN
+			IF(
+			    UserOpt = "Included",
+			    SUM('2QSales'[Cost]),
+			    CALCULATE(
+			        SUM('2QSales'[Cost]),
+			        '2QSales'[Clearance Loc] = 0
+			    )
+			)
+		lineageTag: fda2894e-4b0b-497e-a93c-dedc672fb9a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: cbdb931e-5081-49d9-b8f2-792e1b089fd8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 06d4a2cee2bd4e84b6573715627eb1d4
+

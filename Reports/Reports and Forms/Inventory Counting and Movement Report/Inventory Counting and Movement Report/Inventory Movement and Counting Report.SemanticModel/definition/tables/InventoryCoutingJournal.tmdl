@@ -1,0 +1,281 @@
+table InventoryCoutingJournal
+	lineageTag: aae1b149-2817-4c55-bbc2-4abce55df284
+	sourceLineageTag: [master].[InventoryCoutingJournal]
+
+	measure Unit =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(InventoryCoutingJournal[InvUnit]),
+			    "Purchase Unit", MAX(InventoryCoutingJournal[PurUnit])
+			)
+		lineageTag: 0812fad5-73c4-40c9-97e9-e4a9038c3062
+
+		changedProperty = Name
+
+	measure QtyDiff =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryCoutingJournal[QtyDiff_inv]),
+			    "Purchase Unit", SUM(InventoryCoutingJournal[QtyDiff_pur])
+			)
+		formatString: #,0.00
+		lineageTag: e9a16bb9-15cc-448d-87cf-f5edf2ab75ac
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure D365OnHand =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryCoutingJournal[D365OnHand_inv]),
+			    "Purchase Unit", SUM(InventoryCoutingJournal[D365OnHand_pur])
+			)
+		formatString: #,0.00
+		lineageTag: 1b6cd33c-7da6-4882-a0d5-8722cdeec49e
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure BinOnHand =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryCoutingJournal[BinOnHand_inv]),
+			    "Purchase Unit", SUM(InventoryCoutingJournal[BinOnHand_pur])
+			)
+		formatString: #,0.00
+		lineageTag: 8bf6d36b-5412-4570-82a1-93008c685f9f
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column MessageKey
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: af55a627-39fe-4050-bb1f-a5ae6689547f
+		sourceLineageTag: MessageKey
+		summarizeBy: none
+		sourceColumn: MessageKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessingStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7d1c5d6e-9cc0-4e82-bcb5-b483ab9df9f4
+		sourceLineageTag: ProcessingStatus
+		summarizeBy: none
+		sourceColumn: ProcessingStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c83bd71d-028c-418b-aac1-b25d2460f302
+		sourceLineageTag: JournalId
+		summarizeBy: none
+		sourceColumn: JournalId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3013c0be-74d0-4b8c-ae17-648db6b1b33b
+		sourceLineageTag: ClientName
+		summarizeBy: none
+		sourceColumn: ClientName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 449202d7-15bc-4009-8368-20e61ed1e225
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4bccf377-76a0-40bb-a959-822362e07ff9
+		sourceLineageTag: ProductCode
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickSeq
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3b07d7db-c420-4d4d-be1d-e67e126c0ea5
+		sourceLineageTag: PickSeq
+		summarizeBy: none
+		sourceColumn: PickSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1a9b5b7e-2d52-4874-8700-5fd6f1cfb905
+		sourceLineageTag: ItemGroup
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column D365OnHand_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f16e6fba-081c-42e8-bcca-08ed2f489630
+		sourceLineageTag: D365OnHand_inv
+		summarizeBy: sum
+		sourceColumn: D365OnHand_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column D365OnHand_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 11fc8dc8-52e7-4fa7-87a0-f469a98f5cb3
+		sourceLineageTag: D365OnHand_pur
+		summarizeBy: sum
+		sourceColumn: D365OnHand_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d1666103-5479-43bb-9baa-d5eec2dba72c
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8e024025-01f4-4481-a71b-d8b589b7a131
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 654a3899-9b3c-4cf0-98e0-be668add1eda
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 097e4f9a-6512-445b-9a55-71261662bf1b
+		sourceLineageTag: RowId
+		summarizeBy: none
+		sourceColumn: RowId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5946c569-f06f-4d64-b396-94b77cf30ff9
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 450dd5f8-6da7-45f9-8007-a554d6f27ad8
+		sourceLineageTag: Attribute2
+		summarizeBy: none
+		sourceColumn: Attribute2
+
+		annotation SummarizationSetBy = Automatic
+
+	column BinOnHand_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e97a8801-e808-41bc-b631-55beea5cd490
+		sourceLineageTag: BinOnHand_inv
+		summarizeBy: sum
+		sourceColumn: BinOnHand_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BinOnHand_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7e219ae4-97d5-4a5d-bb9d-00891de2e5f6
+		sourceLineageTag: BinOnHand_pur
+		summarizeBy: sum
+		sourceColumn: BinOnHand_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyDiff_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2d5b6111-0ac1-4f37-bd6e-082d3223755a
+		sourceLineageTag: QtyDiff_inv
+		summarizeBy: sum
+		sourceColumn: QtyDiff_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyDiff_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9798c58a-dfbb-428e-ab97-4f0b30058e2f
+		sourceLineageTag: QtyDiff_pur
+		summarizeBy: sum
+		sourceColumn: QtyDiff_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition InventoryCoutingJournal = entity
+		mode: directLake
+		source
+			entityName: InventoryCoutingJournal
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

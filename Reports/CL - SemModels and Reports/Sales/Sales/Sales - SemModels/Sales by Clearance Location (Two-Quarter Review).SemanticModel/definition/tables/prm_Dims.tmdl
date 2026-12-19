@@ -1,0 +1,48 @@
+table prm_Dims
+	lineageTag: ad7eceac-0f5a-4b7f-be1b-3aee8c85795d
+
+	column prm_Dims
+		lineageTag: 1893c2b9-1b38-4bb2-8a0b-c5d31e977045
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Dims Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Dims Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims Fields'
+		isHidden
+		lineageTag: 32382a64-5432-4e17-b432-f9b4c4796d73
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Dims Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1e81d069-acee-4d9a-b337-6523835c3523
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Dims = calculated
+		mode: import
+		source =
+				{
+				    ("Sales Manager", NAMEOF('SalesByClearanceLocation'[Sales Manager]), 0),
+				    ("Salesperson", NAMEOF('SalesByClearanceLocation'[Salesperson]), 1)
+				}
+
+	annotation PBI_Id = 88c102292e28428ba8f1fff8d2dd59e7
+

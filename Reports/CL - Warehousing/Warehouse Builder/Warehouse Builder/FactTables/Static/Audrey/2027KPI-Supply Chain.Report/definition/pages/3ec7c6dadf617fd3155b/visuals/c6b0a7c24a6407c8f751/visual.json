@@ -1,0 +1,216 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "c6b0a7c24a6407c8f751",
+    "position": {
+        "x": 753.4134189828279,
+        "y": 1.7480589767583012,
+        "z": 3000,
+        "height": 75.16653600060697,
+        "width": 225.49960800182092,
+        "tabOrder": 3
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimItem"
+                                        }
+                                    },
+                                    "Property": "ItemID"
+                                }
+                            },
+                            "queryRef": "kpiDimItem.ItemID",
+                            "nativeQueryRef": "ItemID",
+                            "active": true
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimItem"
+                                        }
+                                    },
+                                    "Property": "ItemName"
+                                }
+                            },
+                            "queryRef": "kpiDimItem.ItemName",
+                            "nativeQueryRef": "ItemName",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "expansionStates": [
+            {
+                "roles": [
+                    "Values"
+                ],
+                "levels": [
+                    {
+                        "queryRefs": [
+                            "kpiDimItem.ItemID"
+                        ],
+                        "isCollapsed": true,
+                        "identityKeys": [
+                            {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimItem"
+                                        }
+                                    },
+                                    "Property": "ItemID"
+                                }
+                            }
+                        ],
+                        "isPinned": true
+                    },
+                    {
+                        "queryRefs": [
+                            "kpiDimItem.ItemName"
+                        ],
+                        "isCollapsed": true,
+                        "isPinned": true
+                    }
+                ],
+                "root": {
+                    "children": [
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'100002'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        }
+                    ]
+                }
+            }
+        ],
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "filter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "k",
+                                        "Entity": "kpiDimItem",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "In": {
+                                                "Expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "k"
+                                                                }
+                                                            },
+                                                            "Property": "ItemID"
+                                                        }
+                                                    }
+                                                ],
+                                                "Values": [
+                                                    [
+                                                        {
+                                                            "Literal": {
+                                                                "Value": "'100024'"
+                                                            }
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        },
+                                        "Annotations": {
+                                            "filterExpressionMetadata": {
+                                                "expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Entity": "kpiDimItem"
+                                                                }
+                                                            },
+                                                            "Property": "ItemID"
+                                                        }
+                                                    }
+                                                ],
+                                                "decomposedIdentities": {
+                                                    "values": [
+                                                        [
+                                                            {
+                                                                "0": [
+                                                                    {
+                                                                        "Literal": {
+                                                                            "Value": "'100024'"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    ],
+                                                    "columns": [
+                                                        {
+                                                            "value": {
+                                                                "Column": {
+                                                                    "Expression": {
+                                                                        "SourceRef": {
+                                                                            "Entity": "kpiDimItem"
+                                                                        }
+                                                                    },
+                                                                    "Property": "ItemID"
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                "valueMap": [
+                                                    {
+                                                        "0": "100024"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "parentGroupName": "0a0a577fded30443d39d"
+}

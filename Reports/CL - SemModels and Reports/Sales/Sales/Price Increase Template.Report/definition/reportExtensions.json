@@ -1,0 +1,37 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/reportExtension/1.0.0/schema.json",
+    "name": "extension",
+    "entities": [
+        {
+            "name": "products",
+            "measures": [
+                {
+                    "name": "Measure",
+                    "dataType": "Double",
+                    "expression": "CONCATENATE([itemnumber], [name])",
+                    "formatString": "General Number",
+                    "references": {
+                        "unrecognizedReferences": true
+                    }
+                }
+            ]
+        },
+        {
+            "name": "SalesInvoiceDetails",
+            "measures": [
+                {
+                    "name": "Measure 2",
+                    "dataType": "Double",
+                    "expression": "",
+                    "formatString": "General Number",
+                    "annotations": [
+                        {
+                            "name": "43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c",
+                            "value": "True"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

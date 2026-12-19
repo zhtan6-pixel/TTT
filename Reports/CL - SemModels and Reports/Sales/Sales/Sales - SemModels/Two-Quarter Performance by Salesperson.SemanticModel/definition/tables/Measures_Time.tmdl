@@ -1,0 +1,48 @@
+table Measures_Time
+	lineageTag: c2f24f87-6ef4-4da0-8058-cd97a88154ba
+
+	measure CurrPeriod = ```
+			
+			VAR SelectedPeriods = VALUES('2QCalendar'[Period])
+			VAR CountSelected = COUNTROWS(SelectedPeriods)
+			VAR UserSelectedPeriod = 
+			    IF(CountSelected = 1, 
+			        SELECTEDVALUE('2QCalendar'[Period])
+			    )
+			VAR DefaultPeriod = 
+			    CALCULATE(
+			        MAX('2QCalendar'[Period]),
+			        FILTER('2QCalendar', '2QCalendar'[CurrPeriodFilter] = 1)
+			    )
+			    
+			RETURN
+			    IF(
+			        NOT ISBLANK(UserSelectedPeriod),
+			        UserSelectedPeriod,
+			        DefaultPeriod
+			    )
+			
+			```
+		lineageTag: 894b9669-e012-4aed-b390-43f0a784eff1
+
+	measure AsOfDate = MAX('PTDCalendar'[Date])
+		formatString: yyyy-mm-dd
+		lineageTag: 14421dd7-f270-49fb-a285-7df0fe9949f5
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Value
+		formatString: 0
+		lineageTag: 16c10955-4700-46f6-8cc5-d61f8f481399
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Time = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = f25ccbec4c0644aeb34803b00aef1aa7
+

@@ -1,0 +1,48 @@
+table 'SalesRep View As'
+	lineageTag: b545daa8-61f5-4d1b-a861-183469623788
+
+	column 'SalesRep View As'
+		lineageTag: 4769689d-3dc6-43ef-97c4-b95deb8c7cb0
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'SalesRep View As Order'
+
+		relatedColumnDetails
+			groupByColumn: 'SalesRep View As Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SalesRep View As Fields'
+		isHidden
+		lineageTag: dd2f9cfb-075a-42db-a21e-29fc40062d9b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'SalesRep View As Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SalesRep View As Order'
+		isHidden
+		formatString: 0
+		lineageTag: d76ddfde-555c-4699-be50-11cb22511328
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'SalesRep View As' = calculated
+		mode: import
+		source =
+				{
+				    ("SalesRep by Invoice", NAMEOF('CustomerAgingReport'[SalesRep]), 0),
+				    ("SalesRep by Order", NAMEOF('CustomerAgingReport'[SalesRep_order]), 1)
+				}
+
+	annotation PBI_Id = b27f3f7ea80c44ec8128268548a4ada7
+

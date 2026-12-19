@@ -1,0 +1,55 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "331b01df2eb4dcbc7529",
+    "position": {
+        "x": 683.1652443754849,
+        "y": 0,
+        "z": 1000,
+        "height": 92.31962761830877,
+        "width": 185.7253685027153,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportTO"
+                                        }
+                                    },
+                                    "Property": "PurchaseStatus"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportTO.PurchaseStatus",
+                            "nativeQueryRef": "Status",
+                            "active": true,
+                            "displayName": "Status"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

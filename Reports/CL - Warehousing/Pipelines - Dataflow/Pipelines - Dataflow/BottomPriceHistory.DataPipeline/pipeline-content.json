@@ -1,0 +1,33 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "name": "Snapshot Products Order Setting",
+                "type": "Script",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "typeProperties": {
+                    "scripts": [
+                        {
+                            "type": "Query",
+                            "text": {
+                                "value": "DECLARE\n    @asofdate DATE = CAST(GETDATE() AS DATE),\n    @year CHAR(4),\n    @period CHAR(2);\nSELECT\n    @year = fiscalyear,\n    @period = RIGHT('0' + CAST(fiscalmonth AS VARCHAR(2)), 2)\nFROM Reporting.master.FiscalWeek\nWHERE @asofdate BETWEEN startdate AND enddate;\nINSERT INTO Reporting.snapshots.products_order_setting_hist\n(\n    yearperiod,\n    itemnumber,\n    site,\n    [rank],\n    purchasestopped,\n    bottomprice,\n    replenisher,\n    recid,\n    modifiedon,\n    snapshotdate\n)\nSELECT\n    @year + @period,\n    p.itemnumber,\n    p.site,\n    p.[rank],\n    p.purchasestopped,\n    p.bottomprice,\n    p.replenisher,\n    p.recid,\n    p.modifiedon,\n    GETDATE()\nFROM master.products_order_setting p\nWHERE NOT EXISTS\n(\n    SELECT 1\n    FROM Reporting.snapshots.products_order_setting_hist h\n    WHERE h.yearperiod = @year + @period\n      AND h.recid = p.recid\n);",
+                                "type": "Expression"
+                            }
+                        }
+                    ],
+                    "scriptBlockExecutionTimeout": "02:00:00"
+                },
+                "externalReferences": {
+                    "connection": "95ef83aa-e229-4e85-9e0a-d698412c8d68"
+                }
+            }
+        ]
+    }
+}

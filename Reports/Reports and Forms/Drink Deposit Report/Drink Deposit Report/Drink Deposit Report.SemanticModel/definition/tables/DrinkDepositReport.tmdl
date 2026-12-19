@@ -1,0 +1,414 @@
+table DrinkDepositReport
+	lineageTag: 8efedb79-1af0-4298-bbbd-e56414015d69
+	sourceLineageTag: [master].[DrinkDepositReport]
+
+	measure BOTTLE_check = IF(SUM(DrinkDepositReport[BOTTLE_calculated])==SUM(DrinkDepositReport[BOTTLE_system]),1,0)
+		formatString: 0
+		lineageTag: 2d7442bc-1de0-42f3-93b0-b764b24cee04
+
+		changedProperty = Name
+
+	measure CRF_check = IF(SUM(DrinkDepositReport[CRF_calculated])==SUM(DrinkDepositReport[CRF_system]),1,0)
+		formatString: 0
+		lineageTag: 98ebcb43-3125-4316-9995-1e771a23fa6f
+
+		changedProperty = Name
+
+	measure Charge_check = IF(SUM(DrinkDepositReport[Charge_calculated])==SUM(DrinkDepositReport[Charge_system]),1,0)
+		formatString: 0
+		lineageTag: 68d3aa28-09a4-4a94-a9dd-cb4dee2cfce1
+
+		changedProperty = Name
+
+	measure 'Date as of' =
+			
+			CALCULATE(
+			    MAX(DrinkDepositReport[InvoiceDate]),
+			    REMOVEFILTERS(DrinkDepositReport),
+			    NOT ISBLANK(DrinkDepositReport[InvoiceNum])
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: f6c13d57-2928-4e92-ba18-c898bd27ad46
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c1ab5422-df39-4385-bd77-cb741ed0a80d
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ee47959f-452a-420a-8389-408ec19ba0b3
+		sourceLineageTag: FiscalMonth
+		summarizeBy: none
+		sourceColumn: FiscalMonth
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column InvoiceNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a8b3b483-27c7-4fc9-a83c-cd20629d24b6
+		sourceLineageTag: InvoiceNum
+		summarizeBy: none
+		sourceColumn: InvoiceNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: b6c13ef6-611d-4d11-aaf4-fe1592d0682d
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column OrderNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c8bc4c02-bd94-41b8-b643-272b130b7acb
+		sourceLineageTag: OrderNum
+		summarizeBy: none
+		sourceColumn: OrderNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b3f84f77-a925-451d-8064-1842c3782b08
+		sourceLineageTag: OrderType
+		summarizeBy: none
+		sourceColumn: OrderType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7e401c32-e602-4c57-a5d6-90b0705c5a45
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQty
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f75a58a4-48fb-41fa-afc3-eda29e1aa595
+		sourceLineageTag: SalesQty
+		summarizeBy: sum
+		sourceColumn: SalesQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8df49d1b-d6e9-4607-813c-41ca945e3e52
+		sourceLineageTag: SalesUnit
+		summarizeBy: none
+		sourceColumn: SalesUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7ae12e85-578d-4c5e-8e58-3e369e6a121b
+		sourceLineageTag: InvQty
+		summarizeBy: sum
+		sourceColumn: InvQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 18939540-48c2-4abe-99c5-9023b50a662d
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepositQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7e44f151-f806-4a72-9610-51b4db4e6898
+		sourceLineageTag: DepositQty
+		summarizeBy: sum
+		sourceColumn: DepositQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column ChargeProvince
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1b909203-27d3-40d9-9b17-4f539a682e8f
+		sourceLineageTag: ChargeProvince
+		summarizeBy: none
+		sourceColumn: ChargeProvince
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChargesGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e9bbbf28-c7c0-4ccb-afae-03ab744e9bd8
+		sourceLineageTag: ChargesGroup
+		summarizeBy: none
+		sourceColumn: ChargesGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChargeVolume
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aed51f65-2b5c-4b0e-85b0-e4f2276dce38
+		sourceLineageTag: ChargeVolume
+		summarizeBy: none
+		sourceColumn: ChargeVolume
+
+		annotation SummarizationSetBy = Automatic
+
+	column InnerMultiple
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: db6e267f-91a0-493a-87c5-54dab23d1868
+		sourceLineageTag: InnerMultiple
+		summarizeBy: none
+		sourceColumn: InnerMultiple
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column ReturnDisposition
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c535dd17-730b-41f9-ba2a-e511cef7fe59
+		sourceLineageTag: ReturnDisposition
+		summarizeBy: none
+		sourceColumn: ReturnDisposition
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOTTLE_ChargeProvince_system
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: a3683746-d019-4834-8883-45bf3226dbc5
+		sourceLineageTag: BOTTLE_ChargeProvince_system
+		summarizeBy: none
+		sourceColumn: BOTTLE_ChargeProvince_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRF_ChargeProvince_system
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: 7b92165e-bbfa-4007-9496-a56bc4a133c7
+		sourceLineageTag: CRF_ChargeProvince_system
+		summarizeBy: none
+		sourceColumn: CRF_ChargeProvince_system
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOTTLE_fee_calculated
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b0cdfbf7-2184-4cc4-bca0-2327a295efe6
+		sourceLineageTag: BOTTLE_fee_calculated
+		summarizeBy: sum
+		sourceColumn: BOTTLE_fee_calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CRF_fee_calculated
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4616d751-6f84-4cbb-a20d-e974e91783b0
+		sourceLineageTag: CRF_fee_calculated
+		summarizeBy: sum
+		sourceColumn: CRF_fee_calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BOTTLE_fee_system
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f219dc7c-6501-4472-8d9d-6e37b02bdf45
+		sourceLineageTag: BOTTLE_fee_system
+		summarizeBy: sum
+		sourceColumn: BOTTLE_fee_system
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CRF_fee_system
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8ffb07c5-9b5c-4559-a0e9-33ae4fcbbc94
+		sourceLineageTag: CRF_fee_system
+		summarizeBy: sum
+		sourceColumn: CRF_fee_system
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BOTTLE_calculated
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c7549f86-04db-440d-9215-92b8a9e1bc14
+		sourceLineageTag: BOTTLE_calculated
+		summarizeBy: sum
+		sourceColumn: BOTTLE_calculated
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRF_calculated
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: cf368ce5-5f6a-443d-be4f-2aec45ed5540
+		sourceLineageTag: CRF_calculated
+		summarizeBy: sum
+		sourceColumn: CRF_calculated
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOTTLE_system
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9805261c-f6db-49d1-afea-0a08fa753899
+		sourceLineageTag: BOTTLE_system
+		summarizeBy: sum
+		sourceColumn: BOTTLE_system
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column CRF_system
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f0cc67e3-5a5e-4256-8b90-b46d9cd75437
+		sourceLineageTag: CRF_system
+		summarizeBy: sum
+		sourceColumn: CRF_system
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Charge_fee_calculated
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 37443318-1497-4064-b44b-ae49fc866087
+		sourceLineageTag: Charge_fee_calculated
+		summarizeBy: sum
+		sourceColumn: Charge_fee_calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Charge_fee_system
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e53c1c79-daa1-455c-80e5-ac8ff0f8b3b1
+		sourceLineageTag: Charge_fee_system
+		summarizeBy: sum
+		sourceColumn: Charge_fee_system
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Charge_calculated
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4ab5e9c2-cd41-43b8-8a94-40f26dc02a2c
+		sourceLineageTag: Charge_calculated
+		summarizeBy: sum
+		sourceColumn: Charge_calculated
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Charge_system
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: fa5d9dca-ae70-4223-93b4-750aabe985c3
+		sourceLineageTag: Charge_system
+		summarizeBy: sum
+		sourceColumn: Charge_system
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DrinkDepositReport = entity
+		mode: directLake
+		source
+			entityName: DrinkDepositReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

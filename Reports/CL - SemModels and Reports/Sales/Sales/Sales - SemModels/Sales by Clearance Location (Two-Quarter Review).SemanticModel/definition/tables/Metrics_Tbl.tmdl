@@ -1,0 +1,39 @@
+table Metrics_Tbl
+	lineageTag: ddc7b9dc-8870-4b99-a9a1-6890822b788e
+
+	column Seq
+		formatString: 0
+		lineageTag: 2b2613d8-5a4f-49a0-a13e-d8bf0551d669
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics
+		lineageTag: 8d2f0b9f-a3f8-4331-b58e-29b6b07e5203
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metrics]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Metrics", STRING,
+				    {
+				        {1, "Gross Sales"},
+				        {2, "Gross Profit"},
+				        {3, "Gross Margin"},
+				        {4, "Avg Unit Price"},
+				        {5 ,"Cost"},
+				        {6, "Quantity Sold"}
+				    }
+				)
+
+	annotation PBI_Id = 5593dbf7d1d64024b9a01e7189eed84c
+

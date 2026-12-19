@@ -1,0 +1,313 @@
+table kpiFactSalesCostAttribution
+	lineageTag: 4408be7b-e71f-4845-8aa8-8a8841fa67e3
+	sourceLineageTag: [datamart].[kpiFactSalesCostAttribution]
+
+	column InvoiceNumber
+		dataType: string
+		lineageTag: d2a55e16-4fc2-4a0d-864d-b274e1a1fa48
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f916cc26-0883-4ffe-a51e-9d58f4463316
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrder
+		dataType: string
+		lineageTag: d0656f2a-c990-45b7-b86b-3790ab2192bb
+		sourceLineageTag: SalesOrder
+		summarizeBy: none
+		sourceColumn: SalesOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: 85b78d89-9f2d-4d11-afb4-21bb1e46bb11
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotID
+		dataType: string
+		lineageTag: 7762e5bf-d706-44ab-9917-79fe5638a144
+		sourceLineageTag: LotID
+		summarizeBy: none
+		sourceColumn: LotID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		lineageTag: 815cf059-b698-4ca2-92f3-c6821dfd340c
+		sourceLineageTag: BatchID
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: f69f18a7-3878-460b-9e50-966258f371e8
+		sourceLineageTag: SiteID
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchKey
+		dataType: string
+		lineageTag: 544c9d99-46dd-4f0d-b045-40db3b1ef0a4
+		sourceLineageTag: BatchKey
+		summarizeBy: none
+		sourceColumn: BatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalPO
+		dataType: string
+		lineageTag: 017a4169-db19-476e-aa77-59ffc566a393
+		sourceLineageTag: OriginalPO
+		summarizeBy: none
+		sourceColumn: OriginalPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnit
+		dataType: string
+		lineageTag: 63e9f85c-a86d-4fa7-8dc2-e9280424ee06
+		sourceLineageTag: InventoryUnit
+		summarizeBy: none
+		sourceColumn: InventoryUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllocatedQtyInv
+		dataType: double
+		lineageTag: 55591010-5941-4dfc-b99f-20b1d76e560b
+		sourceLineageTag: AllocatedQtyInv
+		summarizeBy: sum
+		sourceColumn: AllocatedQtyInv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedSalesAmount
+		dataType: double
+		lineageTag: 0ba2a2d4-5b47-4bd7-8152-80cc40380904
+		sourceLineageTag: AllocatedSalesAmount
+		summarizeBy: sum
+		sourceColumn: AllocatedSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column POQtyInv
+		dataType: double
+		lineageTag: 39950696-ce36-4860-bc90-d73af847c500
+		sourceLineageTag: POQtyInv
+		summarizeBy: sum
+		sourceColumn: POQtyInv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FOBAmountPOCurrency
+		dataType: double
+		lineageTag: 9d715bcd-d6e9-43f2-98ef-acfa5d444044
+		sourceLineageTag: FOBAmountPOCurrency
+		summarizeBy: sum
+		sourceColumn: FOBAmountPOCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FOBUnitCostPOCurrency
+		dataType: double
+		lineageTag: 7a3ad24b-2417-42cd-b72d-d595f8f0f3f2
+		sourceLineageTag: FOBUnitCostPOCurrency
+		summarizeBy: sum
+		sourceColumn: FOBUnitCostPOCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedFOBPOCurrency
+		dataType: double
+		lineageTag: 21980cf0-dc05-4b93-a960-e84a874ca015
+		sourceLineageTag: AllocatedFOBPOCurrency
+		summarizeBy: sum
+		sourceColumn: AllocatedFOBPOCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedFreightCAD
+		dataType: double
+		lineageTag: 80c730c6-8a94-45fb-bf54-05633ca6e456
+		sourceLineageTag: AllocatedFreightCAD
+		summarizeBy: sum
+		sourceColumn: AllocatedFreightCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedInsuranceCAD
+		dataType: double
+		lineageTag: 09b2876a-61c9-400a-91ee-92fa50483c07
+		sourceLineageTag: AllocatedInsuranceCAD
+		summarizeBy: sum
+		sourceColumn: AllocatedInsuranceCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedTariffCAD
+		dataType: double
+		lineageTag: c04d61e7-f085-4f85-bd99-12caa2e407ad
+		sourceLineageTag: AllocatedTariffCAD
+		summarizeBy: sum
+		sourceColumn: AllocatedTariffCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedMMBCCAD
+		dataType: double
+		lineageTag: 75299764-9175-47ec-9981-07f3cda02a15
+		sourceLineageTag: AllocatedMMBCCAD
+		summarizeBy: sum
+		sourceColumn: AllocatedMMBCCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualSelectedRows
+		dataType: int64
+		formatString: 0
+		lineageTag: e517db8e-baa1-4bfb-b591-a35b29758b0a
+		sourceLineageTag: ActualSelectedRows
+		summarizeBy: sum
+		sourceColumn: ActualSelectedRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimatedSelectedRows
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ff87bc6-82c8-4ae7-a2b1-55e614197478
+		sourceLineageTag: EstimatedSelectedRows
+		summarizeBy: sum
+		sourceColumn: EstimatedSelectedRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewCostRows
+		dataType: int64
+		formatString: 0
+		lineageTag: addab096-876d-4bc7-8c63-e86769c60de6
+		sourceLineageTag: ReviewCostRows
+		summarizeBy: sum
+		sourceColumn: ReviewCostRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column FOBStatus
+		dataType: string
+		lineageTag: 68dac166-9078-42bc-a491-a3556444f5c9
+		sourceLineageTag: FOBStatus
+		summarizeBy: none
+		sourceColumn: FOBStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column LandedCostStatus
+		dataType: string
+		lineageTag: ce4e2e2a-410f-4873-aa94-a49c2ce8f6f4
+		sourceLineageTag: LandedCostStatus
+		summarizeBy: none
+		sourceColumn: LandedCostStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: e6446d09-ec5a-412c-b5e7-523a11956888
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column FOBAmountCAD
+		dataType: double
+		lineageTag: e07049a4-aee4-4857-a3d0-3f91d1e62a78
+		sourceLineageTag: FOBAmountCAD
+		summarizeBy: sum
+		sourceColumn: FOBAmountCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FOBUnitCostCAD
+		dataType: double
+		lineageTag: d992e41d-484f-4e3f-8542-a6e60c8cc1b1
+		sourceLineageTag: FOBUnitCostCAD
+		summarizeBy: sum
+		sourceColumn: FOBUnitCostCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedFOBCAD
+		dataType: double
+		lineageTag: 112d3255-82c4-4582-aef6-ae5f3179083f
+		sourceLineageTag: AllocatedFOBCAD
+		summarizeBy: sum
+		sourceColumn: AllocatedFOBCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedLandedCostCAD
+		dataType: double
+		lineageTag: 01d0fb6c-4000-4308-af12-10e2dac9d849
+		sourceLineageTag: AllocatedLandedCostCAD
+		summarizeBy: sum
+		sourceColumn: AllocatedLandedCostCAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition kpiFactSalesCostAttribution = entity
+		mode: directLake
+		source
+			entityName: kpiFactSalesCostAttribution
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

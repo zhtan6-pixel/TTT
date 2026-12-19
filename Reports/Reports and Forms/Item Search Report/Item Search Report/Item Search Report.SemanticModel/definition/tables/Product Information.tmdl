@@ -1,0 +1,86 @@
+table 'Product Information'
+	lineageTag: 6216bee8-2764-4630-984a-7e945510ce49
+
+	column 'Product Information'
+		lineageTag: 2cbcfc55-d794-4179-b4ca-cbda87121112
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Product Information Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Product Information Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Information Fields'
+		isHidden
+		lineageTag: 79e53fa7-10c5-4497-8ae6-f60308dabbaf
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Product Information Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Information Order'
+		isHidden
+		formatString: 0
+		lineageTag: 64a8c0c6-595d-437f-be72-f37609d8df65
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Information' = calculated
+		mode: import
+		source =
+				{
+				    ("Item Name Chinese", NAMEOF('ItemSearchReportProducts'[ItemChineseDescription]), -2),
+				    ("Subcateogy", NAMEOF('ItemSearchReportProducts'[Subcategory]), -1),
+				    ("VendorCode", NAMEOF('ItemSearchReportVendors'[VendorCode]), 0),
+				    ("VendorName", NAMEOF('ItemSearchReportVendors'[VendorName]), 1),
+				    ("Replenisher BC", NAMEOF('ItemSearchReportVendors'[Replenisher_bc]), 2),
+				    ("Replenisher AB", NAMEOF('ItemSearchReportVendors'[Replenisher_ab]), 3),
+				    ("Replenisher ON", NAMEOF('ItemSearchReportVendors'[Replenisher_on]), 4),
+				    ("StopPurchase BC", NAMEOF('ItemSearchReportVendors'[StopPurchase_bc]), 5),
+				    ("StopPurchase AB", NAMEOF('ItemSearchReportVendors'[StopPurchase_ab]), 6),
+				    ("StopPurchase ON", NAMEOF('ItemSearchReportVendors'[StopPurchase_on]), 7),
+				    ("StopSales BC", NAMEOF('ItemSearchReportVendors'[StopSales_bc]), 8),
+				    ("StopSales AB", NAMEOF('ItemSearchReportVendors'[StopSales_ab]), 9),
+				    ("StopSales ON", NAMEOF('ItemSearchReportVendors'[StopSales_on]), 10),
+				    ("CaseUPC", NAMEOF('ItemSearchReportProducts'[CaseUPC]), 11),
+				    ("InnerUPC", NAMEOF('ItemSearchReportProducts'[InnerUPC]), 12),
+				    ("ProductUPC", NAMEOF('ItemSearchReportProducts'[ProductUPC]), 13),
+				    ("IOR", NAMEOF('ItemSearchReportProducts'[IOR]), 14),
+				    ("Duty", NAMEOF('ItemSearchReportProducts'[Duty]), 15),
+				    ("HSCode", NAMEOF('ItemSearchReportProducts'[HSCode]), 16),
+				    ("MasterCaseUnit", NAMEOF('ItemSearchReportProducts'[MasterCaseUnit]), 17),
+				    ("NetWeight", NAMEOF('ItemSearchReportProducts'[NetWeight]), 18),
+				    ("UnitDimensionWHD", NAMEOF('ItemSearchReportProducts'[UnitDimensionWHD]), 19),
+				    ("CUFT", NAMEOF('ItemSearchReportProducts'[CUFT]), 20),
+				    ("Pallet", NAMEOF('ItemSearchReportProducts'[Pallet]), 21),
+				    ("PickingSequence", NAMEOF('ItemSearchReportProducts'[PickingSequence]), 22),
+				    ("SpecialHandling", NAMEOF('ItemSearchReportProducts'[SpecialHandling]), 23),
+				    ("SFCRLicense", NAMEOF('ItemSearchReportProducts'[SFCRLicense]), 24),
+				    ("ShelfLife", NAMEOF('ItemSearchReportProducts'[ShelfLife]), 25),
+				    ("PopulateCatalog BC", NAMEOF('ItemSearchReportProducts'[PopulateCatalogBC]), 26),
+				    ("PopulateCatalog AB", NAMEOF('ItemSearchReportProducts'[PopulateCatalogAB]), 27),
+				    ("PopulateCatalog ON", NAMEOF('ItemSearchReportProducts'[PopulateCatalogON]), 28),
+				    ("Purchase Tax", NAMEOF('ItemSearchReportProducts'[PurchaseTaxGroup]), 29),
+				    ("Sales Tax", NAMEOF('ItemSearchReportProducts'[SalesTaxGroup]), 30),
+				    ("Country", NAMEOF('ItemSearchReportProducts'[Country]), 31),
+				    ("Brand", NAMEOF('ItemSearchReportProducts'[BrandEnglishName]), 32),
+				    ("Brand Chinese", NAMEOF('ItemSearchReportProducts'[BrandChineseName]), 33),
+				    ("CWProduct", NAMEOF('ItemSearchReportProducts'[CWProduct]), 34),
+				    ("CostGroup", NAMEOF('ItemSearchReportProducts'[CostGroup]), 35),
+				    ("EncorpReg", NAMEOF('ItemSearchReportProducts'[EncorpReg]), 36),
+				    ("AbcrcReg", NAMEOF('ItemSearchReportProducts'[AbcrcReg]), 37)
+				}
+
+	annotation PBI_Id = 2638343b3fe3424288c7c202c01ce04a
+

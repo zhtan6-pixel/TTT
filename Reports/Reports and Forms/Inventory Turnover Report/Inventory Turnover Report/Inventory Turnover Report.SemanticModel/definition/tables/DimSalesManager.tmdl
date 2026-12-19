@@ -1,0 +1,23 @@
+table DimSalesManager
+	lineageTag: 26a918ce-ae04-45f4-b531-84a91f2d30ea
+	sourceLineageTag: [master].[DimSalesManager]
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 47fb9bc4-2d57-46f2-8c5c-964aaf589c78
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSalesManager = entity
+		mode: directLake
+		source
+			entityName: DimSalesManager
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

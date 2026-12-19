@@ -1,0 +1,121 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+    "themeCollection": {
+        "baseTheme": {
+            "name": "CY26SU02",
+            "reportVersionAtImport": {
+                "visual": "2.6.0",
+                "report": "3.1.0",
+                "page": "2.3.0"
+            },
+            "type": "SharedResources"
+        }
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "6816d3ac104ee0d3ca34",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemSalesTradeAgreement"
+                            }
+                        },
+                        "Property": "Status"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "i",
+                            "Entity": "ItemSalesTradeAgreement",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "In": {
+                                    "Expressions": [
+                                        {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Source": "i"
+                                                    }
+                                                },
+                                                "Property": "Status"
+                                            }
+                                        }
+                                    ],
+                                    "Values": [
+                                        [
+                                            {
+                                                "Literal": {
+                                                    "Value": "'Active'"
+                                                }
+                                            }
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User"
+            }
+        ]
+    },
+    "objects": {
+        "section": [
+            {
+                "properties": {
+                    "verticalAlignment": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Top'"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "outspacePane": [
+            {
+                "properties": {
+                    "expanded": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "false"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "resourcePackages": [
+        {
+            "name": "SharedResources",
+            "type": "SharedResources",
+            "items": [
+                {
+                    "name": "CY26SU02",
+                    "path": "BaseThemes/CY26SU02.json",
+                    "type": "BaseTheme"
+                }
+            ]
+        }
+    ],
+    "settings": {
+        "useStylableVisualContainerHeader": true,
+        "exportDataMode": "AllowSummarized",
+        "defaultDrillFilterOtherVisuals": true,
+        "allowChangeFilterTypes": true,
+        "useEnhancedTooltips": true,
+        "useDefaultAggregateDisplayName": true
+    }
+}

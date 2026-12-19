@@ -1,0 +1,145 @@
+table SalesHistory
+	lineageTag: cc6318cf-5f2a-491f-94df-51515a79dc0e
+	sourceLineageTag: [datamart].[SalesHistory]
+
+	column YearPeriod
+		dataType: string
+		sourceProviderType: varchar(48)
+		lineageTag: ccfc5396-d3e4-4802-9d83-9f73b04722ff
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 210ed77f-38e2-4ad2-9cee-19a6d8447350
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 667fb3f3-4cc4-4b0a-a483-221bc656c221
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2d0c35b5-fe7b-4cce-9efe-3c15da80e5e7
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Account'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a8ad7acc-9dad-491a-bb50-082b02ddce1f
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		sourceProviderType: float
+		lineageTag: 87cf245d-be43-4344-90b8-8a54e3a74ac8
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Rebates
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 6c07a55c-c5ba-48fb-a2ea-d1865e39e1ae
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Sold'
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 3b629b0f-50ab-4e9a-ab59-fd86f9c1d4a8
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 8a99e7d0-9dd3-4dac-a446-0971b8c16285
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Clearance Loc'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4394bdf3-1121-41e8-9d4a-1779d6fda2ea
+		sourceLineageTag: Clearance Loc
+		summarizeBy: sum
+		sourceColumn: Clearance Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: effb5f28-3fb7-42d3-91bd-a6e3f0a80171
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(21)
+		lineageTag: 87fac8c8-ee35-4c37-a771-b0e1a72b2aaa
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesHistory = entity
+		mode: directLake
+		source
+			entityName: SalesHistory
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

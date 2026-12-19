@@ -1,0 +1,123 @@
+table Vendors
+	lineageTag: ab0e7181-ffed-428a-9b83-9f7ecc663c8b
+	sourceLineageTag: [datamart].[Vendors]
+
+	column Vendor
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 82291aee-48ee-4ff5-9da1-d4df7f0f797c
+		sourceLineageTag: Vendor
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f7ef5ec5-5ff9-40a3-9608-115b54b5ee8d
+		sourceLineageTag: Vendor Name
+		summarizeBy: none
+		sourceColumn: Vendor Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Site'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a084cb02-2de7-4c3f-b77f-92a5e558efad
+		sourceLineageTag: Inventory Site
+		summarizeBy: none
+		sourceColumn: Inventory Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Location'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 901e01c6-60d3-4048-a17c-2c9b06e28eae
+		sourceLineageTag: Inventory Location
+		summarizeBy: none
+		sourceColumn: Inventory Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Paymode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c60b2f32-0829-4945-b22d-c1fd6051c089
+		sourceLineageTag: Paymode
+		summarizeBy: none
+		sourceColumn: Paymode
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tax Group'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9d0e5244-b409-47f4-b136-bc732970bfc7
+		sourceLineageTag: Tax Group
+		summarizeBy: none
+		sourceColumn: Tax Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c8232568-3094-4f1d-b83b-ca1f8156eb75
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Vendor Group'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7bbd60bb-c47e-41c6-aa62-25055ffe1934
+		sourceLineageTag: Vendor Group
+		summarizeBy: none
+		sourceColumn: Vendor Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Term'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8132319b-3b37-4f36-8c93-632b4672914f
+		sourceLineageTag: Payment Term
+		summarizeBy: none
+		sourceColumn: Payment Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorInfo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5257d29a-e085-47f0-9f8d-d9c792fa74e8
+		sourceLineageTag: VendorInfo
+		summarizeBy: none
+		sourceColumn: VendorInfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Demand Planner'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cde41bd6-0c21-48ae-ab18-1fa12188b296
+		sourceLineageTag: Demand Planner
+		summarizeBy: none
+		sourceColumn: Demand Planner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vendors = entity
+		mode: directLake
+		source
+			entityName: Vendors
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

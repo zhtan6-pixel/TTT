@@ -1,0 +1,86 @@
+table InventorySalesMovement
+	lineageTag: a174374d-e39d-458a-a17b-7e8000c0cdfb
+	sourceLineageTag: [datamart].[InventorySalesMovement]
+
+	column Key
+		dataType: string
+		lineageTag: 4ebac11a-420c-4b29-b965-560818cefac5
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: 10a299ad-6ed2-4a37-9aa8-daa0accc46dc
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 8ce5f677-6e47-49e2-9f79-263b249b8444
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		lineageTag: e500c795-90c3-4165-a90b-968c67e0d5af
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: 2a9828d4-fd9a-4875-aacf-d237a0b91810
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: 859b90a8-1b6e-499e-939d-af635ba65933
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qty Sold'
+		dataType: double
+		lineageTag: d42931f4-175c-4178-a11b-a1ed6b906239
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Flag
+		dataType: int64
+		formatString: 0
+		lineageTag: a1f6c65b-844f-49c8-ac48-1d988b06564d
+		sourceLineageTag: Flag
+		summarizeBy: sum
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventorySalesMovement = entity
+		mode: directLake
+		source
+			entityName: InventorySalesMovement
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

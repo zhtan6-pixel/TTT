@@ -1,0 +1,77 @@
+table prm_Metrics
+	lineageTag: 4b5fb592-8d41-4ee3-8866-e1e639f38464
+
+	column prm_Metrics
+		lineageTag: a552a73b-3896-4036-914b-1b380ddfee9d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Metrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Metrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Metrics Fields'
+		isHidden
+		lineageTag: 69ba4d9e-7eb2-46a5-80fa-2444a87dbe93
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Metrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Metrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: 94edb648-5902-4904-95b4-6d0c82e080a0
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Net Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Net Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Net Margin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Gross Sales"), "Gross Sales",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Gross Profit"), "Gross Profit",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Gross Margin%"), "Gross Margin%",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Rebates"), "Rebates",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Cogs"), "Cogs",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Cost Variance"), "Cost Variance",
+			    CONTAINSSTRING('prm_Metrics'[prm_Metrics], "Net Cost"), "Net Cost",
+			    BLANK()
+			)
+		lineageTag: f9f1629c-ad29-49da-b16b-fefdd84b9d59
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Metrics = calculated
+		mode: import
+		source =
+				{
+				    ("Net Sales", NAMEOF('Measures_General'[Net Sales]), 0),
+				    ("Net Profit", NAMEOF('Measures_General'[Net Profit]), 1),
+				    ("Net Margin%", NAMEOF('Measures_General'[Net Margin%]), 2),
+				    ("Rebates", NAMEOF('Measures_General'[Rebates]), 3),
+				    ("Gross Sales", NAMEOF('Measures_General'[Gross Sales]), 4),
+				    ("Gross Profit", NAMEOF('Measures_General'[Gross Profit]), 5),
+				    ("Gross Margin%", NAMEOF('Measures_General'[Gross Margin]), 6),
+				    ("Cost Variance", NAMEOF('Measures_General'[Cost Variance]), 7),
+				    ("Net Cost", NAMEOF('Measures_General'[Net Cost]), 8),
+				    ("Cogs", NAMEOF('Measures_General'[Cogs]), 9)
+				}
+
+	annotation PBI_Id = 8b33ca09d8b94c4f966f1ac4d0dba435
+

@@ -1,0 +1,250 @@
+table PeriodicInventoryValuesTrans
+	lineageTag: b887eb51-32d7-4142-83a9-81bc55a30eef
+	sourceLineageTag: [master].[PeriodicInventoryValuesTrans]
+
+	measure Balance =
+			
+			VAR SelectedFiscalPeriod =
+			    MAX ( PeriodicInventoryValuesTrans[FiscalPeriod] )
+			
+			RETURN
+			CALCULATE (
+			    SUM ( PeriodicInventoryValuesTrans[Amount] ),
+			    FILTER (
+			        ALL ( PeriodicInventoryValuesTrans[FiscalPeriod],PeriodicInventoryValuesTrans[FiscalYear] ),
+			        PeriodicInventoryValuesTrans[FiscalPeriod] <= SelectedFiscalPeriod
+			    )
+			)
+		formatString: #,0.00
+		lineageTag: af3ea770-ceca-4de1-aede-46e2ace649ae
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure DateAsOf =
+			
+			MIN(
+			    CALCULATE(
+			        MAX(PeriodicInventoryValuesFinPhyAmt[DateAsOf]),
+			        REMOVEFILTERS(PeriodicInventoryValuesFinPhyAmt)
+			    ),
+			    TODAY()
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 51f5cca2-0fc4-478c-88b8-ac022484cf72
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column recid
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: e238b9b9-242a-419e-97b9-059670972cee
+		sourceLineageTag: recid
+		summarizeBy: none
+		sourceColumn: recid
+
+		changedProperty = SummarizeBy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column FiscalYear
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: c319ebb7-b2de-4244-952a-9a5014dbb8bf
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: 5907015f-c566-4f1b-92f2-36bb839e15a3
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 66306b02-c01a-4c3b-a377-e3448c2c8b5b
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 850b3d1b-c279-4b10-9f6f-5a193a2c202f
+		sourceLineageTag: TransDate
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column MainAcct
+		dataType: string
+		sourceProviderType: varchar(48)
+		lineageTag: 922bf095-850f-43d5-ab1e-f97c75ebc97f
+		sourceLineageTag: MainAcct
+		summarizeBy: none
+		sourceColumn: MainAcct
+
+		annotation SummarizationSetBy = Automatic
+
+	column MainAcctName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2374a5b6-8d95-4004-9566-4924c97cfd1a
+		sourceLineageTag: MainAcctName
+		summarizeBy: none
+		sourceColumn: MainAcctName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LedgerAcct
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 791779fb-f3b5-4632-8848-99e75c724ad9
+		sourceLineageTag: LedgerAcct
+		summarizeBy: none
+		sourceColumn: LedgerAcct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f247254d-c7ff-40c4-892e-802ecf06b170
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e2ee1bc0-23be-4458-bc73-510230332334
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c37bff2b-104b-420b-be07-8b62f87e28b1
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1667d070-c014-4a97-b5a2-b21c39df4bed
+		sourceLineageTag: Loc
+		summarizeBy: none
+		sourceColumn: Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Batch
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 59056946-c36c-4df4-a844-ec5f4807560c
+		sourceLineageTag: Batch
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiry
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 03ff61c8-f872-4539-967c-a0429d659b08
+		sourceLineageTag: Expiry
+		summarizeBy: none
+		sourceColumn: Expiry
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PostingAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f71dee70-0a1a-4e2a-8358-980b2d77ac96
+		sourceLineageTag: PostingAmt
+		summarizeBy: sum
+		sourceColumn: PostingAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proportion
+		dataType: double
+		formatString: 0.0000%;-0.0000%;0.0000%
+		sourceProviderType: decimal(38, 20)
+		lineageTag: 28ceab2f-73b0-4029-a465-bf48f38d945c
+		sourceLineageTag: Proportion
+		summarizeBy: sum
+		sourceColumn: Proportion
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9fc2bdf7-250c-4810-a250-eb1caeee51dc
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PeriodicInventoryValuesTrans = entity
+		mode: directLake
+		source
+			entityName: PeriodicInventoryValuesTrans
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

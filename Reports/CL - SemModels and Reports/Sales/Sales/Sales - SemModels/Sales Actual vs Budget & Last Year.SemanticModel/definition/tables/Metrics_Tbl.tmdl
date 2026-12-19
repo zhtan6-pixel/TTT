@@ -1,0 +1,48 @@
+table Metrics_Tbl
+	lineageTag: 2e181286-ff86-4f57-a6ba-3d509dbe57e0
+
+	column Seq
+		formatString: 0
+		lineageTag: 9066a7b2-1d08-422d-8892-380011e566b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics
+		lineageTag: c9b5644b-7837-4052-9517-09f9664117a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metrics]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		lineageTag: 8e8bba09-9147-4efa-a922-6bb553d2e59a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Metrics", STRING,
+				    "Type", STRING,
+				    {
+				        {1, "Net Sales", "Financial"},
+				        {2, "Net Profit", "Financial"},
+				        {3 ,"Net Margin%", "Financial"},
+				        {4, "Quantity Sold", "Volumn"},
+				        {5, "Sku", "Volumn"},
+				        {6, "Customer Count", "Volumn"}
+				    }
+				)
+
+	annotation PBI_Id = 652a3869e15541e8bee3d9d8c2baca4c
+

@@ -1,0 +1,96 @@
+{
+    "config": "{\"version\":\"5.69\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY25SU12\",\"type\":2,\"version\":{\"visual\":\"2.5.0\",\"report\":\"3.1.0\",\"page\":\"2.3.0\"}}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+    "layoutOptimization": 0,
+    "resourcePackages": [
+        {
+            "resourcePackage": {
+                "disabled": false,
+                "items": [
+                    {
+                        "name": "CY25SU12",
+                        "path": "BaseThemes/CY25SU12.json",
+                        "type": 202
+                    }
+                ],
+                "name": "SharedResources",
+                "type": 2
+            }
+        }
+    ],
+    "sections": [
+        {
+            "config": "{}",
+            "displayName": "WMS Bin Location",
+            "displayOption": 1,
+            "filters": "[]",
+            "height": 720.0,
+            "name": "4f6311e187ff804b7b0f",
+            "visualContainers": [
+                {
+                    "config": "{\"name\":\"01942b961dfb274285c4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":530.2715283165244,\"y\":0,\"z\":3000,\"width\":203.56865787432116,\"height\":71.49728471683476,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.PO_NUM\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PO_NUM\"},\"Name\":\"WMSBinLocation.PO_NUM\",\"NativeReferenceName\":\"PO Number\"}]},\"columnProperties\":{\"WMSBinLocation.PO_NUM\":{\"displayName\":\"PO Number\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"selfFilterEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 71.5,
+                    "width": 203.57,
+                    "x": 530.27,
+                    "y": 0.0,
+                    "z": 3000.0
+                },
+                {
+                    "config": "{\"name\":\"219de69ba3e2d6650928\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":71.49728471683476,\"z\":6000,\"width\":1280,\"height\":648.4406516679596,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.PLANNER\"},{\"queryRef\":\"WMSBinLocation.CLIENTNAME\"},{\"queryRef\":\"WMSBinLocation.WAREHOUSE\"},{\"queryRef\":\"WMSBinLocation.BINLABEL\"},{\"queryRef\":\"WMSBinLocation.PRODUCT\"},{\"queryRef\":\"WMSBinLocation.EXTENDED_PONUMBER\"},{\"queryRef\":\"WMSBinLocation.EXPIRYDATE\"},{\"queryRef\":\"Sum(WMSBinLocation.QUANTITY)\"},{\"queryRef\":\"Sum(WMSBinLocation.PACKSIZE)\"},{\"queryRef\":\"WMSBinLocation.PO_NUM\"},{\"queryRef\":\"WMSBinLocation.VENDOR\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PLANNER\"},\"Name\":\"WMSBinLocation.PLANNER\",\"NativeReferenceName\":\"Planner\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"CLIENTNAME\"},\"Name\":\"WMSBinLocation.CLIENTNAME\",\"NativeReferenceName\":\"Site\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"WAREHOUSE\"},\"Name\":\"WMSBinLocation.WAREHOUSE\",\"NativeReferenceName\":\"Warehouse\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"BINLABEL\"},\"Name\":\"WMSBinLocation.BINLABEL\",\"NativeReferenceName\":\"Bin Label\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PRODUCT\"},\"Name\":\"WMSBinLocation.PRODUCT\",\"NativeReferenceName\":\"Item\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"EXTENDED_PONUMBER\"},\"Name\":\"WMSBinLocation.EXTENDED_PONUMBER\",\"NativeReferenceName\":\"Batch Number\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"EXPIRYDATE\"},\"Name\":\"WMSBinLocation.EXPIRYDATE\",\"NativeReferenceName\":\"Expiry Date\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"QUANTITY\"},\"Name\":\"Sum(WMSBinLocation.QUANTITY)\",\"NativeReferenceName\":\"Quantity\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PACKSIZE\"},\"Name\":\"Sum(WMSBinLocation.PACKSIZE)\",\"NativeReferenceName\":\"Pack Size\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PO_NUM\"},\"Name\":\"WMSBinLocation.PO_NUM\",\"NativeReferenceName\":\"PO Number\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"VENDOR\"},\"Name\":\"WMSBinLocation.VENDOR\",\"NativeReferenceName\":\"Vendor\"}]},\"columnProperties\":{\"WMSBinLocation.PLANNER\":{\"displayName\":\"Planner\"},\"WMSBinLocation.CLIENTNAME\":{\"displayName\":\"Site\"},\"WMSBinLocation.WAREHOUSE\":{\"displayName\":\"Warehouse\"},\"WMSBinLocation.BINLABEL\":{\"displayName\":\"Bin Label\"},\"WMSBinLocation.PRODUCT\":{\"displayName\":\"Item\"},\"WMSBinLocation.EXTENDED_PONUMBER\":{\"displayName\":\"Batch Number\"},\"WMSBinLocation.EXPIRYDATE\":{\"displayName\":\"Expiry Date\"},\"Sum(WMSBinLocation.QUANTITY)\":{\"displayName\":\"Quantity\"},\"Sum(WMSBinLocation.PACKSIZE)\":{\"displayName\":\"Pack Size\"},\"WMSBinLocation.PO_NUM\":{\"displayName\":\"PO Number\"},\"WMSBinLocation.VENDOR\":{\"displayName\":\"Vendor\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnHeaders\":[{\"properties\":{\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"autoSizeColumnWidth\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"backColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":2,\"Percent\":-0.5}}}}}}}],\"grid\":[{\"properties\":{\"gridHorizontalColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.3}}}}},\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridVerticalColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.3}}}}},\"outlineColor\":{\"solid\":{\"color\":{\"expr\":{\"ThemeDataColor\":{\"ColorId\":0,\"Percent\":-0.3}}}}},\"outlineStyle\":{\"expr\":{\"Literal\":{\"Value\":\"15D\"}}}}}],\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"93.82544717255712D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.BINLABEL\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"122.71373608880106D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.PLANNER\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"36D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.CLIENTNAME\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"82D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.WAREHOUSE\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"55D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.PRODUCT\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"103D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.EXTENDED_PONUMBER\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"85D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.EXPIRYDATE\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"67D\"}}}},\"selector\":{\"metadata\":\"Sum(WMSBinLocation.QUANTITY)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"69D\"}}}},\"selector\":{\"metadata\":\"Sum(WMSBinLocation.PACKSIZE)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"127.70672590370786D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.PO_NUM\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"376D\"}}}},\"selector\":{\"metadata\":\"WMSBinLocation.VENDOR\"}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'AlternatingRowsNew'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 648.44,
+                    "width": 1280.0,
+                    "x": 0.0,
+                    "y": 71.5,
+                    "z": 6000.0
+                },
+                {
+                    "config": "{\"name\":\"659efd8e0d0b5c34a063\",\"layouts\":[{\"id\":0,\"position\":{\"x\":159.87587276958882,\"y\":0,\"z\":1000,\"width\":179.73622963537625,\"height\":71.49728471683476,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.WAREHOUSE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"WAREHOUSE\"},\"Name\":\"WMSBinLocation.WAREHOUSE\",\"NativeReferenceName\":\"Warehouse\"}]},\"columnProperties\":{\"WMSBinLocation.WAREHOUSE\":{\"displayName\":\"Warehouse\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"selfFilterEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 71.5,
+                    "width": 179.74,
+                    "x": 159.88,
+                    "y": 0.0,
+                    "z": 1000.0
+                },
+                {
+                    "config": "{\"name\":\"7654e55391cd5937c43c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":0,\"width\":159.87587276958882,\"height\":71.49728471683476,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.CLIENTNAME\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"CLIENTNAME\"},\"Name\":\"WMSBinLocation.CLIENTNAME\",\"NativeReferenceName\":\"Site\"}]},\"columnProperties\":{\"WMSBinLocation.CLIENTNAME\":{\"displayName\":\"Site\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 71.5,
+                    "width": 159.88,
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                {
+                    "config": "{\"name\":\"d0cd805a194d50453524\",\"layouts\":[{\"id\":0,\"position\":{\"x\":924.499612102405,\"y\":0,\"z\":5000,\"width\":238.32428238944917,\"height\":71.49728471683476,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.EXPIRYDATE\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"EXPIRYDATE\"},\"Name\":\"WMSBinLocation.EXPIRYDATE\",\"NativeReferenceName\":\"EXPIRYDATE\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"EXPIRYDATE\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Between'\"}}}}}],\"slider\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 71.5,
+                    "width": 238.32,
+                    "x": 924.5,
+                    "y": 0.0,
+                    "z": 5000.0
+                },
+                {
+                    "config": "{\"name\":\"f285749a6c137beab9cb\",\"layouts\":[{\"id\":0,\"position\":{\"x\":733.8401861908455,\"y\":0,\"z\":4000,\"width\":190.65942591155934,\"height\":71.49728471683476,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.PLANNER\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PLANNER\"},\"Name\":\"WMSBinLocation.PLANNER\",\"NativeReferenceName\":\"Planner\"}]},\"columnProperties\":{\"WMSBinLocation.PLANNER\":{\"displayName\":\"Planner\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"selfFilterEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 71.5,
+                    "width": 190.66,
+                    "x": 733.84,
+                    "y": 0.0,
+                    "z": 4000.0
+                },
+                {
+                    "config": "{\"name\":\"fde224af8d94548ed748\",\"layouts\":[{\"id\":0,\"position\":{\"x\":339.61210240496507,\"y\":0,\"z\":2000,\"width\":181.722265321955,\"height\":71.49728471683476,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"WMSBinLocation.PRODUCT\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"w\",\"Entity\":\"WMSBinLocation\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"w\"}},\"Property\":\"PRODUCT\"},\"Name\":\"WMSBinLocation.PRODUCT\",\"NativeReferenceName\":\"Item\"}]},\"columnProperties\":{\"WMSBinLocation.PRODUCT\":{\"displayName\":\"Item\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"selfFilterEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+                    "filters": "[]",
+                    "height": 71.5,
+                    "width": 181.72,
+                    "x": 339.61,
+                    "y": 0.0,
+                    "z": 2000.0
+                }
+            ],
+            "width": 1280.0
+        }
+    ]
+}

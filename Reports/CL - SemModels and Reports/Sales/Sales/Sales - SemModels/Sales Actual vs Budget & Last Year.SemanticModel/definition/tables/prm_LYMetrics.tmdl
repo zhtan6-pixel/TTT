@@ -1,0 +1,69 @@
+table prm_LYMetrics
+	lineageTag: a02fce31-b607-48d8-a224-3089d17b436c
+
+	column prm_LYMetrics
+		lineageTag: 27d9ef98-cca5-452d-aead-918fc79f56fc
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_LYMetrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_LYMetrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYMetrics Fields'
+		isHidden
+		lineageTag: cfd9115a-b3fc-4342-b252-537b79a6aa67
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_LYMetrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_LYMetrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: 0b008a54-249f-4412-a1d1-2207ba3b6d2b
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Net Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Net Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Net Margin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Quantity Sold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Sku"), "Sku",
+			    CONTAINSSTRING('prm_LYMetrics'[prm_LYMetrics], "Customer Count"), "Customer Count",
+			    BLANK()
+			)
+		lineageTag: 06d41c01-0cd8-4210-98f8-0d64c4bf2e58
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_LYMetrics = calculated
+		mode: import
+		source =
+				{
+				    ("LY Net Sales", NAMEOF('Measures_LY'[LY Net Sales]), 0),
+				    ("LY Net Profit", NAMEOF('Measures_LY'[LY Net Profit]), 1),
+				    ("LY Net Margin%", NAMEOF('Measures_LY'[LY Net Margin%]), 2),
+				    ("LY Quantity Sold", NAMEOF('Measures_LY'[LY Quantity Sold]), 3),
+				    ("LY Sku", NAMEOF('Measures_LY'[LY Sku]), 4),
+				    ("LY Customer Count", NAMEOF('Measures_LY'[LY Customer Count]), 5)
+				}
+
+	annotation PBI_Id = 26be460c88c74dd5add3723138959d4f
+

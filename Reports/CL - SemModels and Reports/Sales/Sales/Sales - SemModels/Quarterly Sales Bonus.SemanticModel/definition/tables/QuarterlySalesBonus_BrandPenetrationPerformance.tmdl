@@ -1,0 +1,119 @@
+table QuarterlySalesBonus_BrandPenetrationPerformance
+	lineageTag: e8893053-4a38-46fc-b9af-9a31b2499751
+	sourceLineageTag: [datamart].[QuarterlySalesBonus_BrandPenetrationPerformance]
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 683dd4f3-5726-4d0a-956b-70a04d9ec036
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(24)
+		lineageTag: c8f723ad-b756-4ecf-a4c2-1483d488ce94
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(13)
+		lineageTag: bdf5ff05-e19b-41b8-942d-91f0a25eee01
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ed9cd735-d997-4494-aedd-3fc97b42860a
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalItemCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 53508b24-9646-460f-8e9d-2d2fc99db7e6
+		sourceLineageTag: TotalItemCount
+		summarizeBy: sum
+		sourceColumn: TotalItemCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTransCustCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 079a397e-68d1-41d9-9959-c5e3cba3657c
+		sourceLineageTag: TotalTransCustCount
+		summarizeBy: sum
+		sourceColumn: TotalTransCustCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCust_1_5_Items
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ba3efa8e-d0cf-496b-8a85-970926adf28f
+		sourceLineageTag: NumCust_1_5_Items
+		summarizeBy: sum
+		sourceColumn: NumCust_1_5_Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCust_6_10_Items
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 58f1c8be-af69-474c-a5b8-3734748a6e5b
+		sourceLineageTag: NumCust_6_10_Items
+		summarizeBy: sum
+		sourceColumn: NumCust_6_10_Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCust_11_15_Items
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9a951af0-2d0f-4cd6-a9c0-afdc7ff0e9f2
+		sourceLineageTag: NumCust_11_15_Items
+		summarizeBy: sum
+		sourceColumn: NumCust_11_15_Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCust_16_20_Items
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7c1140d4-53b6-4eba-a852-6f2c65ca7e2a
+		sourceLineageTag: NumCust_16_20_Items
+		summarizeBy: sum
+		sourceColumn: NumCust_16_20_Items
+
+		annotation SummarizationSetBy = Automatic
+
+	partition QuarterlySalesBonus_BrandPenetrationPerformance = entity
+		mode: directLake
+		source
+			entityName: QuarterlySalesBonus_BrandPenetrationPerformance
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

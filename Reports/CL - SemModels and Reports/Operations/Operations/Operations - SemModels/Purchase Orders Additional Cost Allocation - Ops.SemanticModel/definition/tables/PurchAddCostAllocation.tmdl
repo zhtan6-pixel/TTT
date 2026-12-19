@@ -1,0 +1,322 @@
+table PurchAddCostAllocation
+	lineageTag: 7f2c41a4-ad5a-4dd8-af49-832cb7fafc27
+	sourceLineageTag: [datamart].[PurchAddCostAllocation]
+
+	column 'Cost Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 52addee6-3507-4158-afa9-327776833174
+		sourceLineageTag: Cost Type
+		summarizeBy: none
+		sourceColumn: Cost Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reversed
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d2c0ef31-e815-42c4-8a11-07d1fbf11f95
+		sourceLineageTag: Reversed
+		summarizeBy: sum
+		sourceColumn: Reversed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allocated Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: af67b91e-a1e7-40fd-99fd-29fccba6384f
+		sourceLineageTag: Allocated Date
+		summarizeBy: none
+		sourceColumn: Allocated Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Order Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e7d715c0-f358-4fba-8fc4-bdae907a96ac
+		sourceLineageTag: Order Type
+		summarizeBy: none
+		sourceColumn: Order Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ship Cost Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 24d2b971-b23b-488f-ac8b-89399d6e0dc2
+		sourceLineageTag: Ship Cost Type
+		summarizeBy: none
+		sourceColumn: Ship Cost Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bbea671e-acff-45e1-b07a-9e783d783ded
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5a622889-927b-4ae3-ac56-0e89f6e71af2
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Batch
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 883c0678-9c00-4f45-8476-7502ebd5cc61
+		sourceLineageTag: Batch
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 016150ae-7b74-4ab3-bd63-9e20084f72c9
+		sourceLineageTag: Lot
+		summarizeBy: none
+		sourceColumn: Lot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 626787bf-465a-494b-a6b4-5b96b945627a
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Allocated Amount'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 27f5b84b-5ba5-4507-a089-43f7c89e1be0
+		sourceLineageTag: Allocated Amount
+		summarizeBy: sum
+		sourceColumn: Allocated Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Allocated Amount CAD'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ce41efba-eddb-43bb-b581-eadb8754dbec
+		sourceLineageTag: Allocated Amount CAD
+		summarizeBy: sum
+		sourceColumn: Allocated Amount CAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8519c921-5482-4212-a83b-7f56621e5a33
+		sourceLineageTag: Invoice
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: a1f58964-ebc6-4689-a4a7-6937f79a9e62
+		sourceLineageTag: Invoice Date
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 836beee4-122e-4c8f-a2b0-b7576a1a2ff0
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f3f34eeb-30b7-4aa3-ad8d-100d5fab6d57
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Doc Num'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 92b1c74e-8029-4022-a5a5-2b85029ca738
+		sourceLineageTag: Doc Num
+		summarizeBy: none
+		sourceColumn: Doc Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 463ae56e-898a-4041-95c1-364a885419e5
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purch Price'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5968de94-798b-49f1-9f81-3f27494451dd
+		sourceLineageTag: Purch Price
+		summarizeBy: sum
+		sourceColumn: Purch Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purch Amount'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 70e6c92c-7acf-42b4-8362-740eecda8e11
+		sourceLineageTag: Purch Amount
+		summarizeBy: sum
+		sourceColumn: Purch Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Purch Amount CAD'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 04d2cb23-d6d0-43b5-89ec-5d48849b34de
+		sourceLineageTag: Purch Amount CAD
+		summarizeBy: sum
+		sourceColumn: Purch Amount CAD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Volumn
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 0a50a034-2388-43d4-b04d-a940dd88fe58
+		sourceLineageTag: Volumn
+		summarizeBy: sum
+		sourceColumn: Volumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Voyage
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 72c6564d-ed55-4c70-b13f-c5120d09304d
+		sourceLineageTag: Voyage
+		summarizeBy: none
+		sourceColumn: Voyage
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Width'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 26e47f29-d24d-4577-9d0b-78af43988857
+		sourceLineageTag: Gross Width
+		summarizeBy: sum
+		sourceColumn: Gross Width
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Depth'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a49cfee6-d4ec-4bd3-843f-eb09a847ba5e
+		sourceLineageTag: Gross Depth
+		summarizeBy: sum
+		sourceColumn: Gross Depth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Height'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 97e8a314-bbe0-48e2-9c5d-d37112883bfc
+		sourceLineageTag: Gross Height
+		summarizeBy: sum
+		sourceColumn: Gross Height
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Item Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6bfbe15a-436d-4500-b33e-4b5547c1496e
+		sourceLineageTag: Item Name
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PurchAddCostAllocation = entity
+		mode: directLake
+		source
+			entityName: PurchAddCostAllocation
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,67 @@
+table prm_Dims
+	lineageTag: e57d136c-d29d-4132-9c60-58965d6e756b
+
+	column prm_Dims_TurnOver
+		lineageTag: aeed98cd-456d-4a18-a908-117b552e47ea
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Dims_TurnOver Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Dims_TurnOver Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims_TurnOver Fields'
+		isHidden
+		lineageTag: 8d343738-2204-4375-a45c-847208d464f7
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Dims_TurnOver Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims_TurnOver Order'
+		isHidden
+		formatString: 0
+		lineageTag: d718759c-eb9b-4092-b614-329e897e76f2
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dims =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Dims'[prm_Dims_TurnOver], "Site"), "Site",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims_TurnOver], "Location"), "Location",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims_TurnOver], "Storage"), "Storage",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims_TurnOver], "Sub"), "Sub-Category",
+			    CONTAINSSTRING('prm_Dims'[prm_Dims_TurnOver], "Category"), "Category",
+			    BLANK()
+			)
+		lineageTag: 9cdf1e33-f0dd-46ba-b923-20099198894a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Dims = calculated
+		mode: import
+		source =
+				{
+				    ("Site", NAMEOF('Site'[Site]), 0),
+				    ("Location", NAMEOF('Locations'[Location]), 1),
+				    ("Storage Cond", NAMEOF('Items'[Storage Cond]), 2),
+				    ("Category", NAMEOF('Items'[Category]), 3),
+				    ("Sub-Category", NAMEOF('Items'[Sub-Category]), 4)
+				}
+
+	annotation PBI_Id = 861b6c1fec8243bd936e55e5087ce8bd
+

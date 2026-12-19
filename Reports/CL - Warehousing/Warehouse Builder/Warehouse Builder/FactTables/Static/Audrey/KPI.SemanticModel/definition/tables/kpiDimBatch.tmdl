@@ -1,0 +1,77 @@
+table kpiDimBatch
+	lineageTag: 6dc67328-02e6-4629-9841-5f4ca7a69948
+	sourceLineageTag: [datamart].[kpiDimBatch]
+
+	column BatchKey
+		dataType: string
+		lineageTag: a1202199-42a3-4e8c-8618-9cf99fc8ddca
+		sourceLineageTag: BatchKey
+		summarizeBy: none
+		sourceColumn: BatchKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: fc7233d0-b9e1-47f4-96ae-661aa8b3e22d
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		lineageTag: 785f2b43-a605-457c-8bc7-43aeaecbbf43
+		sourceLineageTag: BatchID
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispositioncode
+		dataType: string
+		lineageTag: 0737542b-fcee-4f62-aad3-14e0803d9cbe
+		sourceLineageTag: dispositioncode
+		summarizeBy: none
+		sourceColumn: dispositioncode
+
+		annotation SummarizationSetBy = Automatic
+
+	column bestbeforedate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1ef6909f-1898-437c-92dd-e7df482908cf
+		sourceLineageTag: bestbeforedate
+		summarizeBy: none
+		sourceColumn: bestbeforedate
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturingdate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d123f605-5cd1-4728-8ba8-69f0ad40be90
+		sourceLineageTag: manufacturingdate
+		summarizeBy: none
+		sourceColumn: manufacturingdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column shelfadvicedate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ca67e33b-92f1-4faa-a39e-022485a1b980
+		sourceLineageTag: shelfadvicedate
+		summarizeBy: none
+		sourceColumn: shelfadvicedate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiDimBatch = entity
+		mode: directLake
+		source
+			entityName: kpiDimBatch
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

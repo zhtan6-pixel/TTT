@@ -1,0 +1,105 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "40efe7dde7eff3f182a3",
+    "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "height": 122,
+        "width": 300,
+        "tabOrder": 0
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Team"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Team",
+                            "nativeQueryRef": "Team1"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Demand Weekly"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Demand Weekly",
+                            "nativeQueryRef": "Demand",
+                            "displayName": "Demand"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Actual Weekly"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Actual Weekly",
+                            "nativeQueryRef": "Actual",
+                            "displayName": "Actual"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                    }
+                                },
+                                "Property": "Demand Weekly"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 1,
+                                            "Percent": 0.4
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

@@ -1,0 +1,78 @@
+table Calendar
+	lineageTag: 014cb12f-befe-4ff3-a97c-6323698a7a96
+	sourceLineageTag: [datamart].[Calendar]
+
+	column Key
+		dataType: string
+		lineageTag: 5475c492-74af-4284-be18-b89110bbdcd2
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 94674865-5174-4b86-9d1c-fab38f68de2c
+		sourceLineageTag: Year
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: e17fd755-5e56-48ac-a696-8fcca4f377b4
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		lineageTag: f087f233-5f0c-4d21-b12d-3c1f76b1b10b
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 44bd3d4a-42e7-46ec-8353-f97f767fb404
+		sourceLineageTag: Week Start
+		summarizeBy: none
+		sourceColumn: Week Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week End'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 84d482c6-1065-4f34-8fd7-3164fcaf91f4
+		sourceLineageTag: Week End
+		summarizeBy: none
+		sourceColumn: Week End
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToFiscWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c95a553-67c8-4232-914b-d9a5999d2443
+		sourceLineageTag: YearToFiscWeek
+		summarizeBy: sum
+		sourceColumn: YearToFiscWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = entity
+		mode: directLake
+		source
+			entityName: Calendar
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

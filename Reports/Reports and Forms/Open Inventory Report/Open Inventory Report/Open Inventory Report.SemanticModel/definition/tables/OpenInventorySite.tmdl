@@ -1,0 +1,98 @@
+table OpenInventorySite
+	lineageTag: d191d770-2fad-44dc-bfb4-3123a2070e8d
+	sourceLineageTag: [master].[OpenInventorySite]
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 591187b4-6d20-4ede-8974-a372fabb806b
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c17c111f-bcbd-43fa-b030-ba096a9f5dda
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4a07fd76-2fa7-4cdc-a90a-b5a09f80fc5c
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a89ab6e9-5e20-442b-9f21-5c2a870cde43
+		sourceLineageTag: OpenQty
+		summarizeBy: sum
+		sourceColumn: OpenQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column NotInvoicedQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ce67a5be-93dc-41e8-9ac0-50c5c9a7984c
+		sourceLineageTag: NotInvoicedQty
+		summarizeBy: sum
+		sourceColumn: NotInvoicedQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column RecvNotInvoicedQty
+		dataType: double
+		formatString: #,0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 232fe91d-76e9-4171-8422-63b5c1894825
+		sourceLineageTag: RecvNotInvoicedQty
+		summarizeBy: sum
+		sourceColumn: RecvNotInvoicedQty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a6f50031-8d0c-45e1-baab-632e88c9c1b7
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OpenInventorySite = entity
+		mode: directLake
+		source
+			entityName: OpenInventorySite
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

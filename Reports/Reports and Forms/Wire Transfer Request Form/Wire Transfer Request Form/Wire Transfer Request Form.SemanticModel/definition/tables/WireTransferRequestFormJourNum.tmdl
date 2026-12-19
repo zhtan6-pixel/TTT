@@ -1,0 +1,23 @@
+table WireTransferRequestFormJourNum
+	lineageTag: 4e2bbed7-3b11-4596-9773-2aa9f9669dca
+	sourceLineageTag: [master].[WireTransferRequestFormJourNum]
+
+	column JournalNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6dec5952-2ae8-425b-a97b-1754fa90ece1
+		sourceLineageTag: JournalNum
+		summarizeBy: none
+		sourceColumn: JournalNum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WireTransferRequestFormJourNum = entity
+		mode: directLake
+		source
+			entityName: WireTransferRequestFormJourNum
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

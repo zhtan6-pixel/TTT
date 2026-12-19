@@ -1,0 +1,135 @@
+table GrowthCalc
+	lineageTag: 35f7aac6-1fec-429f-8535-bd3a576afd2f
+
+	calculationGroup
+
+		calculationItem Growth = ```
+				
+				VAR MaxY = MAXX ( VALUES ( YearComparision_Tbl[Year Picked] ), YearComparision_Tbl[Year Picked] )
+				
+				VAR CY = SELECTEDVALUE ( 'YrPrd_Calendar'[Year] )
+				VAR LY = CY - 1
+				
+				VAR CY_Value =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        ALLEXCEPT ( 'YrPrd_Calendar', 'YrPrd_Calendar'[Period] ),
+				        'YrPrd_Calendar'[Year] = CY
+				    )
+				
+				VAR LY_Value =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        ALLEXCEPT ( 'YrPrd_Calendar', 'YrPrd_Calendar'[Period] ),
+				        'YrPrd_Calendar'[Year] = LY
+				    )
+				
+				VAR Calc =
+				    SWITCH (
+				        TRUE (),
+				        LY_Value = 0 && CY_Value = 0, 0,
+				        LY_Value = 0 && CY_Value <> 0, CY_Value,
+				        LY_Value < 0 && CY_Value = 0, 0,
+				        CY_Value - LY_Value
+				    )
+				
+				VAR Result =
+				    IF (
+				        ( ISFILTERED ( YearComparision_Tbl[Year Picked] )
+				          || ISFILTERED ( YearComparision_Tbl[Comparision] ) )
+				        && HASONEVALUE ( 'YrPrd_Calendar'[Year] )
+				        && CY = MaxY,
+				        Calc,
+				        BLANK ()
+				    )
+				
+				RETURN
+				IF (
+				    SELECTEDMEASURENAME () = "CF_Indicator",
+				    SELECTEDMEASURE (),
+				    IF ( NOT ISBLANK ( Result ) && Result <> 0, Result, BLANK () )
+				)
+				
+				
+				```
+
+		calculationItem Growth% = ```
+				
+				VAR MaxY = MAXX ( VALUES ( YearComparision_Tbl[Year Picked] ), YearComparision_Tbl[Year Picked] )
+				
+				VAR CY = SELECTEDVALUE ( 'YrPrd_Calendar'[Year] )
+				VAR LY = CY - 1
+				
+				VAR CY_Value =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        ALLEXCEPT ( 'YrPrd_Calendar', 'YrPrd_Calendar'[Period] ),
+				        'YrPrd_Calendar'[Year] = CY
+				    )
+				
+				VAR LY_Value =
+				    CALCULATE (
+				        SELECTEDMEASURE (),
+				        ALLEXCEPT ( 'YrPrd_Calendar', 'YrPrd_Calendar'[Period] ),
+				        'YrPrd_Calendar'[Year] = LY
+				    )
+				
+				VAR Calc =
+				    SWITCH(
+				        TRUE(),
+				        LY_Value = 0 && CY_Value = 0, 0,
+				        LY_Value = 0 && CY_Value > 0, 1,
+				        LY_Value = 0 && CY_Value < 0, -1,
+				        LY_Value < 0 && CY_Value = 0, 0,
+				        (
+				            LY_Value < 0 && CY_Value > 0) || 
+				            (LY_Value < 0 && CY_Value < 0
+				        ), DIVIDE(CY_Value, ABS(LY_Value), BLANK()) - 1,
+				        DIVIDE(CY_Value, LY_Value, BLANK()) - 1
+				    )
+				
+				VAR Result =
+				    IF (
+				        ( ISFILTERED ( YearComparision_Tbl[Year Picked] )
+				          || ISFILTERED ( YearComparision_Tbl[Comparision] ) )
+				        && HASONEVALUE ( 'YrPrd_Calendar'[Year] )
+				        && CY = MaxY,
+				        Calc,
+				        BLANK ()
+				    )
+				
+				RETURN
+				IF (
+				    SELECTEDMEASURENAME () = "CF_Indicator",
+				    SELECTEDMEASURE (),
+				    IF ( NOT ISBLANK ( Result ) && Result <> 0, Result, BLANK () )
+				)
+				
+				
+				```
+
+			formatStringDefinition = "0.00%"
+
+		calculationItem Base = SELECTEDMEASURE()
+
+	column Growth
+		dataType: string
+		lineageTag: 49efe1ac-5e1c-48a3-95f5-a1b9d746ff7f
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 58d859e4-3ca7-4184-884a-6dfa2745156d
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GrowthCalc = calculationGroup
+		mode: import
+

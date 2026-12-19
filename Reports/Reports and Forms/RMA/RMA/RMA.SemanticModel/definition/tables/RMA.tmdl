@@ -1,0 +1,153 @@
+table RMA
+	lineageTag: 28d66d32-e276-4261-8ce7-8cb96c31bf5e
+	sourceLineageTag: [master].[RMA]
+
+	column rmanumber
+		dataType: string
+		lineageTag: 5d87eeb2-0607-40cb-a270-f7dc0fa83755
+		sourceLineageTag: rmanumber
+		summarizeBy: none
+		sourceColumn: rmanumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_order
+		dataType: string
+		lineageTag: 6dff33b8-5567-4aa0-8304-94c7c223313e
+		sourceLineageTag: return_order
+		summarizeBy: none
+		sourceColumn: return_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemid
+		dataType: string
+		lineageTag: dba6c7f9-391f-447d-bba8-91c339a97e73
+		sourceLineageTag: itemid
+		summarizeBy: none
+		sourceColumn: itemid
+
+		annotation SummarizationSetBy = Automatic
+
+	column itemname
+		dataType: string
+		lineageTag: 41ef7a48-76fc-46b2-8272-91d888bb3f94
+		sourceLineageTag: itemname
+		summarizeBy: none
+		sourceColumn: itemname
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_SalesOrder
+		dataType: string
+		lineageTag: 59a40ebd-75f8-46d8-9bac-3021414df6d7
+		sourceLineageTag: origin_SalesOrder
+		summarizeBy: none
+		sourceColumn: origin_SalesOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column custaccount
+		dataType: string
+		lineageTag: bf1b3331-bc54-4517-bff3-725ff493bf4d
+		sourceLineageTag: custaccount
+		summarizeBy: none
+		sourceColumn: custaccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column cust_name
+		dataType: string
+		lineageTag: faf565fa-0c67-4964-ac68-554c0837eff4
+		sourceLineageTag: cust_name
+		summarizeBy: none
+		sourceColumn: cust_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column createddatetime
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b344d09c-3685-4367-8879-08e6c53fa9c8
+		sourceLineageTag: createddatetime
+		summarizeBy: none
+		sourceColumn: createddatetime
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column returnreasoncodeid
+		dataType: string
+		lineageTag: 81fce589-dd37-467b-9aa7-c28d726ae3a1
+		sourceLineageTag: returnreasoncodeid
+		summarizeBy: none
+		sourceColumn: returnreasoncodeid
+
+		annotation SummarizationSetBy = Automatic
+
+	column salesresponsible
+		dataType: string
+		lineageTag: c37f87b1-7e8d-47f8-8347-1747d7fc34ee
+		sourceLineageTag: salesresponsible
+		summarizeBy: none
+		sourceColumn: salesresponsible
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNumber
+		dataType: string
+		lineageTag: 5172e12a-cdc8-4c56-bb86-6181306d73dd
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver
+		dataType: string
+		lineageTag: 4ced223f-c5df-4575-bf41-144eb737d8eb
+		sourceLineageTag: driver
+		summarizeBy: none
+		sourceColumn: driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column pickerid
+		dataType: string
+		lineageTag: 2ee838e5-05d8-439f-b7d0-b9bb1182c383
+		sourceLineageTag: pickerid
+		summarizeBy: none
+		sourceColumn: pickerid
+
+		annotation SummarizationSetBy = Automatic
+
+	column picker
+		dataType: string
+		lineageTag: 21d64963-6dba-415c-b11d-f38eb324cc25
+		sourceLineageTag: picker
+		summarizeBy: none
+		sourceColumn: picker
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: ced37f53-3605-402d-8852-5a842e1bfd13
+		sourceLineageTag: period
+		summarizeBy: none
+		sourceColumn: period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RMA = entity
+		mode: directLake
+		source
+			entityName: RMA
+			schemaName: master
+			expressionSource: 'DirectLake - Reporting'
+

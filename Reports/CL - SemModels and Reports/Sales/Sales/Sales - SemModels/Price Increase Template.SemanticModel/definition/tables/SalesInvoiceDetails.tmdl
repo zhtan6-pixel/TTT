@@ -1,0 +1,438 @@
+table SalesInvoiceDetails
+	lineageTag: 41264316-5daa-42f7-a856-63f9585676cb
+	sourceLineageTag: [datamart].[SalesInvoiceDetails]
+
+	measure 'Site Match Flag' =
+			
+			VAR CurrentSite = SELECTEDVALUE('SalesInvoiceDetails'[Site])
+			VAR LCL_WMT = SELECTEDVALUE('products_sales_price_list'[accountrelation])
+			VAR PriceListSite = LEFT(SELECTEDVALUE('products_sales_price_list'[site]), 2)
+			RETURN
+			    IF(
+			        LCL_WMT IN {"LCL", "WMT"},
+			        1,
+			        IF(CurrentSite = PriceListSite, 1, 0)
+			    )
+		formatString: 0
+		lineageTag: 6206d32a-dad0-4433-982e-0a4cafd456a5
+
+	measure 'Total Amount' = SUM(SalesInvoiceDetails[Amount])
+		lineageTag: 61ab79f7-f15d-435f-be0a-236f720efe55
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Qty' = sum(SalesInvoiceDetails[Quantity])
+		lineageTag: d0ff2f30-5efd-4ec4-8ca7-6a00d4e8318d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' = sum(SalesInvoiceDetails[Cost])
+		lineageTag: 3b23f372-27e5-4838-9ff3-200861d10d53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Unit Cost (past 14 days)' =
+			VAR today = TODAY()
+				RETURN
+				CALCULATE(
+				    DIVIDE([Total Cost], [Total Qty], 0),
+				    DATESINPERIOD('calendars'[date], today, -14, DAY)
+				)
+		lineageTag: f311a5e8-d10f-4542-b5f5-06f3dca6751d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Unit Cost (past 180 days)' =
+			VAR today = TODAY()
+				RETURN
+				CALCULATE(
+				    DIVIDE([Total Cost], [Total Qty], 0),
+				    DATESINPERIOD('calendars'[date], today, -180, DAY)
+				)
+		lineageTag: fe2ecea4-2ca6-4d93-9d52-5dc74684205a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qty (past 180 days)' =
+			VAR today = TODAY()
+				RETURN
+				CALCULATE(
+				    [Total Qty],
+				    DATESINPERIOD('calendars'[date], today, -180, DAY)
+				)
+		lineageTag: ab085b52-d731-4164-8a58-e30c280151be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Amount (past 180 days)' =
+			VAR today = TODAY()
+				RETURN
+				CALCULATE(
+				    [Total Amount],
+				    DATESINPERIOD('calendars'[date], today, -180, DAY)
+				)
+		lineageTag: fe06fb6a-9eb9-4a07-aa6d-1e77e7f350dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Price (Last Period)' =
+			VAR EndDate = TODAY() - WEEKDAY(TODAY(), 1)
+				RETURN
+				CALCULATE(
+				    DIVIDE([Total Amount], [Total Qty], 0),
+				    DATESINPERIOD('calendars'[date], EndDate, -7, DAY)
+				)
+		lineageTag: 52e926dd-66f8-43aa-95e6-a07c8a267a9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Unit Price (past 14 days)' =
+			VAR today = TODAY()
+				RETURN
+				CALCULATE(
+				    DIVIDE([Total Amount], [Total Qty], 0),
+				    DATESINPERIOD('calendars'[date], today, -14, DAY)
+				)
+		lineageTag: 84697404-c4cf-411f-a2ea-d742fc584ea1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin (past 14 days)' =
+			IF(
+			        ISBLANK([Avg Unit Cost (past 14 days)]) || ISBLANK([Avg Unit Price (past 14 days)]),
+			        BLANK(),
+			        1 - DIVIDE([Avg Unit Cost (past 14 days)], [Avg Unit Price (past 14 days)], BLANK())
+			    )
+		lineageTag: e4da01b8-5443-4187-aca6-4bd8971e5f32
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Current Price' = ```
+			VAR CurrentItem = SELECTEDVALUE('SalesInvoiceDetails'[Item])
+			VAR CurrentSite = SELECTEDVALUE('SalesInvoiceDetails'[Site])
+			
+			RETURN
+			CALCULATE(
+			    MAX('products_sales_price_list'[amount]),
+			    FILTER(
+			        'products_sales_price_list',
+			        'products_sales_price_list'[itemrelation] = CurrentItem && 'products_sales_price_list'[site] = CurrentSite && 
+			        (
+			            LEFT('products_sales_price_list'[site], 2) = CurrentSite ||
+			            'products_sales_price_list'[accountrelation] IN {"LCL", "WMT"}
+			        )
+			    )
+			)
+			```
+		lineageTag: 14baac65-723f-4235-beee-6f18856ce645
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Fiscal
+		dataType: string
+		lineageTag: 88961ee3-a6ae-4f69-a237-27f8ed7cda26
+		sourceLineageTag: Fiscal
+		summarizeBy: none
+		sourceColumn: Fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7cffc533-95ee-40e7-b4e9-1b629c904dbc
+		sourceLineageTag: Invoice Date
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Num'
+		dataType: string
+		lineageTag: d1f07545-ecda-4f4c-befc-aa59bdf6369a
+		sourceLineageTag: Invoice Num
+		summarizeBy: none
+		sourceColumn: Invoice Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Num'
+		dataType: string
+		lineageTag: 6e5c300e-239f-4894-a9f9-8d9e161d5ebc
+		sourceLineageTag: Order Num
+		summarizeBy: none
+		sourceColumn: Order Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Packing Slip'
+		dataType: string
+		lineageTag: 76470a5f-559d-4857-9ea7-484f916f5a88
+		sourceLineageTag: Packing Slip
+		summarizeBy: none
+		sourceColumn: Packing Slip
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RMA Num'
+		dataType: string
+		lineageTag: 32dcca4c-8ea2-44bf-9901-9a13e1a0fcab
+		sourceLineageTag: RMA Num
+		summarizeBy: none
+		sourceColumn: RMA Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ori Order Num'
+		dataType: string
+		lineageTag: 673e7848-023d-49b8-8fdf-1a8bfc26f47d
+		sourceLineageTag: Ori Order Num
+		summarizeBy: none
+		sourceColumn: Ori Order Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Wms Location'
+		dataType: string
+		lineageTag: 40a58f71-7a44-40e4-a440-80fcfe35c12c
+		sourceLineageTag: Wms Location
+		summarizeBy: none
+		sourceColumn: Wms Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 45f07d36-691e-4323-8869-33541ede1ff8
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: b169b0ef-284e-41dc-b9af-9db92e497aa9
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Account'
+		dataType: string
+		lineageTag: a4adc887-0f6c-4504-8bad-90b6e28d57f0
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inv Account'
+		dataType: string
+		lineageTag: a65f263a-73ce-46fa-b91b-c1a5cc236502
+		sourceLineageTag: Inv Account
+		summarizeBy: none
+		sourceColumn: Inv Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Type'
+		dataType: string
+		lineageTag: 79d5ba93-a735-476f-bf22-e5defb04c5eb
+		sourceLineageTag: Sales Type
+		summarizeBy: none
+		sourceColumn: Sales Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: 7f22ef8c-7828-4932-af8f-aad867c337c5
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: eda2daa2-9d80-43a9-a852-51eab4592792
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: 76266257-503a-4481-ba7c-64e190bf5d3b
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 9ccd0c92-68b9-4914-8b17-c5cc78963485
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cw Item'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bdf676f-5539-4a76-bbcb-6ff80275e2d3
+		sourceLineageTag: Cw Item
+		summarizeBy: sum
+		sourceColumn: Cw Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Unit'
+		dataType: string
+		lineageTag: dce4e0db-f4c8-4371-9dea-83969ee636a3
+		sourceLineageTag: Sales Unit
+		summarizeBy: none
+		sourceColumn: Sales Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: double
+		lineageTag: 9385ba85-56da-42b9-bd4a-438f7f0af9ff
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cw Quantity'
+		dataType: double
+		lineageTag: 618f3194-1a47-461b-a32e-3fb3fd418689
+		sourceLineageTag: Cw Quantity
+		summarizeBy: sum
+		sourceColumn: Cw Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cw Unit'
+		dataType: string
+		lineageTag: 0f3a9a5a-9386-400a-9cea-11181f5de59c
+		sourceLineageTag: Cw Unit
+		summarizeBy: none
+		sourceColumn: Cw Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cost
+		dataType: double
+		lineageTag: f982c015-b996-49a7-a51e-f9678d0bc59f
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Unit Cost'
+		dataType: double
+		lineageTag: 251d7f2d-e144-4953-8501-1f0cceb802b0
+		sourceLineageTag: Unit Cost
+		summarizeBy: sum
+		sourceColumn: Unit Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Batch
+		dataType: string
+		lineageTag: f80444d1-c563-4292-a21f-524f26bfc789
+		sourceLineageTag: Batch
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Best Before Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ee147e13-6733-4c97-a115-3eff92a03ab9
+		sourceLineageTag: Best Before Date
+		summarizeBy: none
+		sourceColumn: Best Before Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expired Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 18eeab85-ac39-48a1-be16-63292b151d43
+		sourceLineageTag: Expired Date
+		summarizeBy: none
+		sourceColumn: Expired Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: f6b316d5-0b74-4cd4-929f-0a3d1f209e24
+		sourceLineageTag: Unit Price
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Bottom Price'
+		dataType: double
+		lineageTag: 3a5b1c90-5a72-4e0c-bb5d-e83fc5aec2ab
+		sourceLineageTag: Bottom Price
+		summarizeBy: sum
+		sourceColumn: Bottom Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Bottom Price Amount'
+		dataType: double
+		lineageTag: e4633d72-db55-4874-97d9-fe3012b4b5dc
+		sourceLineageTag: Bottom Price Amount
+		summarizeBy: sum
+		sourceColumn: Bottom Price Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Amount
+		dataType: double
+		lineageTag: 9bef64c6-bccf-417d-9288-a2ca1df454a7
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition SalesInvoiceDetails = entity
+		mode: directLake
+		source
+			entityName: SalesInvoiceDetails
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+
+	changedProperty = Name
+

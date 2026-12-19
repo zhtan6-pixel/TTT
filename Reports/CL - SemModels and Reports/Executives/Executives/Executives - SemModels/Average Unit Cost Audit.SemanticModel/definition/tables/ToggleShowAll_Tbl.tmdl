@@ -1,0 +1,26 @@
+table ToggleShowAll_Tbl
+	lineageTag: d9b00dc3-3468-4139-beaa-d57a5f115111
+
+	measure IsShowAll = SELECTEDVALUE(ToggleShowAll_Tbl[Mode], "Filter by Threshold") = "Show All"
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7854e993-944a-42e8-b8db-9bdd8ebe938e
+
+	column Mode
+		lineageTag: 66c0ae9c-9042-4542-b203-edb859f6cc3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mode]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ToggleShowAll_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Mode", STRING,
+				    { {"Filter by Threshold"}, {"Show All"} }
+				)
+
+	annotation PBI_Id = 55409e564b9c43c987ae8644b678cf4a
+

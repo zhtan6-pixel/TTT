@@ -1,0 +1,82 @@
+table prm_CYMetrics
+	lineageTag: 3ddf9db3-b66f-43a0-a689-d701add8ec51
+
+	column prm_CYMetrics
+		lineageTag: 080c0f2b-c9ed-4c47-8519-1811e8e2559f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_CYMetrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_CYMetrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_CYMetrics Fields'
+		isHidden
+		lineageTag: 4f688953-932e-48c2-a29b-c7c035c1ceec
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_CYMetrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_CYMetrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: c6154458-9709-43bd-9c7d-7e695e4df8df
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_CYMetrics'[prm_CYMetrics], "Net Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_CYMetrics'[prm_CYMetrics], "Net Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_CYMetrics'[prm_CYMetrics], "Net Margin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_CYMetrics'[prm_CYMetrics], "Quantity Sold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_CYMetrics'[prm_CYMetrics], "Customer Count"), "Customer Count",
+			    BLANK()
+			)
+		lineageTag: 2cb382c4-eafe-4db8-b72f-cd146342f68a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Include_Cols =
+			
+			SWITCH(
+			    [prm_CYMetrics],
+			    "CY Customer Count", FALSE(),
+			    "CY Quantity Sold", FALSE(),
+			    "CY Rebates", FALSE(),
+			    TRUE()
+			)
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ca8a3c82-bb4a-4729-a8d7-1867d6ff20c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_CYMetrics = calculated
+		mode: import
+		source =
+				{
+				    ("CY Net Sales", NAMEOF('Measures_CY'[CY Net Sales]), 0),
+				    ("CY Net Profit", NAMEOF('Measures_CY'[CY Net Profit]), 1),
+				    ("CY Net Margin%", NAMEOF('Measures_CY'[CY Net Margin%]), 2),
+				    ("CY Quantity Sold", NAMEOF('Measures_CY'[CY Quantity Sold]), 3),
+				    ("CY Customer Count", NAMEOF('Measures_CY'[CY Customer Count]), 4)
+				}
+
+	annotation PBI_Id = eb15dbdccef74a9f920da6756a7ce5c5
+

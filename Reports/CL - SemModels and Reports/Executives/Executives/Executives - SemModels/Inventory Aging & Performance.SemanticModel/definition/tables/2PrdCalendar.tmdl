@@ -1,0 +1,85 @@
+table 2PrdCalendar
+	lineageTag: ccbdbd21-ca9c-41d0-9de5-062e05ce127e
+	sourceLineageTag: [datamart].[2PrdCalendar]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: fc0de043-11b6-4773-81ec-f852058c49d7
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrFiscFilter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5a618eae-6e16-4c4a-b8d2-1d9eef08ec10
+		sourceLineageTag: CurrFiscFilter
+		summarizeBy: sum
+		sourceColumn: CurrFiscFilter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		sourceProviderType: char
+		lineageTag: 765a795f-574f-4844-a396-b1fea3713000
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 87665343-d9e3-421c-be0a-62b9c9e8d82d
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 6f9214ba-4599-4aa7-af19-708dcec53e9f
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysInWeek
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d540dbc9-6064-4eb2-ad62-c2ea54606cad
+		sourceLineageTag: DaysInWeek
+		summarizeBy: sum
+		sourceColumn: DaysInWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fiscal
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: 00eb4cd4-6dbf-4f4d-b09e-35272124d820
+		sourceLineageTag: Fiscal
+		summarizeBy: none
+		sourceColumn: Fiscal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 2PrdCalendar = entity
+		mode: directLake
+		source
+			entityName: 2PrdCalendar
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

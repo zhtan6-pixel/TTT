@@ -1,0 +1,105 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "ccd76c95ece376557fff",
+    "position": {
+        "x": 38.35227272727272,
+        "y": 316.02272727272725,
+        "z": 13000,
+        "height": 266.9318181818182,
+        "width": 590.625,
+        "tabOrder": 13000
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "DimFiscalPeriod"
+                                        }
+                                    },
+                                    "Property": "fiscalyear"
+                                }
+                            },
+                            "queryRef": "DimFiscalPeriod.fiscalyear",
+                            "nativeQueryRef": "Sum of fiscalyear",
+                            "active": true,
+                            "format": "G"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "DimFiscalPeriod"
+                                        }
+                                    },
+                                    "Property": "fiscalmonth"
+                                }
+                            },
+                            "queryRef": "DimFiscalPeriod.fiscalmonth",
+                            "nativeQueryRef": "Sum of fiscalmonth",
+                            "active": true
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer Cost Ratio %"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer Cost Ratio %",
+                            "nativeQueryRef": "Buyer Cost Ratio %",
+                            "format": "0.00 %;-0.00 %;0.00 %"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "lineStyles": [
+                {
+                    "properties": {
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

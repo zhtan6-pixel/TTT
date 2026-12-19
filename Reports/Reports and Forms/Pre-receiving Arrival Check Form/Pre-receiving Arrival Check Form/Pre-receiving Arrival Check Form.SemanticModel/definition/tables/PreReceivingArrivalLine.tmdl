@@ -1,0 +1,209 @@
+table PreReceivingArrivalLine
+	lineageTag: d66885fe-5226-40b4-a348-85378a0c2d9f
+	sourceLineageTag: [master].[PreReceivingArrivalLine]
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 435aed41-065e-4710-9092-c5cd4eba35f9
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8957f918-bd09-48e0-a653-4b5c713f332b
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hold
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a85b2c61-abde-4fad-9dfd-5043e86be4b1
+		sourceLineageTag: Hold
+		summarizeBy: none
+		sourceColumn: Hold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barcode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a700fdb0-b9e6-4d80-a720-d7d21fd3386e
+		sourceLineageTag: Barcode
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseBarcode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c2f9e5bb-fc9b-4726-a985-55db68735c6f
+		sourceLineageTag: CaseBarcode
+		summarizeBy: none
+		sourceColumn: CaseBarcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageCondition
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 17cb5888-a8c4-49a7-aeeb-3cc589397916
+		sourceLineageTag: StorageCondition
+		summarizeBy: none
+		sourceColumn: StorageCondition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: int64
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f19f0cc7-6939-4199-8b72-3768ef54ab9c
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 69f6a4b8-5ff7-47f4-ae41-b21f4475e686
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column CWQty
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7de13822-c165-45a8-9b70-941f5d8e5dac
+		sourceLineageTag: CWQty
+		summarizeBy: sum
+		sourceColumn: CWQty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CWUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 535c87d2-e016-4782-98c0-1facdfb845e8
+		sourceLineageTag: CWUnit
+		summarizeBy: none
+		sourceColumn: CWUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7e6c1e13-90d0-4084-b3c2-6247f7ce6b25
+		sourceLineageTag: Lot
+		summarizeBy: none
+		sourceColumn: Lot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pallet
+		dataType: string
+		sourceProviderType: varchar(51)
+		lineageTag: 3a1d0e85-8a82-4669-a5f3-8efef715edcc
+		sourceLineageTag: Pallet
+		summarizeBy: none
+		sourceColumn: Pallet
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryDate
+		dataType: string
+		sourceProviderType: varchar(40)
+		lineageTag: 447aeefd-5daf-4c2b-924c-3ee83edb7467
+		sourceLineageTag: ExpiryDate
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 29160237-43fc-46d7-8c8a-0f676b36d01a
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: 5c7a1f35-291a-4641-8d01-1d05f4807447
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingredient
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: 727aa78a-0141-4c9e-89f2-2963eefb937b
+		sourceLineageTag: Ingredient
+		summarizeBy: none
+		sourceColumn: Ingredient
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: f090e920-e8f1-4ced-9f55-a77a416a7fa6
+		sourceLineageTag: Weight
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductOrigin
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: ee45feb2-9c20-43f1-925e-4152334e3897
+		sourceLineageTag: ProductOrigin
+		summarizeBy: none
+		sourceColumn: ProductOrigin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDistributed
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: f1a64fa1-231a-4f0b-8225-b5afcc793f41
+		sourceLineageTag: ProductDistributed
+		summarizeBy: none
+		sourceColumn: ProductDistributed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PreReceivingArrivalLine = entity
+		mode: directLake
+		source
+			entityName: PreReceivingArrivalLine
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+table ProductCatalogPriceList
+	lineageTag: 9df54e2e-719c-46d8-adf2-357a93af7fa3
+	sourceLineageTag: [master].[ProductCatalogPriceList]
+
+	column PriceList
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7194e126-c041-4407-983b-a38970c6a178
+		sourceLineageTag: PriceList
+		summarizeBy: none
+		sourceColumn: PriceList
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductCatalogPriceList = entity
+		mode: directLake
+		source
+			entityName: ProductCatalogPriceList
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

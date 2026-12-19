@@ -1,0 +1,48 @@
+table 'Group By'
+	lineageTag: eaab1ca9-131b-49fb-9734-82d6ac9e8db3
+
+	column 'Group By'
+		lineageTag: 148fcfe7-e067-45fd-a0f4-b99871b9d024
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Group By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Group By Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Group By Fields'
+		isHidden
+		lineageTag: 48129e82-c4cf-4096-a7a8-cbbbc6dc2f6b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Group By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Group By Order'
+		isHidden
+		formatString: 0
+		lineageTag: 837371e5-ff36-483f-8cce-d6fa5e071877
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Group By' = calculated
+		mode: import
+		source =
+				{
+				    ("Days Since Received", NAMEOF('InventoryAgingReportInventoryOnHand'[DaysSinceReceived]), 0),
+				    ("Days Till Expired", NAMEOF('InventoryAgingReportInventoryOnHand'[DaysTillExpired]), 1)
+				}
+
+	annotation PBI_Id = d356908466704178b8b84191c0e87aff
+

@@ -1,0 +1,89 @@
+table prm_SalesMetrics
+	lineageTag: 656504bf-8d25-4eeb-95b8-033f26c2fc63
+
+	column prm_SalesMetrics
+		lineageTag: eec48af6-7c71-415d-9c07-b0895e53990b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_SalesMetrics Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_SalesMetrics Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_SalesMetrics Fields'
+		isHidden
+		lineageTag: cd007728-6d87-4902-9a03-ab10402893ed
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_SalesMetrics Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_SalesMetrics Order'
+		isHidden
+		formatString: 0
+		lineageTag: c45d7d63-e59f-46bd-b6bb-5c26e0fa8985
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics = ```
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Avg Cost"), "Avg Cost",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Gross Sales"), "Gross Sales",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Gross Profit"), "Gross Profit",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Gross Margin%"), "Gross Margin%",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Net Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Net Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Net Margin%"), "Net Margin%",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Sku"), "Sku",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Quantity Sold"), "Quantity Sold",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Customer Count"), "Customer Count",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Avg Unit Price"), "Avg Unit Price",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Cost"), "Cost",
+			    CONTAINSSTRING('prm_SalesMetrics'[prm_SalesMetrics], "Rebates"), "Rebates",        
+			    BLANK()
+			)
+			```
+		lineageTag: 1162b741-7ee7-4417-820b-be3e4ddf487f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_SalesMetrics = calculated
+		mode: import
+		source = ```
+				{
+				    ("Gross Sales", NAMEOF('Measures_General'[Gross Sales]), 0),
+				    ("Gross Profit", NAMEOF('Measures_General'[Gross Profit]), 1),
+				    ("Gross Margin%", NAMEOF('Measures_General'[Gross Margin%]), 2),
+				
+				    ("Net Sales", NAMEOF('Measures_General'[Net Sales]), 3),
+				    ("Net Profit", NAMEOF('Measures_General'[Net Profit]), 4),
+				    ("Net Margin%", NAMEOF('Measures_General'[Net Margin%]), 5),
+				
+				    ("Sku", NAMEOF('Measures_General'[Sku]), 6),
+				    ("Quantity Sold", NAMEOF('Measures_General'[Quantity Sold]), 7),
+				    ("Customer Count", NAMEOF('Measures_General'[Customer Count]), 8),
+				
+				    ("Avg Unit Price", NAMEOF('Measures_General'[Avg Unit Price]), 9),
+				    ("Rebates", NAMEOF('Measures_General'[Rebates]), 10),
+				    ("Cost", NAMEOF('Measures_General'[Cost]), 11),
+				
+				    ("Avg Cost", NAMEOF('Measures_General'[Avg Cost]), 12)    
+				}
+				```
+
+	annotation PBI_Id = af15bc2c6f3042a3b2b9f6b9e43159aa
+

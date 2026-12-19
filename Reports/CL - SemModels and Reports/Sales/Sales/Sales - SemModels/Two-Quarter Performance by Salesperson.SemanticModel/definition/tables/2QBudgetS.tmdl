@@ -1,0 +1,150 @@
+table 2QBudgetS
+	isHidden
+	lineageTag: 79b776a5-e3d2-44a6-ae27-ed582a6bd91a
+	sourceLineageTag: [datamart].[2QBudgetS]
+
+	column Key
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: f335ad8b-d0cb-4bdc-b7d7-252fe8cc7fae
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 8acf5c86-c701-4580-abbb-2ea31a598397
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 5264e168-94c1-44f5-9308-447ff4b2e691
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 9959f27c-20e7-420a-b1f3-076a9c1d0073
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 8fdfc79e-e942-4685-9550-9d2b10d45c09
+		sourceLineageTag: Market
+		summarizeBy: none
+		sourceColumn: Market
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(3)
+		lineageTag: 10b3f4aa-849c-4044-b238-78dd361894b2
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Sales'
+		dataType: double
+		isHidden
+		sourceProviderType: float
+		lineageTag: c87aa370-1900-4c1a-8e3a-fca1edf4b562
+		sourceLineageTag: Budget Sales
+		summarizeBy: sum
+		sourceColumn: Budget Sales
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Profit'
+		dataType: double
+		isHidden
+		sourceProviderType: float
+		lineageTag: 66fcf672-cb39-48a1-91a5-84b3cdd3750c
+		sourceLineageTag: Budget Profit
+		summarizeBy: sum
+		sourceColumn: Budget Profit
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Manager'
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(13)
+		lineageTag: c3b9a651-c5cb-47bf-90ac-32daf442af2f
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(21)
+		lineageTag: 24f084a2-37ec-42d3-8624-9f62ba9a45c1
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 2QBudgetS = entity
+		mode: directLake
+		source
+			entityName: 2QBudgetS
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

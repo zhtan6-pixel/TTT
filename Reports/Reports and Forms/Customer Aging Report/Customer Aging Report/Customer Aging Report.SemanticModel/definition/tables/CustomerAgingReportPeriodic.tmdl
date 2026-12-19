@@ -1,0 +1,249 @@
+table CustomerAgingReportPeriodic
+	lineageTag: 19c8e69e-f27e-4789-9790-98173c25f75e
+	sourceLineageTag: [master].[CustomerAgingReportPeriodic]
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(27)
+		lineageTag: 571295c0-db94-498d-988e-d2861518aad3
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b2b5dd8e-3f3f-44f3-84be-214aa27c6256
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0ad6474c-9d4a-4797-b5dd-880a5701ac8e
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d10f9a06-6891-4b4d-b239-06cb21c30279
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRep_invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2776ba35-2813-4f4b-8344-282691259b8a
+		sourceLineageTag: SalesRep_invoice
+		summarizeBy: none
+		sourceColumn: SalesRep_invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRep_order
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d01d4808-c4a1-4805-900f-d79e02759135
+		sourceLineageTag: SalesRep_order
+		summarizeBy: none
+		sourceColumn: SalesRep_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 17344799-d269-45ae-b413-5a6799763a5e
+		sourceLineageTag: InvoiceAccount
+		summarizeBy: none
+		sourceColumn: InvoiceAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCustomer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f503826f-d3d7-4d5e-86a2-726c88334ace
+		sourceLineageTag: OrderCustomer
+		summarizeBy: none
+		sourceColumn: OrderCustomer
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 4544f39e-05a3-4be7-af59-798ac417bea7
+		sourceLineageTag: TransDate
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 117ea37d-5695-4263-a409-87809681a6fc
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 53e80456-0561-4763-8c80-6eee14bdfb83
+		sourceLineageTag: InvNumber
+		summarizeBy: none
+		sourceColumn: InvNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 734eed90-b839-47cf-b83c-22073f4b98b2
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysAging
+		dataType: string
+		sourceProviderType: varchar(11)
+		lineageTag: 3bf598c9-d55c-41aa-8591-7a8b59cdfe38
+		sourceLineageTag: DaysAging
+		summarizeBy: none
+		sourceColumn: DaysAging
+		sortByColumn: DaysAgingOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysAgingOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: be7d5a10-5632-4731-81d9-9ba7ac91f9bc
+		sourceLineageTag: DaysAgingOrder
+		summarizeBy: sum
+		sourceColumn: DaysAgingOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: bfa2e858-4daf-4273-9519-d1dba6fa888e
+		sourceLineageTag: OpenAmt
+		summarizeBy: sum
+		sourceColumn: OpenAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: fdf59dd3-6508-4ad6-8050-ed5a482a4aed
+		sourceLineageTag: Group
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 10130cf5-4012-4638-806f-51f33a156ae5
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c410639f-d4ab-40f6-85ea-7650b2f84f69
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subsegment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 90cef510-91a8-4978-a999-568b3934d5d5
+		sourceLineageTag: Subsegment
+		summarizeBy: none
+		sourceColumn: Subsegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column recid
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 810f1327-25fa-475c-9bf0-88b715e66b72
+		sourceLineageTag: recid
+		summarizeBy: sum
+		sourceColumn: recid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column BigBanner
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 113bf22b-7a05-4596-bcff-5458ad709077
+		sourceLineageTag: BigBanner
+		summarizeBy: none
+		sourceColumn: BigBanner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerAgingReportPeriodic = entity
+		mode: directLake
+		source
+			entityName: CustomerAgingReportPeriodic
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

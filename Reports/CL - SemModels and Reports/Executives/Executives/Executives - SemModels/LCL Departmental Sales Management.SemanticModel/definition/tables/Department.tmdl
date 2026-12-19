@@ -1,0 +1,46 @@
+table Department
+	lineageTag: d3948c8c-3400-41b9-a8e4-a3fd641b7d3a
+
+	column Seq
+		formatString: 0
+		lineageTag: 6f4d6303-4f1c-44f2-9106-5726dbcfc165
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dpt
+		lineageTag: 07506f99-74bd-4b47-b94c-344ab0b7ef19
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dpt]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		lineageTag: 7a13c66b-8395-4d1b-aa25-319eb09219e0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Department = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Dpt", STRING,
+				    "Department", STRING,
+				    {
+				        {1 ,"FS", "1/ FS"},
+				        {2 ,"LCL", "2/ LCL"},
+				        {3 ,"Retail Others", "3/ Retail Others"},
+				        {4 ,"NonProfit", "4/ Others"}
+				    }
+				)
+
+	annotation PBI_Id = 8454506463cf4524be929f2e9cf5f371
+

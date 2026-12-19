@@ -1,0 +1,63 @@
+table prm_Budget
+	lineageTag: cd227389-19a3-4200-b62f-e9569fab6435
+
+	column prm_Budget
+		lineageTag: 293cc13a-317e-4634-87de-3fb22426a4db
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Budget Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Budget Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Budget Fields'
+		isHidden
+		lineageTag: fbe2a221-7e77-42c1-9d05-bcaad304402a
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Budget Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Budget Order'
+		isHidden
+		formatString: 0
+		lineageTag: c597e030-3002-48ca-91a9-7b2070518e73
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Budget'[prm_Budget], "Sales"), "Net Sales",
+			    CONTAINSSTRING('prm_Budget'[prm_Budget], "Profit"), "Net Profit",
+			    CONTAINSSTRING('prm_Budget'[prm_Budget], "Margin%"), "Net Margin%",
+			    BLANK()
+			)
+		lineageTag: 4c59c523-0fd5-4e65-b39c-2cb5e1f3d333
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Budget = calculated
+		mode: import
+		source =
+				{
+				    ("FinBud Net Sales", NAMEOF('Measures_CY'[FinBud Net Sales]), 0),
+				    ("FinBud Net Profit", NAMEOF('Measures_CY'[FinBud Net Profit]), 1),
+				    ("FinBud Net Margin%", NAMEOF('Measures_CY'[FinBud Net Margin%]), 2)
+				}
+
+	annotation PBI_Id = aa8a2757fd2f4da592c183c62f295c0b
+

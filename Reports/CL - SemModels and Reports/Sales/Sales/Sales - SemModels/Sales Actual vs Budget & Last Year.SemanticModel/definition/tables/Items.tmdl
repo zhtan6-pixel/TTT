@@ -1,0 +1,176 @@
+table Items
+	lineageTag: bc8ec7b6-adea-4094-ab3a-2a5e1b72e428
+	sourceLineageTag: [datamart].[Items]
+
+	column Item
+		dataType: string
+		lineageTag: 3987103f-13ef-4e95-8700-83db4cea3c73
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sage Item'
+		dataType: string
+		lineageTag: b0116abb-645a-448c-9086-e54c7b2c5f16
+		sourceLineageTag: Sage Item
+		summarizeBy: none
+		sourceColumn: Sage Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		lineageTag: 33d9bbe0-ce30-42d5-b8af-7531de01a0ee
+		sourceLineageTag: Item Name
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 320ddd9e-aa4a-404f-9d3e-3f2b09c1edcf
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CW Item'
+		dataType: int64
+		formatString: 0
+		lineageTag: aae5962b-6c8c-4d6b-a2fd-92e7ae21f7c4
+		sourceLineageTag: CW Item
+		summarizeBy: none
+		sourceColumn: CW Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub-Category Code'
+		dataType: string
+		lineageTag: d57fb243-71c7-4bb0-b0b2-1bd0b4904347
+		sourceLineageTag: Sub-Category Code
+		summarizeBy: none
+		sourceColumn: Sub-Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		lineageTag: 30e37f9c-23e0-4a12-817f-9d09ef485f63
+		sourceLineageTag: Sub-Category
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Code'
+		dataType: string
+		lineageTag: 71d49392-9f8e-4559-88a2-43e6f7927a21
+		sourceLineageTag: Category Code
+		summarizeBy: none
+		sourceColumn: Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: c3fb5850-cbe3-41a1-9b3c-15e8b677fc93
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Group'
+		dataType: string
+		lineageTag: b028b627-3125-4e2b-81f1-d0ed006cde72
+		sourceLineageTag: Item Group
+		summarizeBy: none
+		sourceColumn: Item Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: ce889ab2-ea0d-4b88-99fb-956cfdd276aa
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storage Cond'
+		dataType: string
+		lineageTag: baeed1aa-699f-4750-8a5a-3cd88e1a29d4
+		sourceLineageTag: Storage Cond
+		summarizeBy: none
+		sourceColumn: Storage Cond
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orig Country'
+		dataType: string
+		lineageTag: 61e88d29-0898-41b3-b1ec-fce936b1335f
+		sourceLineageTag: Orig Country
+		summarizeBy: none
+		sourceColumn: Orig Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column IOR
+		dataType: string
+		lineageTag: b039149c-4315-48b1-a17d-ba019dbffdd3
+		sourceLineageTag: IOR
+		summarizeBy: none
+		sourceColumn: IOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemInfo
+		dataType: string
+		lineageTag: 8f6b58d0-b9f5-4d6d-b2f8-01a888ff1c9d
+		sourceLineageTag: ItemInfo
+		summarizeBy: none
+		sourceColumn: ItemInfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ti
+		dataType: int64
+		formatString: 0
+		lineageTag: c857be36-3c9f-4aa4-96c2-01e762dfdf05
+		sourceLineageTag: Ti
+		summarizeBy: none
+		sourceColumn: Ti
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hi
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aa2dba4-7296-4f85-a747-171a41b10922
+		sourceLineageTag: Hi
+		summarizeBy: none
+		sourceColumn: Hi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Planner'
+		dataType: string
+		lineageTag: 25b4f739-9e74-4289-a90a-e4c54090cda7
+		sourceLineageTag: Inventory Planner
+		summarizeBy: none
+		sourceColumn: Inventory Planner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Items = entity
+		mode: directLake
+		source
+			entityName: Items
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

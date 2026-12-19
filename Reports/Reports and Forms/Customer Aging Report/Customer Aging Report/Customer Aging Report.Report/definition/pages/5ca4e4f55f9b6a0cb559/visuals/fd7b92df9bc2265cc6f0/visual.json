@@ -1,0 +1,165 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+    "name": "fd7b92df9bc2265cc6f0",
+    "position": {
+        "x": 1310.5696636925188,
+        "y": 0,
+        "z": 2000,
+        "height": 90.59711736444748,
+        "width": 189.43033630748113,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Sales Rep View As (periodic)"
+                                        }
+                                    },
+                                    "Property": "Sales Rep View As (periodic)"
+                                }
+                            },
+                            "queryRef": "Sales Rep View As (periodic).Sales Rep View As (periodic)",
+                            "nativeQueryRef": "Sales Rep View As",
+                            "active": true,
+                            "displayName": "Sales Rep View As"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Basic'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "selection": [
+                {
+                    "properties": {
+                        "strictSingleSelect": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "filter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "s",
+                                        "Entity": "Sales Rep View As (periodic)",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "In": {
+                                                "Expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "s"
+                                                                }
+                                                            },
+                                                            "Property": "Sales Rep View As (periodic) Fields"
+                                                        }
+                                                    }
+                                                ],
+                                                "Values": [
+                                                    [
+                                                        {
+                                                            "Literal": {
+                                                                "Value": "'''CustomerAgingReportPeriodic''[SalesRep_order]'"
+                                                            }
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        },
+                                        "Annotations": {
+                                            "filterExpressionMetadata": {
+                                                "expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Entity": "Sales Rep View As (periodic)"
+                                                                }
+                                                            },
+                                                            "Property": "Sales Rep View As (periodic)"
+                                                        }
+                                                    }
+                                                ],
+                                                "decomposedIdentities": {
+                                                    "values": [
+                                                        [
+                                                            {
+                                                                "0": [
+                                                                    {
+                                                                        "Literal": {
+                                                                            "Value": "'''CustomerAgingReportPeriodic''[SalesRep_order]'"
+                                                                        }
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ]
+                                                    ],
+                                                    "columns": [
+                                                        {
+                                                            "value": {
+                                                                "Column": {
+                                                                    "Expression": {
+                                                                        "SourceRef": {
+                                                                            "Entity": "Sales Rep View As (periodic)"
+                                                                        }
+                                                                    },
+                                                                    "Property": "Sales Rep View As (periodic) Fields"
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                },
+                                                "valueMap": [
+                                                    {
+                                                        "0": "SalesRep by Order"
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

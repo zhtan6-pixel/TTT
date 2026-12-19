@@ -1,0 +1,93 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "7befc5f8d0eee46ff71b",
+    "displayName": "On Order Adj. Details",
+    "displayOption": "FitToPage",
+    "height": 720,
+    "width": 1350,
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "1de24f4111822d1cceab",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemSearchReportOnOrderTrans"
+                            }
+                        },
+                        "Property": "DocStatus"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "i",
+                            "Entity": "ItemSearchReportOnOrderTrans",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "And": {
+                                    "Left": {
+                                        "Not": {
+                                            "Expression": {
+                                                "Comparison": {
+                                                    "ComparisonKind": 0,
+                                                    "Left": {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "i"
+                                                                }
+                                                            },
+                                                            "Property": "DocStatus"
+                                                        }
+                                                    },
+                                                    "Right": {
+                                                        "Literal": {
+                                                            "Value": "'Invoice'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "Right": {
+                                        "Not": {
+                                            "Expression": {
+                                                "Comparison": {
+                                                    "ComparisonKind": 0,
+                                                    "Left": {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "i"
+                                                                }
+                                                            },
+                                                            "Property": "DocStatus"
+                                                        }
+                                                    },
+                                                    "Right": {
+                                                        "Literal": {
+                                                            "Value": "'Canceled'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "howCreated": "User"
+            }
+        ]
+    }
+}

@@ -1,0 +1,192 @@
+table CustomerAgingReportCreditHold
+	lineageTag: 793053c7-bbee-4cbd-98c6-a200b786d323
+	sourceLineageTag: [master].[CustomerAgingReportCreditHold]
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 356f9a12-7e7a-49be-8ae9-8219d676940b
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e6b56da5-51f4-4d54-8861-01a857a3b3bb
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 76dd1726-afce-463b-b48c-431a311c956f
+		sourceLineageTag: InvAccount
+		summarizeBy: none
+		sourceColumn: InvAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCustomer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 722e70be-aff9-44ca-8e8a-9cbed856b6ad
+		sourceLineageTag: OrderCustomer
+		summarizeBy: none
+		sourceColumn: OrderCustomer
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 28e4cd86-ebed-423f-8996-da3b6d5dac6e
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRep
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ebeeb0db-8b36-45c6-bebe-9c7adfc3ce13
+		sourceLineageTag: SalesRep
+		summarizeBy: none
+		sourceColumn: SalesRep
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1b3d38e7-3055-4636-82ea-1d06360e1881
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 24a6ad1a-1444-4df1-8611-524ff8ee7156
+		sourceLineageTag: DueDate
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column GraceDueDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 489fca3a-ceb3-41e1-9a05-26b0cb592f2f
+		sourceLineageTag: GraceDueDate
+		summarizeBy: none
+		sourceColumn: GraceDueDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column TransAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: afe05886-947e-4ad6-94ed-d3d867de37ed
+		sourceLineageTag: TransAmt
+		summarizeBy: sum
+		sourceColumn: TransAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column SettleAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6032c8cb-0e8d-48bc-ba87-68aa29141b45
+		sourceLineageTag: SettleAmt
+		summarizeBy: sum
+		sourceColumn: SettleAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6de74f03-a416-4fdf-bb6f-61924b325414
+		sourceLineageTag: OpenAmt
+		summarizeBy: sum
+		sourceColumn: OpenAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a3e04c15-dca5-4263-8ad4-981d28938368
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column Invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7bd4606a-0d9a-4767-95a6-0a0d9b9aa6e1
+		sourceLineageTag: Invoice
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column CredManGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5c092e16-59dc-4fa2-a88a-c25145673e6e
+		sourceLineageTag: CredManGroup
+		summarizeBy: none
+		sourceColumn: CredManGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ba937a83-4c24-46a6-9fc0-7d6143d839c1
+		sourceLineageTag: Group
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerAgingReportCreditHold = entity
+		mode: directLake
+		source
+			entityName: CustomerAgingReportCreditHold
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

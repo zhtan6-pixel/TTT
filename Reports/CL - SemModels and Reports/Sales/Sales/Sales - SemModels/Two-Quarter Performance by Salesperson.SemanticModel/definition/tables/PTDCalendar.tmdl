@@ -1,0 +1,72 @@
+table PTDCalendar
+	lineageTag: 1dbb734a-6ae7-453e-ac96-3c7082ee84d5
+	sourceLineageTag: [datamart].[PTDCalendar]
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 4e67d990-5d42-4313-ae55-4f0aa0c892d7
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 2c576642-29db-47a4-a945-c70365d104c8
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 482d6beb-f87d-4fd7-904c-e60cd607557a
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: 46fbc1ea-44d1-42a1-9771-a6c129d0c5f2
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		sourceProviderType: char
+		lineageTag: c3a0b6e8-3674-4cf2-b7be-3d1d38cfdfb7
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PTDCalendar = entity
+		mode: directLake
+		source
+			entityName: PTDCalendar
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

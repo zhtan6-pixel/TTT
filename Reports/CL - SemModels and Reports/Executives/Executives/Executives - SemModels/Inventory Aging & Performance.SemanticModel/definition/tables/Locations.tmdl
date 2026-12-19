@@ -1,0 +1,43 @@
+table Locations
+	lineageTag: 517d944e-b73f-4b69-80d7-26dc34b98d8a
+	sourceLineageTag: [datamart].[Locations]
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c086c1ad-a7cb-4924-9c62-920a61b8ccf6
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 37c4cd86-bc70-41ba-b44b-c757e38af942
+		sourceLineageTag: Location Name
+		summarizeBy: none
+		sourceColumn: Location Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Location Type'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9df695cb-7963-41b1-b2e0-719f6380b908
+		sourceLineageTag: Location Type
+		summarizeBy: none
+		sourceColumn: Location Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Locations = entity
+		mode: directLake
+		source
+			entityName: Locations
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

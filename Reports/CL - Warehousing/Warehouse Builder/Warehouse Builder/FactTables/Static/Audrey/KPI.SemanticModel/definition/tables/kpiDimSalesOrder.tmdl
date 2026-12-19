@@ -1,0 +1,20 @@
+table kpiDimSalesOrder
+	lineageTag: 71cfb425-5fc5-408b-be59-1b732c0bec50
+	sourceLineageTag: [datamart].[kpiDimSalesOrder]
+
+	column SalesOrder
+		dataType: string
+		lineageTag: 865a2e92-97f7-452b-8687-c3c6a66dcb33
+		sourceLineageTag: SalesOrder
+		summarizeBy: none
+		sourceColumn: SalesOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiDimSalesOrder = entity
+		mode: directLake
+		source
+			entityName: kpiDimSalesOrder
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

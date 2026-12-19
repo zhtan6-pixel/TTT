@@ -1,0 +1,36 @@
+table Dims_v3_Tbl
+	lineageTag: 6d33c8f6-919c-40c1-a16a-104abaf3d44d
+
+	column Dims
+		lineageTag: 9bc37e40-cdac-4b20-8922-85ecaf8960a1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dims]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		lineageTag: df31cd82-94c9-40c4-9405-945b72278f51
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dims_v3_Tbl = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Dims", STRING,
+				    "Value", STRING,
+				    {
+				        {"Division", "1/ Division"},        
+				        {"Director v3", "2/ Director v3"},
+				        {"Department Breakdown v3", "3/ Dprt Breakdown v3"}
+				    }
+				)
+				```
+
+	annotation PBI_Id = b5a4822a9e5a4617a661bd82fc7d5762
+

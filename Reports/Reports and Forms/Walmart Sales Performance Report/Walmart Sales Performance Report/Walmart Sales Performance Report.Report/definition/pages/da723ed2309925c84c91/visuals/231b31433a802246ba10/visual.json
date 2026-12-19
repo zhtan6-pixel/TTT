@@ -1,0 +1,426 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "231b31433a802246ba10",
+    "position": {
+        "x": 0,
+        "y": 70.6588881262869,
+        "z": 1000,
+        "height": 648.8675360329445,
+        "width": 1450,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "CustomerCode"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.CustomerCode",
+                            "nativeQueryRef": "CustomerCode"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "CustomerName"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.CustomerName",
+                            "nativeQueryRef": "CustomerName"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "InvoiceDate"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.InvoiceDate",
+                            "nativeQueryRef": "InvoiceDate"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "InvoiceNum"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.InvoiceNum",
+                            "nativeQueryRef": "InvoiceNum"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "CustomerRef"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.CustomerRef",
+                            "nativeQueryRef": "CustomerRef"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "ItemNo"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.ItemNo",
+                            "nativeQueryRef": "D365 #1",
+                            "displayName": "D365 #"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "ItemName"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.ItemName",
+                            "nativeQueryRef": "Description",
+                            "displayName": "Description"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "Unit"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.Unit",
+                            "nativeQueryRef": "Unit1"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "QtyOrder"
+                                }
+                            },
+                            "queryRef": "Sum(WalmartSalesPerformanceInvoices.QtyOrder)",
+                            "nativeQueryRef": "QtyOrder",
+                            "displayName": "Qty Ordered"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "QtyShipped"
+                                }
+                            },
+                            "queryRef": "Sum(WalmartSalesPerformanceInvoices.QtyShipped)",
+                            "nativeQueryRef": "QtyShipped",
+                            "displayName": "Qty Supplied"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "QtyBO"
+                                }
+                            },
+                            "queryRef": "Sum(WalmartSalesPerformanceInvoices.QtyBO)",
+                            "nativeQueryRef": "Qty BO",
+                            "displayName": "Qty BO"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "UnitPrice"
+                                }
+                            },
+                            "queryRef": "Sum(WalmartSalesPerformanceInvoices.UnitPrice)",
+                            "nativeQueryRef": "Unit Price",
+                            "displayName": "Unit Price"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "Fill Rate"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.Fill Rate",
+                            "nativeQueryRef": "Fill Rate1"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "WalmartSalesPerformanceInvoices"
+                                                }
+                                            },
+                                            "Property": "SalesLoss"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(WalmartSalesPerformanceInvoices.SalesLoss)",
+                            "nativeQueryRef": "BO Amount",
+                            "displayName": "BO Amount"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "WalmartSalesPerformanceInvoices"
+                                    }
+                                },
+                                "Property": "InvoiceNum"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "15D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D8ECFF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 1,
+                                            "Percent": 0
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D8ECFF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "93.4914675767918D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "WalmartSalesPerformanceInvoices.InvoiceNum"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "76.09387151129725D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "WalmartSalesPerformanceInvoices.CustomerCode"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "69.10088426770189D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Sum(WalmartSalesPerformanceInvoices.QtyOrder)"
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'BoldHeader'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

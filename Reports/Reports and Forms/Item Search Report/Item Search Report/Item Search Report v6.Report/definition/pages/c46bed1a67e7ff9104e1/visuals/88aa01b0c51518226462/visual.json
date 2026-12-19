@@ -1,0 +1,55 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "88aa01b0c51518226462",
+    "position": {
+        "x": 764.4131777625257,
+        "y": 0,
+        "z": 5000,
+        "height": 89.8764584763212,
+        "width": 185.31228551818805,
+        "tabOrder": 5000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemSearchReportBOMProduction"
+                                        }
+                                    },
+                                    "Property": "BatchNum"
+                                }
+                            },
+                            "queryRef": "ItemSearchReportBOMProduction.BatchNum",
+                            "nativeQueryRef": "Batch Num",
+                            "active": true,
+                            "displayName": "Batch Num"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

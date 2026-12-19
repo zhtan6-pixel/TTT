@@ -1,0 +1,90 @@
+table BudgetFinSummary
+	lineageTag: 5720d7a4-8ff6-4a83-b475-54bebec7b158
+	sourceLineageTag: [datamart].[BudgetFinSummary]
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 974727ec-79b6-4e33-b943-35e64dc8d1be
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(13)
+		lineageTag: 5e7268ff-34d9-43b3-84cf-29d81c3af055
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 770e2f79-dbed-44ca-a2f8-0416ea1a6873
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: a5b14a33-6be9-4a7b-9cb8-2e20ea74aace
+		sourceLineageTag: Period
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Sales'
+		dataType: double
+		sourceProviderType: float
+		lineageTag: dddcbd3f-eb62-4eff-b49e-6a27d3751109
+		sourceLineageTag: Net Sales
+		summarizeBy: sum
+		sourceColumn: Net Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Profit'
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 825cf51d-bd36-41ce-985b-204904a8d1a9
+		sourceLineageTag: Net Profit
+		summarizeBy: sum
+		sourceColumn: Net Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 6609c6fd-7c8d-452a-b860-4aa2cf4babed
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BudgetFinSummary = entity
+		mode: directLake
+		source
+			entityName: BudgetFinSummary
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

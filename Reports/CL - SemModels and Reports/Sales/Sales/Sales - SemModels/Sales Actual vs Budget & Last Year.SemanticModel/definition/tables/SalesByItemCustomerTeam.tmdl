@@ -1,0 +1,130 @@
+table SalesByItemCustomerTeam
+	lineageTag: d33b0a6f-5624-44d0-9b38-b448a080cff4
+	sourceLineageTag: [datamart].[SalesByItemCustomerTeam]
+
+	column Key
+		dataType: string
+		lineageTag: 56734c4b-ce92-457f-9771-0e9cd046a162
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		lineageTag: 9e41bb85-09b9-41dd-95ed-6e7897a2bbd9
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Account'
+		dataType: string
+		lineageTag: 6e5afb47-8c5a-4b71-be6c-9c08f9eea9d7
+		sourceLineageTag: Customer Account
+		summarizeBy: none
+		sourceColumn: Customer Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: cf66c884-e680-41c3-9d8c-30b6843fe065
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: 4379f007-7950-4d80-9cf3-ae3b30631a7a
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 7c1abacf-fcfa-4f6f-879f-aafa0223b578
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		lineageTag: 53464f1f-d741-441c-9415-2569638d7c47
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		lineageTag: d1b4ac6a-9f39-4f8f-9bc5-f7ce3402afdc
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		lineageTag: 20ba2608-9792-4ab4-bb78-fd012e1c99fa
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Sold'
+		dataType: double
+		lineageTag: 3a61bb71-d6e6-4758-95db-e17174a65f7d
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Var'
+		dataType: double
+		lineageTag: aebd45bb-52c4-45bf-91dd-61ba27418359
+		sourceLineageTag: Cost Var
+		summarizeBy: sum
+		sourceColumn: Cost Var
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rn
+		dataType: int64
+		formatString: 0
+		lineageTag: 62cef079-4673-4159-b906-7fa504bdbc71
+		sourceLineageTag: rn
+		summarizeBy: sum
+		sourceColumn: rn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesByItemCustomerTeam = entity
+		mode: directLake
+		source
+			entityName: SalesByItemCustomerTeam
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

@@ -1,0 +1,94 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "9e0bb7bae9838d20af6b",
+    "position": {
+        "x": 1197.4203990794367,
+        "y": 272.69720037429505,
+        "z": 2,
+        "height": 790.1226574947524,
+        "width": 693.9794137730457,
+        "tabOrder": 6
+    },
+    "visual": {
+        "visualType": "clusteredBarChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "ItemBuyerGroupID"
+                                }
+                            },
+                            "queryRef": "kpiDimPO.ItemBuyerGroupID",
+                            "nativeQueryRef": "ItemBuyerGroupID",
+                            "active": true
+                        }
+                    ]
+                },
+                "Series": {
+                    "projections": []
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "SC Margin%"
+                                }
+                            },
+                            "queryRef": "KPI Measure.SC Margin%",
+                            "nativeQueryRef": "SC Margin%",
+                            "format": "0.00 %;-0.00 %;0.00 %"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "KPI Measure"
+                                    }
+                                },
+                                "Property": "SC Margin%"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

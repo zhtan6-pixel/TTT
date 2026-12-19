@@ -1,0 +1,192 @@
+table VoyageCostEstimateInvoiceVoyageCost
+	lineageTag: 84827b7e-3d2f-44ea-bf3f-386d20f46eb1
+	sourceLineageTag: [master].[VoyageCostEstimateInvoiceVoyageCost]
+
+	column CostArea
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f67f4741-153c-4ad0-a25a-8aebaf7a0749
+		sourceLineageTag: CostArea
+		summarizeBy: none
+		sourceColumn: CostArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3b411443-84a3-41cf-b0a5-6fa8895de51d
+		sourceLineageTag: OrderNumber
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column VoyageNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4b5b97ea-310a-41d4-82a2-963fb281e477
+		sourceLineageTag: VoyageNumber
+		summarizeBy: none
+		sourceColumn: VoyageNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9a757c67-31a0-46c8-a379-7a726bb6b3b4
+		sourceLineageTag: CostType
+		summarizeBy: none
+		sourceColumn: CostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a3dc7d79-3d4c-4049-9297-449a9aff85c2
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostValue
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 57f68161-6489-48fd-b0f4-5141048dcb53
+		sourceLineageTag: CostValue
+		summarizeBy: sum
+		sourceColumn: CostValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstCost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 98d38600-a838-4534-bb57-6ee96a234f45
+		sourceLineageTag: EstCost
+		summarizeBy: sum
+		sourceColumn: EstCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstCurrency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 76155ea9-6f3b-4c2a-b2df-93a838b910ed
+		sourceLineageTag: EstCurrency
+		summarizeBy: none
+		sourceColumn: EstCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualCost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c65f02c4-994c-4920-9ae9-20528be970b7
+		sourceLineageTag: ActualCost
+		summarizeBy: sum
+		sourceColumn: ActualCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Currency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 07b4ddb0-ea5b-49a2-a001-0dea17702380
+		sourceLineageTag: Currency
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvCost
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 88730919-8e43-4727-b24e-5ba412ab2524
+		sourceLineageTag: InvCost
+		summarizeBy: sum
+		sourceColumn: InvCost
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a77ccab5-114e-45a0-96ff-77231dc036a4
+		sourceLineageTag: JournNum
+		summarizeBy: none
+		sourceColumn: JournNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 878baa3a-69dd-49c9-82f0-924fe2186ef8
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimatedBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 786783bc-abc8-414c-8cda-18daaf095ab0
+		sourceLineageTag: EstimatedBy
+		summarizeBy: none
+		sourceColumn: EstimatedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Invoice
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bed4380f-883d-48b9-b2e9-bc56cb1622dc
+		sourceLineageTag: Invoice
+		summarizeBy: none
+		sourceColumn: Invoice
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInvoiced
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 81164bbc-b4de-42e9-9437-74fb0ebd1d6a
+		sourceLineageTag: IsInvoiced
+		summarizeBy: none
+		sourceColumn: IsInvoiced
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e4d81b8f-2fbd-40f2-92f2-d0d14344eb90
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VoyageCostEstimateInvoiceVoyageCost = entity
+		mode: directLake
+		source
+			entityName: VoyageCostEstimateInvoiceVoyageCost
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

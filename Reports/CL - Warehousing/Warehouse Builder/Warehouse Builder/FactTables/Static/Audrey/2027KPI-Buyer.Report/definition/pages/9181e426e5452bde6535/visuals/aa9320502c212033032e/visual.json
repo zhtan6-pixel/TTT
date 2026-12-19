@@ -1,0 +1,263 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "aa9320502c212033032e",
+    "position": {
+        "x": 960.340909090909,
+        "y": 128.86363636363635,
+        "z": 6003,
+        "height": 449.4886363636363,
+        "width": 931.1931818181818,
+        "tabOrder": 6003
+    },
+    "visual": {
+        "visualType": "pivotTable",
+        "query": {
+            "queryState": {
+                "Rows": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "Requester"
+                                }
+                            },
+                            "queryRef": "kpiDimPO.Requester",
+                            "nativeQueryRef": "Requester",
+                            "active": true
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "PurchName"
+                                }
+                            },
+                            "queryRef": "kpiDimPO.PurchName",
+                            "nativeQueryRef": "PurchName",
+                            "active": true
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimItem"
+                                        }
+                                    },
+                                    "Property": "ItemID"
+                                }
+                            },
+                            "queryRef": "kpiDimItem.ItemID",
+                            "nativeQueryRef": "ItemID",
+                            "active": false
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "PONumber"
+                                }
+                            },
+                            "queryRef": "kpiDimPO.PONumber",
+                            "nativeQueryRef": "PONumber",
+                            "active": false
+                        }
+                    ]
+                },
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer FOB CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer FOB CAD",
+                            "nativeQueryRef": "Buyer FOB CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer Tariff CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer Tariff CAD",
+                            "nativeQueryRef": "Buyer Tariff CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer MMBC CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer MMBC CAD",
+                            "nativeQueryRef": "Buyer MMBC CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer Total Cost CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer Total Cost CAD",
+                            "nativeQueryRef": "Buyer Total Cost CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer Cost Ratio %"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer Cost Ratio %",
+                            "nativeQueryRef": "Buyer Cost Ratio %"
+                        }
+                    ]
+                }
+            }
+        },
+        "expansionStates": [
+            {
+                "roles": [
+                    "Rows"
+                ],
+                "levels": [
+                    {
+                        "queryRefs": [
+                            "kpiDimPO.Requester"
+                        ],
+                        "isCollapsed": true,
+                        "identityKeys": [
+                            {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "Requester"
+                                }
+                            }
+                        ],
+                        "isPinned": true
+                    },
+                    {
+                        "queryRefs": [
+                            "kpiDimPO.PurchName"
+                        ],
+                        "isCollapsed": true,
+                        "identityKeys": [
+                            {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimPO"
+                                        }
+                                    },
+                                    "Property": "PurchName"
+                                }
+                            }
+                        ],
+                        "isPinned": true
+                    },
+                    {
+                        "queryRefs": [
+                            "kpiDimItem.ItemID"
+                        ],
+                        "isCollapsed": true,
+                        "isPinned": true
+                    },
+                    {
+                        "queryRefs": [
+                            "kpiDimPO.PONumber"
+                        ],
+                        "isCollapsed": true
+                    }
+                ],
+                "root": {
+                    "children": [
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'Darcy Wang'"
+                                    }
+                                }
+                            ],
+                            "children": [
+                                {
+                                    "identityValues": [
+                                        {
+                                            "Literal": {
+                                                "Value": "'METRO MARINE CORPORATION'"
+                                            }
+                                        }
+                                    ],
+                                    "isToggled": true
+                                }
+                            ]
+                        },
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'Tammy Wong'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        },
+                        {
+                            "identityValues": [
+                                {
+                                    "Literal": {
+                                        "Value": "'Ally Tsang'"
+                                    }
+                                }
+                            ],
+                            "isToggled": true
+                        }
+                    ]
+                }
+            }
+        ],
+        "drillFilterOtherVisuals": true
+    }
+}

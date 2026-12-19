@@ -1,0 +1,50 @@
+table AdvertisingAndPromotionSupport_Agg
+	lineageTag: 063e0f78-b7a3-49e8-952e-5d9ac6a3aa0c
+	sourceLineageTag: [datamart].[AdvertisingAndPromotionSupport_Agg]
+
+	column Salesperson
+		dataType: string
+		lineageTag: 79f6f899-2bdf-41ea-be6d-2695f0d4b062
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: c2ed8092-37a1-41ab-9dc2-6936382e131e
+		sourceLineageTag: Period
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonPeriodKey
+		dataType: string
+		lineageTag: 560f2770-e43e-479a-856e-be1e5600442f
+		sourceLineageTag: SalespersonPeriodKey
+		summarizeBy: none
+		sourceColumn: SalespersonPeriodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AP_Support
+		dataType: double
+		lineageTag: 512d96e3-8658-4240-aac2-70ae76427541
+		sourceLineageTag: AP_Support
+		summarizeBy: sum
+		sourceColumn: AP_Support
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AdvertisingAndPromotionSupport_Agg = entity
+		mode: directLake
+		source
+			entityName: AdvertisingAndPromotionSupport_Agg
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

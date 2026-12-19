@@ -1,0 +1,229 @@
+table ArrivalCheckLine
+	lineageTag: a2f47f41-1993-4a1e-a762-d6c61210c237
+	sourceLineageTag: [master].[ArrivalCheckLine]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ef08c286-4202-43b2-b4ac-1db519544e61
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column journalid
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b2e89e11-30ee-43f1-be6e-dfd86f63ac2e
+		sourceLineageTag: journalid
+		summarizeBy: none
+		sourceColumn: journalid
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c7eb4432-dcd6-477a-a6c9-7e5b5bb24744
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 178b4678-3a37-4b39-b2d3-4006bbaa5ed7
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: becbb0ee-d84d-4275-9768-bd04b38a556c
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hold
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 686944b2-40f6-4fcc-92ee-251d31cfa762
+		sourceLineageTag: Hold
+		summarizeBy: none
+		sourceColumn: Hold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Barcode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c2a6fe22-37f2-4e57-96ef-2ae7a404f5ca
+		sourceLineageTag: Barcode
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseBarcode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0bb2f63-649d-47aa-973e-85e18438e7e2
+		sourceLineageTag: CaseBarcode
+		summarizeBy: none
+		sourceColumn: CaseBarcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageCondition
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8f34e6bc-2f12-4ce4-8480-b05a3a948949
+		sourceLineageTag: StorageCondition
+		summarizeBy: none
+		sourceColumn: StorageCondition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: int64
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f0f4e4b0-e4af-4596-9d29-fe14000f56e5
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 99a1165a-5606-40c8-8233-a3973ceb22fd
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column CWQty
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 39a2c671-026e-4e50-8a16-3beb706b48a6
+		sourceLineageTag: CWQty
+		summarizeBy: sum
+		sourceColumn: CWQty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CWUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 36143d66-0ef5-4edb-85dc-00d30e1f6a90
+		sourceLineageTag: CWUnit
+		summarizeBy: none
+		sourceColumn: CWUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 63ec4591-bb4d-456a-8a34-f16491481891
+		sourceLineageTag: Lot
+		summarizeBy: none
+		sourceColumn: Lot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pallet
+		dataType: string
+		sourceProviderType: varchar(51)
+		lineageTag: a54affee-e117-4061-a2a3-ca511ed468f4
+		sourceLineageTag: Pallet
+		summarizeBy: none
+		sourceColumn: Pallet
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryDate
+		dataType: string
+		sourceProviderType: varchar(40)
+		lineageTag: 1f621fce-93ef-42b3-a290-267d5cd47f31
+		sourceLineageTag: ExpiryDate
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: e135cc38-e344-4d29-bf98-db114c94723c
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingredient
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: bd6f7391-d833-4d25-a157-b0308fb96aac
+		sourceLineageTag: Ingredient
+		summarizeBy: none
+		sourceColumn: Ingredient
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: 88cb77a7-e85c-402b-9b55-ab446ecdbb9b
+		sourceLineageTag: Weight
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductOrigin
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: 038fc878-0e7c-401d-acbb-a1fc0d2301cc
+		sourceLineageTag: ProductOrigin
+		summarizeBy: none
+		sourceColumn: ProductOrigin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDistributed
+		dataType: string
+		sourceProviderType: varchar(1)
+		lineageTag: ec5809d9-e19b-47ab-ade6-a304011d481b
+		sourceLineageTag: ProductDistributed
+		summarizeBy: none
+		sourceColumn: ProductDistributed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ArrivalCheckLine = entity
+		mode: directLake
+		source
+			entityName: ArrivalCheckLine
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

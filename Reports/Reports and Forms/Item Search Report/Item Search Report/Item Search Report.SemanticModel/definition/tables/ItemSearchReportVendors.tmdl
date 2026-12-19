@@ -1,0 +1,273 @@
+table ItemSearchReportVendors
+	lineageTag: cb74495f-1280-4d4f-8528-447d3fb7b575
+	sourceLineageTag: [master].[ItemSearchReportVendors]
+
+	measure Planner =
+			
+			SWITCH(
+			    SELECTEDVALUE(Site[Site]),
+			    "BC", MAX(ItemSearchReportVendors[Planner_bc]),
+			    "ON", MAX(ItemSearchReportVendors[Planner_on]),
+			    "AB", MAX(ItemSearchReportVendors[Planner_ab])
+			)
+		lineageTag: 7293acee-2369-4db8-a14e-66ef06d566ac
+
+		changedProperty = Name
+
+	measure Replenisher =
+			
+			SWITCH(
+			    SELECTEDVALUE(Site[Site]),
+			    "BC", MAX(ItemSearchReportVendors[Replenisher_bc]),
+			    "ON", MAX(ItemSearchReportVendors[Replenisher_on]),
+			    "AB", MAX(ItemSearchReportVendors[Replenisher_ab])
+			)
+		lineageTag: a848582f-4ced-416e-8efa-ef13b470c0c0
+
+		changedProperty = Name
+
+	measure 'Stop Purchase' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Site[Site]),
+			    "BC", MAX(ItemSearchReportVendors[StopPurchase_bc]),
+			    "ON", MAX(ItemSearchReportVendors[StopPurchase_on]),
+			    "AB", MAX(ItemSearchReportVendors[StopPurchase_ab])
+			)
+		lineageTag: 43960908-fdd6-4cf6-931c-e83dfbd8ede1
+
+		changedProperty = Name
+
+	measure 'Stop Sales' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Site[Site]),
+			    "BC", MAX(ItemSearchReportVendors[StopSales_bc]),
+			    "ON", MAX(ItemSearchReportVendors[StopSales_on]),
+			    "AB", MAX(ItemSearchReportVendors[StopSales_ab])
+			)
+		lineageTag: a5124aca-00cf-4c31-8e0d-3d4772c61f82
+
+		changedProperty = Name
+
+	measure Status =
+			
+			SWITCH(
+			    SELECTEDVALUE(Site[Site]),
+			    "BC", MAX(ItemSearchReportVendors[Status_bc]),
+			    "ON", MAX(ItemSearchReportVendors[Status_on]),
+			    "AB", MAX(ItemSearchReportVendors[Status_ab])
+			)
+		lineageTag: b2e6c6d4-5a86-4fb6-8866-c9274d699f28
+
+		changedProperty = Name
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f7b1185c-b013-4023-a850-18dcd4d8f339
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Buyer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 82fee756-26aa-42e5-a1ba-9c50b73e80f0
+		sourceLineageTag: Buyer
+		summarizeBy: none
+		sourceColumn: Buyer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner_bc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7d58670e-fdd6-497c-ac73-0aa22ad7e956
+		sourceLineageTag: Planner_bc
+		summarizeBy: none
+		sourceColumn: Planner_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner_on
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 21821e9a-0a30-4232-ad9b-6f8e70afafd4
+		sourceLineageTag: Planner_on
+		summarizeBy: none
+		sourceColumn: Planner_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Planner_ab
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a2d21ac7-21fe-458f-94ec-3535c501868c
+		sourceLineageTag: Planner_ab
+		summarizeBy: none
+		sourceColumn: Planner_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendorinfo
+		dataType: string
+		sourceProviderType: varchar(11)
+		lineageTag: 0855bef8-29fb-47da-81b1-b7756a3602c6
+		sourceLineageTag: vendorinfo
+		summarizeBy: none
+		sourceColumn: vendorinfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 69c3eb94-2165-4cd7-a7d6-bc2dbdab99b7
+		sourceLineageTag: VendorCode
+		summarizeBy: none
+		sourceColumn: VendorCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 707ad481-40a6-49ec-b25e-2aec19aa3716
+		sourceLineageTag: VendorName
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenisher_bc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 77c9861d-0e29-4781-b2b6-ab59422bcc1c
+		sourceLineageTag: Replenisher_bc
+		summarizeBy: none
+		sourceColumn: Replenisher_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenisher_on
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0b1bcd84-5ec8-411a-9ed8-c7554d2c85eb
+		sourceLineageTag: Replenisher_on
+		summarizeBy: none
+		sourceColumn: Replenisher_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Replenisher_ab
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 378a8d8a-3ee8-45bc-abeb-b4eca5ae706c
+		sourceLineageTag: Replenisher_ab
+		summarizeBy: none
+		sourceColumn: Replenisher_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopPurchase_bc
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 766288fc-c7b6-474b-a5eb-9f9da4d544e0
+		sourceLineageTag: StopPurchase_bc
+		summarizeBy: none
+		sourceColumn: StopPurchase_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopPurchase_on
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: f3b09ac3-5314-4bd1-8e2b-0a43b38ee7b0
+		sourceLineageTag: StopPurchase_on
+		summarizeBy: none
+		sourceColumn: StopPurchase_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopPurchase_ab
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 2b53dd40-3d1d-4985-ad85-1db25d69bb02
+		sourceLineageTag: StopPurchase_ab
+		summarizeBy: none
+		sourceColumn: StopPurchase_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopSales_bc
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 292bc966-dee0-45c5-baa0-04094f61b308
+		sourceLineageTag: StopSales_bc
+		summarizeBy: none
+		sourceColumn: StopSales_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopSales_on
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: e8698d32-2696-4e75-b775-e7d892e62806
+		sourceLineageTag: StopSales_on
+		summarizeBy: none
+		sourceColumn: StopSales_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopSales_ab
+		dataType: string
+		sourceProviderType: varchar(3)
+		lineageTag: 7fee81b4-6fe3-426e-88e1-49a31bf1a00e
+		sourceLineageTag: StopSales_ab
+		summarizeBy: none
+		sourceColumn: StopSales_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_bc
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 511dd946-652f-4e90-8963-4b53c369c145
+		sourceLineageTag: Status_bc
+		summarizeBy: none
+		sourceColumn: Status_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_on
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 00498483-3687-4a0b-8952-931b4fcb7924
+		sourceLineageTag: Status_on
+		summarizeBy: none
+		sourceColumn: Status_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_ab
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: fdb40b9d-6a5d-4021-95bf-7faad02a244f
+		sourceLineageTag: Status_ab
+		summarizeBy: none
+		sourceColumn: Status_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemSearchReportVendors = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportVendors
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

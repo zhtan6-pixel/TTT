@@ -1,0 +1,112 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+    "name": "e71d9980a7378d782a80",
+    "position": {
+        "x": 72.05084232825583,
+        "y": 9.296882881065267,
+        "z": 2,
+        "height": 75.5371734086553,
+        "width": 141.77746393624534,
+        "tabOrder": 2
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "YearlySales_base"
+                                        }
+                                    },
+                                    "Property": "Period"
+                                }
+                            },
+                            "queryRef": "YearlySales_base.Period",
+                            "nativeQueryRef": "Sum of Period",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "selection": [
+                {
+                    "properties": {
+                        "selectAllCheckboxEnabled": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        },
+                        "isInvertedSelectionMode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "general": [
+                {
+                    "properties": {
+                        "keepLayerOrder": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "83c2dcfbac2c45adecf0",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "YearlySales_base"
+                            }
+                        },
+                        "Property": "Period"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

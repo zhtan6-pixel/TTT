@@ -1,0 +1,179 @@
+table WMSExpiryDiscrepancy
+	lineageTag: 059ff8ed-e66a-4148-a96a-a1bf686dab2d
+	sourceLineageTag: [master].[WMSExpiryDiscrepancy]
+
+	measure Qty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(WMSExpiryDiscrepancy[WMSQtyInvUnit]),
+			    "Purchase Unit", SUM(WMSExpiryDiscrepancy[WMSQtyPurUnit])
+			)
+		formatString: #,0
+		lineageTag: da53dcbf-b6aa-42f2-83f8-d3475223c092
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure WMSUnit =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(WMSExpiryDiscrepancy[InvUnit]),
+			    "Purchase Unit", MAX(WMSExpiryDiscrepancy[PurUnit])
+			)
+		lineageTag: a2a00537-834b-4942-800a-9245864026e6
+
+		changedProperty = Name
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: 34a577a3-d5a3-4460-9f52-ce7112a24598
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7a3563fe-0cd1-4d79-87e0-597a39d32d46
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bf9cbef1-469b-4c6d-8ea4-96693d0c1750
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cb0c9660-00a5-41e4-b726-2e0a7cef8025
+		sourceLineageTag: CostGroup
+		summarizeBy: none
+		sourceColumn: CostGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ee3a1116-f5db-4987-9a12-ca413bbc2b3b
+		sourceLineageTag: BatchNumber
+		summarizeBy: none
+		sourceColumn: BatchNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WMSExpiryDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 624dbb71-d3f0-47b7-8331-65945e390033
+		sourceLineageTag: WMSExpiryDate
+		summarizeBy: none
+		sourceColumn: WMSExpiryDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column WMSQtyInvUnit
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 83f88775-ef79-4b0d-b1eb-278b4dc79129
+		sourceLineageTag: WMSQtyInvUnit
+		summarizeBy: sum
+		sourceColumn: WMSQtyInvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WMSQtyPurUnit
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5f894b3d-9908-4320-9f41-bd683722ba14
+		sourceLineageTag: WMSQtyPurUnit
+		summarizeBy: sum
+		sourceColumn: WMSQtyPurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b8516049-b56d-4d3d-9ef9-244f608cea0b
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 16fbbf3f-6a18-41fd-a5c2-c97a34a02bc5
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aa6aae9b-7689-4d84-90b6-b0bc576423d9
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvPlanner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eeecb1e8-e39a-4bf6-8f5a-eb28d711d45f
+		sourceLineageTag: InvPlanner
+		summarizeBy: none
+		sourceColumn: InvPlanner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bf238696-52a4-47c5-bbfa-ac3a8fa8eb80
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WMSExpiryDiscrepancy = entity
+		mode: directLake
+		source
+			entityName: WMSExpiryDiscrepancy
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

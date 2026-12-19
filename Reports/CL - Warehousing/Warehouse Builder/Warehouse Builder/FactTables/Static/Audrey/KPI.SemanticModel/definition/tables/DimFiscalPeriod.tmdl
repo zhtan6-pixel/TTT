@@ -1,0 +1,91 @@
+table DimFiscalPeriod
+	lineageTag: a695ce1e-73f6-43dc-886f-6fe18792f1f1
+	sourceLineageTag: [datamart].[DimFiscalPeriod]
+
+	column fiscalyear
+		dataType: int64
+		formatString: 0
+		lineageTag: c5401607-c647-468c-a085-fbf9567d2bf5
+		sourceLineageTag: fiscalyear
+		summarizeBy: sum
+		sourceColumn: fiscalyear
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscalmonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 45a186a6-f604-4b17-8d15-01cd9d0b86c4
+		sourceLineageTag: fiscalmonth
+		summarizeBy: sum
+		sourceColumn: fiscalmonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e1cbb29c-278b-4e99-b637-827056ea3042
+		sourceLineageTag: quarter
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column startdate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 687f631b-40d1-4a56-8d9a-6a06b1d106f3
+		sourceLineageTag: startdate
+		summarizeBy: none
+		sourceColumn: startdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column enddate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2ee0cbb3-b138-44ab-9960-902d7d3cf2d0
+		sourceLineageTag: enddate
+		summarizeBy: none
+		sourceColumn: enddate
+
+		annotation SummarizationSetBy = Automatic
+
+	column recid
+		dataType: int64
+		formatString: 0
+		lineageTag: fa18654a-4931-486d-bc0c-d624b66c2f62
+		sourceLineageTag: recid
+		summarizeBy: sum
+		sourceColumn: recid
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifiedon
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 981ec01e-5d2f-43d1-a579-c2a3ad9d30ae
+		sourceLineageTag: modifiedon
+		summarizeBy: none
+		sourceColumn: modifiedon
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6be52384-0ca8-4efd-a377-6eaeea8e1f7f
+		sourceLineageTag: FiscalPeriodKey
+		summarizeBy: none
+		sourceColumn: FiscalPeriodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFiscalPeriod = entity
+		mode: directLake
+		source
+			entityName: DimFiscalPeriod
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

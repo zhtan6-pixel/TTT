@@ -1,0 +1,229 @@
+table ReturnSORebate
+	lineageTag: 4de942a2-dee5-47ea-ab20-a9d6d8311e39
+	sourceLineageTag: [master].[ReturnSORebate]
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(26)
+		lineageTag: 6c88f001-3795-489d-b2da-0a71293f36c4
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3f35b656-d1f5-4256-98fb-5f008761d7d3
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 93f808f8-0d9c-44b0-9db4-98b216a0648d
+		sourceLineageTag: InvoiceNum
+		summarizeBy: none
+		sourceColumn: InvoiceNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnOrder
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0c48183e-85b3-4514-b440-4328588feb6d
+		sourceLineageTag: ReturnOrder
+		summarizeBy: none
+		sourceColumn: ReturnOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderCustomer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 674f1154-3ec9-4f56-8c5c-0234c72748b0
+		sourceLineageTag: OrderCustomer
+		summarizeBy: none
+		sourceColumn: OrderCustomer
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceCustomer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1ee3d738-7296-482f-a1b4-ed9aed742010
+		sourceLineageTag: InvoiceCustomer
+		summarizeBy: none
+		sourceColumn: InvoiceCustomer
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: a5de56a1-497a-4b0d-963e-1dd8c818bb37
+		sourceLineageTag: InvDate
+		summarizeBy: none
+		sourceColumn: InvDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ee9799cf-1dc2-4aa9-8521-253b4a583be8
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 15ac2566-eba7-45f5-baa0-9893bc9e29bf
+		sourceLineageTag: ItemDesc
+		summarizeBy: none
+		sourceColumn: ItemDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1671a031-67cb-4985-bfbb-a8656414753f
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c2164fa7-8c11-4671-9418-4477be573686
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineAmt
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 283a6e2e-e17f-4dc1-8014-ec35346ef1a9
+		sourceLineageTag: LineAmt
+		summarizeBy: sum
+		sourceColumn: LineAmt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RebateGrp
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e2c48250-8e59-4ab3-81b7-09222b46d136
+		sourceLineageTag: RebateGrp
+		summarizeBy: none
+		sourceColumn: RebateGrp
+
+		annotation SummarizationSetBy = Automatic
+
+	column RebateRate
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 18ff4dbe-bd71-40b8-bd9a-9ab45eb7c75b
+		sourceLineageTag: RebateRate
+		summarizeBy: sum
+		sourceColumn: RebateRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RebateReturn
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6d9397b1-5569-450b-9e61-7198bf0ef7d5
+		sourceLineageTag: RebateReturn
+		summarizeBy: sum
+		sourceColumn: RebateReturn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recid
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1009c3cd-83bd-4bff-9aaf-274a13f408b4
+		sourceLineageTag: recid
+		summarizeBy: none
+		sourceColumn: recid
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4cc8d64e-19c8-40ea-afba-5b0ab1a69922
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column RebateDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bbc12257-a7cb-454b-8be4-c386c4417b9e
+		sourceLineageTag: RebateDesc
+		summarizeBy: none
+		sourceColumn: RebateDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		sourceProviderType: varchar(238)
+		lineageTag: 731a8408-d425-4ac0-96fb-3b27be307b18
+		sourceLineageTag: Account
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column OffsetAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9194f912-5737-40d2-8adb-6b27f7dc437c
+		sourceLineageTag: OffsetAccount
+		summarizeBy: none
+		sourceColumn: OffsetAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReturnSORebate = entity
+		mode: directLake
+		source
+			entityName: ReturnSORebate
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,373 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "3bb7730291de47b45419",
+    "position": {
+        "x": 0,
+        "y": 451.06356968215164,
+        "z": 4000,
+        "height": 397.15158924205383,
+        "width": 510.3667481662592,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                        }
+                                    },
+                                    "Property": "LocationType"
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.LocationType",
+                            "nativeQueryRef": "LocationType"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryAgingReportInventoryOnHand"
+                                                }
+                                            },
+                                            "Property": "ItemBatch"
+                                        }
+                                    },
+                                    "Function": 2
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.ItemBatch",
+                            "nativeQueryRef": "Count of ItemBatch",
+                            "displayName": "Batch Count"
+                        },
+                        {
+                            "field": {
+                                "Arithmetic": {
+                                    "Left": {
+                                        "Aggregation": {
+                                            "Expression": {
+                                                "Column": {
+                                                    "Expression": {
+                                                        "SourceRef": {
+                                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                                        }
+                                                    },
+                                                    "Property": "ItemBatch"
+                                                }
+                                            },
+                                            "Function": 2
+                                        }
+                                    },
+                                    "Right": {
+                                        "ScopedEval": {
+                                            "Expression": {
+                                                "Aggregation": {
+                                                    "Expression": {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Entity": "InventoryAgingReportInventoryOnHand"
+                                                                }
+                                                            },
+                                                            "Property": "ItemBatch"
+                                                        }
+                                                    },
+                                                    "Function": 2
+                                                }
+                                            },
+                                            "Scope": []
+                                        }
+                                    },
+                                    "Operator": 3
+                                }
+                            },
+                            "queryRef": "Divide(Count(InventoryAgingReportInventoryOnHand.ItemBatch), ScopedEval(Count(InventoryAgingReportInventoryOnHand.ItemBatch), []))",
+                            "nativeQueryRef": "% of Batch Count",
+                            "displayName": "% of Batch Count"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "InventoryAgingReportInventoryOnHand"
+                                                }
+                                            },
+                                            "Property": "OnHandCost"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "InventoryAgingReportInventoryOnHand.OnHandCost",
+                            "nativeQueryRef": "OnHand Value",
+                            "displayName": "OnHand Value"
+                        },
+                        {
+                            "field": {
+                                "Arithmetic": {
+                                    "Left": {
+                                        "Aggregation": {
+                                            "Expression": {
+                                                "Column": {
+                                                    "Expression": {
+                                                        "SourceRef": {
+                                                            "Entity": "InventoryAgingReportInventoryOnHand"
+                                                        }
+                                                    },
+                                                    "Property": "OnHandCost"
+                                                }
+                                            },
+                                            "Function": 0
+                                        }
+                                    },
+                                    "Right": {
+                                        "ScopedEval": {
+                                            "Expression": {
+                                                "Aggregation": {
+                                                    "Expression": {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Entity": "InventoryAgingReportInventoryOnHand"
+                                                                }
+                                                            },
+                                                            "Property": "OnHandCost"
+                                                        }
+                                                    },
+                                                    "Function": 0
+                                                }
+                                            },
+                                            "Scope": []
+                                        }
+                                    },
+                                    "Operator": 3
+                                }
+                            },
+                            "queryRef": "Divide(Sum(InventoryAgingReportInventoryOnHand.OnHandCost), ScopedEval(Sum(InventoryAgingReportInventoryOnHand.OnHandCost), []))",
+                            "nativeQueryRef": "% of Total Value",
+                            "displayName": "% of Total Value"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Arithmetic": {
+                                "Left": {
+                                    "Aggregation": {
+                                        "Expression": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "InventoryAgingReportInventoryOnHand"
+                                                    }
+                                                },
+                                                "Property": "OnHandCost"
+                                            }
+                                        },
+                                        "Function": 0
+                                    }
+                                },
+                                "Right": {
+                                    "ScopedEval": {
+                                        "Expression": {
+                                            "Aggregation": {
+                                                "Expression": {
+                                                    "Column": {
+                                                        "Expression": {
+                                                            "SourceRef": {
+                                                                "Entity": "InventoryAgingReportInventoryOnHand"
+                                                            }
+                                                        },
+                                                        "Property": "OnHandCost"
+                                                    }
+                                                },
+                                                "Function": 0
+                                            }
+                                        },
+                                        "Scope": []
+                                    }
+                                },
+                                "Operator": 3
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "85.03312522690545D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Divide(Sum(InventoryAgingReportInventoryOnHand.OnHandCost), ScopedEval(Sum(InventoryAgingReportInventoryOnHand.OnHandCost), []))"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "127.45094867353508D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryAgingReportInventoryOnHand.LocationType"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "119.78771563280425D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryAgingReportInventoryOnHand.OnHandCost"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "92.23143296441695D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "Divide(Count(InventoryAgingReportInventoryOnHand.ItemBatch), ScopedEval(Count(InventoryAgingReportInventoryOnHand.ItemBatch), []))"
+                    }
+                },
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "71.02933960094359D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryAgingReportInventoryOnHand.ItemBatch"
+                    }
+                }
+            ],
+            "grid": [
+                {
+                    "properties": {
+                        "gridHorizontalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "gridVertical": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "gridVerticalColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "ThemeDataColor": {
+                                            "ColorId": 0,
+                                            "Percent": -0.3
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "outlineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "10D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "stylePreset": [
+                {
+                    "properties": {
+                        "name": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'AlternatingRowsNew'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

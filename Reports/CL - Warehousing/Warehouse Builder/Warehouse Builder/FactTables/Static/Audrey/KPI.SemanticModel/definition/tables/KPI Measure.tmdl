@@ -1,0 +1,584 @@
+table 'KPI Measure'
+	lineageTag: 215a7dcd-90ee-4693-9c5f-8f7f170c7864
+
+	measure 'kpiSales Revenue' = SUM('kpiFactSalesInvoiceLine'[SalesAmount])
+		lineageTag: ba121484-934b-44a8-82bf-ed61cc82c203
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'kpiSales Budget' = SUM('kpiFactSalesBudget'[Budget Sales])
+		lineageTag: 5a0304ab-0ace-4343-81ce-966dbefad23c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'kpiSales Budget Achieved%' = DIVIDE('KPI Measure'[kpiSales Revenue],'KPI Measure'[kpiSales Budget])
+		lineageTag: b0b7b48b-3a90-4996-b94c-0ef8a9ccb5b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Budget Variance' = [kpiSales Revenue]-[kpiSales Budget]
+		lineageTag: 236db724-bb74-46fe-a5b3-8d2661ada081
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Budget Variance %' = DIVIDE ([Sales Budget Variance],[kpiSales Budget])
+		lineageTag: 67a64683-e174-474d-9afe-d468697f41b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Incentive Eligible Revenue' =
+			
+			CALCULATE(
+			   SUM(
+			       'kpiSalesIncentiveBySalesRep'[AllocatedSalesAmount]
+			   ),
+			   'kpiSalesIncentiveBySalesRep'[ProfitDataStatus]
+			       = "Valid"
+			)
+		lineageTag: 9a579647-5a41-4613-bfce-27da8b16ed09
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'kpiBottom Price Cost' =
+			
+			CALCULATE(
+			   SUM(
+			       'kpiSalesIncentiveBySalesRep'[BottomPriceCost]
+			   ),
+			   'kpiSalesIncentiveBySalesRep'[ProfitDataStatus]
+			       = "Valid"
+			)
+		lineageTag: a13ea76f-fa34-4763-a949-1fd12bccec63
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'kpiSales Profit Before MMBC' =
+			
+			[Incentive Eligible Revenue]
+			   - [Bottom Price Cost]
+		lineageTag: 9cd3f69f-c03d-46fe-8cf0-4e261c47c125
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Profit Margin Before MMBC %' =
+			
+			DIVIDE(
+			   [Sales Profit Before MMBC],
+			   [Incentive Eligible Revenue]
+			)
+		lineageTag: 2005333a-e933-4cc3-9b6d-048dfa307887
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PO Line Amount (Source Currency)' =
+			
+			SUM(
+			   'kpiFactPOLine'[POLineAmount]
+			)
+		lineageTag: cf912070-1fb7-454d-acf2-a3c338a9eb91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attributed Freight CAD' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedFreightCAD]
+			)
+		lineageTag: 724e2739-1983-4cda-bbe1-c0fbcc8c4c5a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attributed Insurance CAD' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedInsuranceCAD]
+			)
+		lineageTag: 14b658a2-978a-42be-b544-d7ddde2da34a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attributed Tariff CAD' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			)
+		lineageTag: 4cdc0def-673e-4933-adec-99f27ec5f8bb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attributed MMBC CAD' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			)
+		lineageTag: 951f1eca-9f13-4f44-8aea-ffeb2544db5c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Matched Allocation Revenue' =
+			
+			CALCULATE(
+			   SUM(
+			       'kpiFactSalesBatchAllocation'[AllocatedSalesAmount]
+			   ),
+			   'kpiFactSalesBatchAllocation'[MatchStatus]
+			       = "Matched"
+			)
+		lineageTag: 68d861c0-86e1-4f20-8d10-c9ed6d496e92
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FOB Mapped Revenue' =
+			
+			CALCULATE(
+			   SUM(
+			       'kpiFactSalesCostAttribution'[AllocatedSalesAmount]
+			   ),
+			   'kpiFactSalesCostAttribution'[FOBStatus]
+			       = "Matched"
+			)
+		lineageTag: 458747f0-e6e1-4720-bba5-d95b279f650d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FOB Mapping Coverage %' = ```
+			
+			
+			DIVIDE(
+			
+			    [FOB Mapped Revenue],
+			
+			    [Matched Allocation Revenue]
+			
+			)
+			 
+			```
+		lineageTag: c35fe012-08da-4fa5-bb20-c43b59765ba6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attributed FOB CAD' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			)
+		lineageTag: 10d9b127-3597-4c6f-af76-827caf13f157
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Profit After MMBC' =
+			
+			VAR ProfitBeforeMMBC =
+			   [Sales Profit by Rep]
+			VAR MMBCCost =
+			   [Attributed MMBC CAD]
+			RETURN
+			   IF(
+			       ISBLANK(ProfitBeforeMMBC)
+			           || ISBLANK(MMBCCost),
+			       BLANK(),
+			       ProfitBeforeMMBC - MMBCCost
+			   )
+		lineageTag: 43f0d6b0-43ab-41bd-a5fa-84ef1b72fe8d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Profit Margin After MMBC %' =
+			
+			DIVIDE(
+			   [Sales Profit After MMBC],
+			   [Sales Incentive Revenue by Rep]
+			)
+		lineageTag: 81d7643e-2877-4b8f-8caa-77609db58d18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buying PO Count' =
+			
+			DISTINCTCOUNT(
+			   'kpiFactSalesCostAttribution'[OriginalPO]
+			)
+		formatString: 0
+		lineageTag: 03c30ad7-f664-45e4-862a-0414608e74f6
+
+	measure 'Buyer Attributed Revenue' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedSalesAmount]
+			)
+		lineageTag: c1c19757-0b94-458f-9d63-b044efded986
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Eligible Revenue' =
+			
+			VAR EligibleRows =
+			   FILTER(
+			       'kpiFactSalesCostAttribution',
+			       'kpiFactSalesCostAttribution'[FOBStatus]
+			           = "Matched"
+			/*&&
+			       'kpiFactSalesCostAttribution'[LandedCostStatus]
+			           IN {
+			               "CandidateCADActual",
+			               "CandidateCADEstimateFallback"
+			           }
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			       )*/
+			   )
+			RETURN
+			   SUMX(
+			       EligibleRows,
+			       'kpiFactSalesCostAttribution'[AllocatedSalesAmount]
+			   )
+		lineageTag: 0a867afc-4ef0-4614-a7e7-d12e39d4344d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Total Cost CAD' =
+			
+			VAR EligibleRows =
+			   FILTER(
+			       'kpiFactSalesCostAttribution',
+			       'kpiFactSalesCostAttribution'[FOBStatus]
+			           = "Matched"
+			&&
+			       'kpiFactSalesCostAttribution'[LandedCostStatus]
+			           IN {
+			               "CandidateCADActual",
+			               "CandidateCADEstimateFallback"
+			           }
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			       )
+			   )
+			RETURN
+			   SUMX(
+			       EligibleRows,
+			       'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			       + 'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			       + 'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			   )
+		lineageTag: 5dfb6c1a-b072-45de-a1fd-9077fd1f4729
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Cost Ratio %' =
+			
+			DIVIDE(
+			   [Buyer Total Cost CAD],
+			   [Buyer Eligible Revenue]
+			)
+		lineageTag: a382702a-1ee5-44d8-ac67-dc61cb9e5add
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Cost Coverage %' =
+			
+			DIVIDE(
+			   [Buyer Eligible Revenue],
+			   [Buyer Attributed Revenue]
+			)
+		lineageTag: 12ab9b72-0906-4d86-82bb-8fedb6aa9fda
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Contribution CAD' =
+			
+			IF(
+			   ISBLANK([Buyer Eligible Revenue])
+			       || ISBLANK([Buyer Total Cost CAD]),
+			   BLANK(),
+			   [Buyer Eligible Revenue]
+			       - [Buyer Total Cost CAD]
+			)
+		lineageTag: e5e46e42-2e1f-40f4-8305-87a0676929ba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Contribution Margin %' =
+			
+			DIVIDE(
+			   [Buyer Contribution CAD],
+			   [Buyer Eligible Revenue]
+			)
+		lineageTag: 119509ce-bb04-41ed-85af-55b89dd7aadc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer FOB CAD' =
+			
+			VAR EligibleRows =
+			   FILTER(
+			       'kpiFactSalesCostAttribution',
+			       'kpiFactSalesCostAttribution'[FOBStatus]
+			           = "Matched"
+			&&
+			       'kpiFactSalesCostAttribution'[LandedCostStatus]
+			           IN {
+			               "CandidateCADActual",
+			               "CandidateCADEstimateFallback"
+			           }
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			       )
+			   )
+			RETURN
+			   SUMX(
+			       EligibleRows,
+			       'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			   )
+		lineageTag: b9878f3d-4b5f-4889-8cb7-586ccf32744b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer Tariff CAD' =
+			
+			VAR EligibleRows =
+			   FILTER(
+			       'kpiFactSalesCostAttribution',
+			       'kpiFactSalesCostAttribution'[FOBStatus]
+			           = "Matched"
+			&&
+			       'kpiFactSalesCostAttribution'[LandedCostStatus]
+			           IN {
+			               "CandidateCADActual",
+			               "CandidateCADEstimateFallback"
+			           }
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			       )
+			   )
+			RETURN
+			   SUMX(
+			       EligibleRows,
+			       'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			   )
+		lineageTag: c42d8b26-8081-4df8-bd08-1429039c7362
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buyer MMBC CAD' =
+			
+			VAR EligibleRows =
+			   FILTER(
+			       'kpiFactSalesCostAttribution',
+			       'kpiFactSalesCostAttribution'[FOBStatus]
+			           = "Matched"
+			&&
+			       'kpiFactSalesCostAttribution'[LandedCostStatus]
+			           IN {
+			               "CandidateCADActual",
+			               "CandidateCADEstimateFallback"
+			           }
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedFOBCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			       )
+			&&
+			       NOT ISBLANK(
+			           'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			       )
+			   )
+			RETURN
+			   SUMX(
+			       EligibleRows,
+			       'kpiFactSalesCostAttribution'[AllocatedMMBCCAD]
+			   )
+		lineageTag: 3a7c2913-301b-4a0e-aaa7-f8d82a20e5fe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Attributed Revenue' =
+			
+			SUM(
+			   'kpiFactSalesCostAttribution'[AllocatedSalesAmount]
+			)
+		lineageTag: ecf75442-caaf-4ace-9e02-3082833c3553
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Freight CAD' =
+			
+			COALESCE(
+			   SUM(
+			       'kpiFactSalesCostAttribution'[AllocatedFreightCAD]
+			   ),
+			   0
+			)
+		lineageTag: a7ccb8ec-d2cd-45fd-85e4-f2b026f092ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Insurance CAD' =
+			
+			COALESCE(
+			   SUM(
+			       'kpiFactSalesCostAttribution'[AllocatedInsuranceCAD]
+			   ),
+			   0
+			)
+		lineageTag: a6269946-f260-4a24-8035-c1f7c249a354
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Tariff CAD' = ```
+			
+			
+			COALESCE(
+			
+			    SUM(
+			
+			        'kpiFactSalesCostAttribution'[AllocatedTariffCAD]
+			
+			    ),
+			
+			    0
+			
+			)
+			 
+			```
+		lineageTag: 065b7107-ce16-45c6-99da-c16408564f4b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Total Logistics Cost CAD' =
+			
+			[SC Freight CAD]
+			   + [SC Insurance CAD]
+			   + [SC Tariff CAD]
+		lineageTag: 4c9257ab-4c13-4c06-8f79-396aebf19ea3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Margin%' = ```
+			
+			DIVIDE(
+			   [SC Total Logistics Cost CAD],
+			   [SC Attributed Revenue] 
+			)
+			```
+		lineageTag: 06ee5b1b-127f-45b0-a9a1-6cd166509350
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC No Landed Cost Revenue' =
+			
+			CALCULATE(
+			   [SC Attributed Revenue],
+			   KEEPFILTERS(
+			       'kpiFactSalesCostAttribution'[LandedCostStatus]
+			           = "NoLandedCostRecords"
+			   )
+			)
+		lineageTag: bfdd49be-f6fb-426c-8aaa-6aafbc18fc18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Freight Insurance CAD' =
+			
+			[SC Freight CAD] + [SC Insurance CAD]
+		lineageTag: 486c5c95-72ad-46bd-9cac-3d9d3fab277a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SC Freight Insurance Ratio %' =
+			
+			DIVIDE(
+			   [SC Freight Insurance CAD],
+			   [SC Attributed Revenue]
+			)
+		lineageTag: d510da50-71b6-4047-852a-58ff656e9980
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Buying New SKU Count' =
+			
+			CALCULATE(
+			   COALESCE(
+			       SUM('kpiFactNewSKU'[NewSKUCountMVP]),
+			       0
+			   ),
+			   KEEPFILTERS(
+			       TREATAS(
+			           VALUES('kpiDimItem'[ItemID]),
+			           'kpiFactNewSKU'[ItemID]
+			       )
+			   )
+			)
+		formatString: 0
+		lineageTag: a4a48dac-3282-4c8d-9421-883d831bf79c
+
+	measure 'GP Variance' = kpiSalesIncentiveBySalesRep[Sales Incentive Revenue by Rep]-kpiFactSalesBudget[Sales Budget]
+		lineageTag: c34445eb-414d-43fc-97b7-82488e420fd6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GP Variance1' = kpiSalesIncentiveBySalesRep[Sales Profit by Rep]-kpiFactSalesBudget[Budget Profit]
+		lineageTag: 45b85817-ff36-4f99-9640-94d2de9e649a
+
+	column Placeholder
+		formatString: 0
+		lineageTag: 5ca5e629-8fc7-49a5-8298-dcfa4047b01c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column
+		type: calculated
+		lineageTag: f3bf0ed7-c3ef-4854-9371-025b1907d5c2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	partition 'KPI Measure' = calculated
+		mode: import
+		source = ROW("Placeholder", 1)
+
+	annotation PBI_Id = ec2a6c87dce6416891d519b32243504c
+

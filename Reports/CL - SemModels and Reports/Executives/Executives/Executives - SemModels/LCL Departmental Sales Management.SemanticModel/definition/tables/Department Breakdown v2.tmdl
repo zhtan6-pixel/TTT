@@ -1,0 +1,52 @@
+table 'Department Breakdown v2'
+	lineageTag: ca8cda8d-b955-44d9-bc61-4dbef3fb4913
+
+	column Seq
+		formatString: 0
+		lineageTag: fc234d50-a9fd-48e6-a112-3ab5b5c8a1b9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DptBreakdown v2'
+		lineageTag: c45790a6-d287-4561-946e-cf7261268aa3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DptBreakdown v2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown v2'
+		lineageTag: a9016a69-6b8c-43cd-bed1-619f5faba482
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Department Breakdown v2]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Department Breakdown v2' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "DptBreakdown v2", STRING,
+				    "Department Breakdown v2", STRING,
+				    {
+				        {1 ,"FS - TnT", "1/ FS - TnT"},
+				        {2 ,"FS - Mainstream", "1/ FS - Mainstream"},
+				        {3 ,"FS - Others", "1/ FS - Others"},
+				        {4 ,"LCL - LOBLAW", "2/ LCL - LOBLAW"},
+				        {5 ,"LCL - SDM", "2/ LCL - SDM"},
+				        {6 ,"LCL - TnT", "2/ LCL - TnT"},
+				        {7 ,"NA - Others", "3/ NA - Others"},
+				        {8 ,"WM - Others", "3/ WM - Others"},
+				        {9 ,"AM - Others", "3/ AM - Others"},
+				        {10 ,"NonProfit", "4/ Others"}
+				    }
+				)
+
+	annotation PBI_Id = b878c6c255ce4ee88f7ec5fb447b8f9f
+

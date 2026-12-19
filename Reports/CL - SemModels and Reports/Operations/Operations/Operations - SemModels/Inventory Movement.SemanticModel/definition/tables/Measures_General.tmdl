@@ -1,0 +1,102 @@
+table Measures_General
+	lineageTag: 32591131-4a51-495a-b313-50855ce97cf1
+
+	measure Incoming = SUM('InventoryOnHandAndIncoming'[Incoming])
+		formatString: #,0.00
+		lineageTag: 54a68178-c161-47be-99c4-83427766464e
+
+	measure OnHand = SUM('InventoryOnHandAndIncoming'[OnHand])
+		formatString: #,0.00
+		lineageTag: bb70958e-76db-4323-ab21-0b63a0cb458d
+
+	measure 'Actual Sold' =
+			
+			VAR AnchorPoint =
+			    CALCULATE (
+			        MAX ( 'InventorySalesMovement'[Key] ),
+			        'InventorySalesMovement'[Flag] = 1,
+			        ALL ( 'CalendarFull' )
+			    )
+			
+			VAR CurrentKey =
+			    MAX ( 'CalendarFull'[Key] )
+			
+			VAR ActualValue =
+			    CALCULATE (
+			        SUM ( 'InventorySalesMovement'[Qty Sold] ),
+			        'InventorySalesMovement'[Flag] = 1
+			    )
+			
+			RETURN
+			IF (
+			    CurrentKey <= AnchorPoint,
+			    COALESCE ( ActualValue, 0 ),
+			    BLANK()
+			)
+		lineageTag: fd2cce8c-a800-488a-bfcf-8decc3abf56e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Movement = [Incoming] + [OnHand] - [Demand Forecast]
+		lineageTag: 5c6d7d54-b46c-4947-915b-c94da7edf592
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Estimate Sold' = ```
+			
+			VAR AnchorPoint =
+			    CALCULATE (
+			        MAX ( 'InventorySalesMovement'[Key] ),
+			        'InventorySalesMovement'[Flag] = 1,
+			        ALL ( 'CalendarFull' )
+			    )
+			
+			VAR CurrentKey =
+			    MAX ( 'CalendarFull'[Key] )
+			
+			VAR ActualAtAnchor =
+			    CALCULATE (
+			        SUM ( 'InventorySalesMovement'[Qty Sold] ),
+			        'InventorySalesMovement'[Flag] = 1,
+			        'InventorySalesMovement'[Key] = AnchorPoint
+			    )
+			
+			VAR EstimateValue =
+			    CALCULATE (
+			        SUM ( 'InventorySalesMovement'[Qty Sold] ),
+			        'InventorySalesMovement'[Flag] = 0
+			    )
+			
+			RETURN
+			SWITCH (
+			    TRUE (),
+			    CurrentKey < AnchorPoint, BLANK(),
+			    CurrentKey = AnchorPoint, COALESCE ( ActualAtAnchor, 0 ), 
+			    CurrentKey > AnchorPoint, COALESCE ( EstimateValue, 0 )
+			)
+			
+			```
+		formatString: #,0.00
+		lineageTag: 4b134879-425a-47fa-8f10-f8bcf87d0f10
+
+	measure 'Demand Forecast' = SUM(InventorySalesDemand[Qty])
+		formatString: #,0.00
+		lineageTag: 6b38f6bf-7c17-4f57-9c30-f86fc59e8661
+
+	column Value
+		formatString: 0
+		lineageTag: 1a916b80-6c7a-4c16-bf97-a0e5812aa805
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = cb07a4260e894d21b49a0005a7d6896b
+

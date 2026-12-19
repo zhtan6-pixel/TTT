@@ -1,0 +1,143 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "db9e94c1-4170-8995-4dde-c7e99072f1b6",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon2"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "PurchAddCost - PurAddCostAllocation",
+                "dependsOn": [
+                    {
+                        "activity": "StockControl",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "c5146b2f-9b05-a946-46b2-a5ee90a7ee41",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon2"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "PurchaseOrderDetails",
+                "dependsOn": [
+                    {
+                        "activity": "PurchAddCost - PurAddCostAllocation",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "bfcb2ca2-e03a-9c63-4d76-d4ec76bcc75b",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon2"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "PalletCount",
+                "dependsOn": [
+                    {
+                        "activity": "PurchaseOrderDetails",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "f9f7bf6d-56f4-8d95-4464-3cdeca5f6781",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon2"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "PurchAutoCostAudit",
+                "dependsOn": [
+                    {
+                        "activity": "PalletCount",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "bb54e894-4054-a6f1-48e1-a64b5a3f01a4",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon2"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "WarehouseBluePallet",
+                "dependsOn": [
+                    {
+                        "activity": "PurchAutoCostAudit",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "98474bfa-8528-b2a1-4b15-29368333eced",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HighCon2"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "StockControl",
+                "dependsOn": []
+            }
+        ]
+    }
+}

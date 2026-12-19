@@ -1,0 +1,145 @@
+table CustomerInformationARCollect
+	lineageTag: 43644032-0c89-402b-9e03-8d3c95668bb0
+	sourceLineageTag: [master].[CustomerInformationARCollect]
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: cd648f1e-b413-4e52-b569-7c19f5ccb956
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Section
+		dataType: string
+		sourceProviderType: varchar(10)
+		lineageTag: e4709333-8b1d-4b8c-bc3c-40383afcb9e1
+		sourceLineageTag: Section
+		summarizeBy: none
+		sourceColumn: Section
+		sortByColumn: SectionOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SectionOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 49107d2a-1066-449f-b347-5918d65bb111
+		sourceLineageTag: SectionOrder
+		summarizeBy: sum
+		sourceColumn: SectionOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: efd9f61f-d842-47d1-b9f0-d0ee5d6bf517
+		sourceLineageTag: StartDate
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 2ad44762-6c27-4bd3-a907-dd812a703d54
+		sourceLineageTag: EndDate
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Invoice
+		dataType: int64
+		formatString: #,0
+		sourceProviderType: int
+		lineageTag: 8d8d9b0d-bcb9-4fba-bebc-d96a2b142b60
+		sourceLineageTag: Invoice
+		summarizeBy: sum
+		sourceColumn: Invoice
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d9966a38-08d9-49bb-93cd-a0f1d246b380
+		sourceLineageTag: InvoiceAmt
+		summarizeBy: sum
+		sourceColumn: InvoiceAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment
+		dataType: int64
+		formatString: #,0
+		sourceProviderType: int
+		lineageTag: 627b7d82-b16b-4c17-a2cc-4e4b96fcebf6
+		sourceLineageTag: Payment
+		summarizeBy: sum
+		sourceColumn: Payment
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 02aa2b36-1763-4f72-b77f-35127caea917
+		sourceLineageTag: PaymentAmt
+		summarizeBy: sum
+		sourceColumn: PaymentAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDays
+		dataType: int64
+		formatString: #,0
+		sourceProviderType: int
+		lineageTag: 420ec1f6-bed6-4425-be38-779160ac72f8
+		sourceLineageTag: PaymentDays
+		summarizeBy: sum
+		sourceColumn: PaymentDays
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationARCollect = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationARCollect
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

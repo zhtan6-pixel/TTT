@@ -1,0 +1,37 @@
+table Dims_Tbl
+	lineageTag: 1d1c4b44-194d-4e7d-b005-210ef829c662
+
+	column Dims
+		lineageTag: 41a477ca-5cc9-4ca3-af0d-1f8e8f23e8f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dims]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlicerVal
+		lineageTag: e0480039-fc99-4962-9484-d807365f7f0a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SlicerVal]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dims_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Dims", STRING,
+				    "SlicerVal", STRING,
+				    {
+				        {"Site", "1/ Site"},
+				        {"Location", "2/ Location"},
+				        {"Storage", "3/ Storage"},
+				        {"Category", "4/ Category"},
+				        {"Sub-Category", "5/ Sub-Category"}
+				    }
+				)
+
+	annotation PBI_Id = b3ea4ea4208e416ba3365a45dd6dcad0
+

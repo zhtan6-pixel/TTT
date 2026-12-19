@@ -1,0 +1,64 @@
+table prm_Dims_v3
+	lineageTag: 0be83bd0-42cd-42e4-8c3c-1aa9e541d56f
+
+	column prm_Dims_v3
+		lineageTag: a2e11320-32af-446c-b05d-ea446b0bb60a
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Dims_v3 Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Dims_v3 Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims_v3 Fields'
+		isHidden
+		lineageTag: 6cf38374-fc5e-47d8-a561-826d119e2979
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Dims_v3 Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims_v3 Order'
+		isHidden
+		formatString: 0
+		lineageTag: 9a572763-690c-4f7a-8710-8050c781ec4a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dims_v3 =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_Dims_v3'[prm_Dims_v3], "Division"), "Division",
+			    CONTAINSSTRING('prm_Dims_v3'[prm_Dims_v3], "Director v3"), "Director v3",
+			    CONTAINSSTRING('prm_Dims_v3'[prm_Dims_v3], "Department Breakdown v3"), "Department Breakdown v3",
+			
+			    BLANK()
+			)
+		lineageTag: a0808636-5a7e-4ca3-a17e-a91301387e3b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Dims_v3 = calculated
+		mode: import
+		source =
+				{
+				    ("Division", NAMEOF('Division'[Division]), 0),
+				    ("Director v3", NAMEOF('Director v3'[Director v3]), 1),
+				    ("Department Breakdown v3", NAMEOF('Department Breakdown v3'[Department Breakdown v3]), 2)
+				}
+
+	annotation PBI_Id = cfdcf0f721ff41339af930ee7bcef55c
+

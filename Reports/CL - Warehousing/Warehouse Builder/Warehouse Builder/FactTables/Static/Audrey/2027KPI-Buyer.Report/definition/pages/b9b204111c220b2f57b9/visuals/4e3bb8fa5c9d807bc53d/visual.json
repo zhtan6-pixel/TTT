@@ -1,0 +1,50 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+    "name": "4e3bb8fa5c9d807bc53d",
+    "position": {
+        "x": 959.6843782403076,
+        "y": 22.724766697857923,
+        "z": 4,
+        "height": 89.0480065093572,
+        "width": 279.64198535394627,
+        "tabOrder": 4
+    },
+    "visual": {
+        "visualType": "textSlicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "kpiDimItem"
+                                        }
+                                    },
+                                    "Property": "ItemID"
+                                }
+                            },
+                            "queryRef": "kpiDimItem.ItemID",
+                            "nativeQueryRef": "ItemID"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "ItemName",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

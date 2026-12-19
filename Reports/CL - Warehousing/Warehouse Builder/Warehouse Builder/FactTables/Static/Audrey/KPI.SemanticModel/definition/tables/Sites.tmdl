@@ -1,0 +1,20 @@
+table Sites
+	lineageTag: 50ecf281-e9ab-4bda-87a8-6a24dc8d50a0
+	sourceLineageTag: [datamart].[Sites]
+
+	column Site
+		dataType: string
+		lineageTag: 94bf0e8e-181f-4b61-864c-3dcaa79a9562
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sites = entity
+		mode: directLake
+		source
+			entityName: Sites
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

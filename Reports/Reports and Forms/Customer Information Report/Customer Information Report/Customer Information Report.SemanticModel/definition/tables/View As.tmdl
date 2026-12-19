@@ -1,0 +1,48 @@
+table 'View As'
+	lineageTag: 547887a8-6e75-450d-8290-6c50f4ed474f
+
+	column 'View As'
+		lineageTag: 76e4f0e1-c1c2-4eac-8608-eca6cf6cbded
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'View As Order'
+
+		relatedColumnDetails
+			groupByColumn: 'View As Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'View As Fields'
+		isHidden
+		lineageTag: c7754de0-895b-4a10-89bc-9d5b625844a5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'View As Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'View As Order'
+		isHidden
+		formatString: 0
+		lineageTag: f5f548b3-cc8b-4e94-97e6-c82d4d9fb2fe
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'View As' = calculated
+		mode: import
+		source =
+				{
+				    ("Days Aging", NAMEOF('CustomerAgingReport'[DaysAging]), 0),
+				    ("Days Past Due", NAMEOF('CustomerAgingReport'[DaysPastDue]), 1)
+				}
+
+	annotation PBI_Id = 009dfe561cc5420c8a5afa1957875df7
+

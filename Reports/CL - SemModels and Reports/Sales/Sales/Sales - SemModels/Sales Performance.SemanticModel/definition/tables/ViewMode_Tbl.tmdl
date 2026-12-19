@@ -1,0 +1,27 @@
+table ViewMode_Tbl
+	lineageTag: e9d87187-dc02-401a-9e33-ad9e0b21d4ca
+
+	column Mode
+		lineageTag: 03654e3e-0aff-4a2b-a619-2643462d79a1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mode]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ViewMode_Tbl = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Mode", STRING,
+				    {
+				        {"Period"},
+				        {"YTD"}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 4f4b1ede6951483e95c2d82c8fde9208
+

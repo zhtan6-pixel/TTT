@@ -1,0 +1,52 @@
+table Measures_General
+	lineageTag: 99a12c5d-df8b-4893-a599-ac439607cef4
+
+	measure 'Quantity Sold' = SUM('SalesByClearanceLocation'[Qty Sold])
+		formatString: #,0.00
+		lineageTag: f066398a-8bb9-4565-ad34-5bf89ba65559
+
+	measure 'Gross Sales' = SUM('SalesByClearanceLocation'[Gross Sales])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9199d273-7e31-4785-ac4f-796fee9e706f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Cost = SUM('SalesByClearanceLocation'[Cost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 6b985ff0-2b48-4331-bd3e-83c08b90a617
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Profit' = [Gross Sales] - [Cost]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: fd6f846c-17ca-4d5a-b481-18ea29c78d4b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin' = DIVIDE( [Gross Profit], [Gross Sales], BLANK() )
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 08533982-889c-4dde-bf46-755a88eb1b19
+
+	measure 'Avg Unit Price' = ```
+			DIVIDE( [Gross Sales], [Quantity Sold], BLANK() ) 
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c1f2c166-c17f-4c54-a0bc-6b10976a4d61
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Value
+		formatString: 0
+		lineageTag: 1afb2541-a630-4a1a-a684-8f5046983286
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_General = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 252343a0f8bb421f91c1d73cc24106a1
+

@@ -1,0 +1,233 @@
+table POPaymentStatusCost
+	lineageTag: 59fde561-b422-4082-b0d4-fcf2fc86a03a
+	sourceLineageTag: [master].[POPaymentStatusCost]
+
+	column CostArea
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 568dc6ce-5885-45b5-9b87-81e2dc085314
+		sourceLineageTag: CostArea
+		summarizeBy: none
+		sourceColumn: CostArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orderer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6d796b24-3245-4dbe-aa37-822217fb21df
+		sourceLineageTag: Orderer
+		summarizeBy: none
+		sourceColumn: Orderer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e7957649-7d1e-4dca-959d-d05ac3667135
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column POCreatedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 06577349-632c-4d0c-a4b1-6b7470aaa980
+		sourceLineageTag: POCreatedDate
+		summarizeBy: none
+		sourceColumn: POCreatedDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PONumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2cb3b17b-5fe3-4807-a3d7-54167f7ed25f
+		sourceLineageTag: PONumber
+		summarizeBy: none
+		sourceColumn: PONumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column POVendor
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ca438bb9-6488-4835-aed4-4066237fbc24
+		sourceLineageTag: POVendor
+		summarizeBy: none
+		sourceColumn: POVendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column POStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ff580602-2673-48b8-94f4-94bd0b293418
+		sourceLineageTag: POStatus
+		summarizeBy: none
+		sourceColumn: POStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column POApprovalStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e847438c-f3af-4e44-ab4b-4955967810bd
+		sourceLineageTag: POApprovalStatus
+		summarizeBy: none
+		sourceColumn: POApprovalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column VoyageNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c7b93d0e-fe59-4fcc-98e1-8dce47b9832c
+		sourceLineageTag: VoyageNumber
+		summarizeBy: none
+		sourceColumn: VoyageNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 736c8578-d868-4f1b-bbc0-cec63347f928
+		sourceLineageTag: CostType
+		summarizeBy: none
+		sourceColumn: CostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 186a01f3-ec82-44bc-8d4e-1f594765315a
+		sourceLineageTag: CostCategory
+		summarizeBy: none
+		sourceColumn: CostCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostValue
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c8272492-4241-4155-803d-503c9d9db1d3
+		sourceLineageTag: CostValue
+		summarizeBy: none
+		sourceColumn: CostValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstimatedCost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d2262115-15c9-4005-bcc9-d717df77829f
+		sourceLineageTag: EstimatedCost
+		summarizeBy: none
+		sourceColumn: EstimatedCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualCost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4d7d0919-996c-49b2-a7c4-e0970208d304
+		sourceLineageTag: ActualCost
+		summarizeBy: none
+		sourceColumn: ActualCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostCurrency
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a6855f2b-3cdb-4c08-a907-9fccfc070b59
+		sourceLineageTag: CostCurrency
+		summarizeBy: none
+		sourceColumn: CostCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimateVoucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c2904d2a-6f9c-479b-83f4-5f851fac0c9c
+		sourceLineageTag: EstimateVoucher
+		summarizeBy: none
+		sourceColumn: EstimateVoucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstimateAdjDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 7f07bb3b-db50-4f2b-8844-d3e643072300
+		sourceLineageTag: EstimateAdjDate
+		summarizeBy: none
+		sourceColumn: EstimateAdjDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column EstimateAdjAmount
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a1e66078-5349-43d7-99b3-8476d1dd603f
+		sourceLineageTag: EstimateAdjAmount
+		summarizeBy: none
+		sourceColumn: EstimateAdjAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column costrecid
+		dataType: string
+		sourceProviderType: bigint
+		lineageTag: 30ef464a-951e-4983-9cbd-21f774143c1e
+		sourceLineageTag: costrecid
+		summarizeBy: none
+		sourceColumn: costrecid
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: efda4977-53a7-404e-80c2-69278b76b432
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	partition POPaymentStatusCost = entity
+		mode: directLake
+		source
+			entityName: POPaymentStatusCost
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

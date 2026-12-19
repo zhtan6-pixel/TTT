@@ -1,0 +1,1075 @@
+table InventoryTurnoverReport
+	lineageTag: 0df5da31-104a-47ef-83d9-0e146716bb22
+	sourceLineageTag: [master].[InventoryTurnoverReport]
+
+	measure QtyStart =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[QtyStart_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[QtyStart_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 9637a811-edcd-4b91-8d8b-e24968076554
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyEnd =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[QtyEnd_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[QtyEnd_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 01c261ce-6678-4774-9d1d-06aa3bca3c80
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Inventory Qty' = ([QtyEnd] + [QtyStart])/2
+		formatString: #,0.0
+		lineageTag: 89110d27-c3d5-4c7c-9077-299dd0184e19
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Inventory Cost' = (SUM([CostEnd]) + SUM([CostStart]))/2
+		formatString: #,0.00
+		lineageTag: 743333db-97e9-4fe7-9f0b-519417237dca
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Turnover =
+			DIVIDE(
+			    [QtySold],[Avg Inventory Qty], BLANK())
+		formatString: #,0.00
+		lineageTag: e2927a64-4a12-4ad9-b7d1-56453960eab6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyOrder =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[QtyOrder_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[QtyOrder_pur])
+			)
+		formatString: #,0.0
+		lineageTag: c26f4fe3-af3d-47df-829a-a33d2e4428a9
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtySold =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[QtySold_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[QtySold_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 412f54a9-acd1-49e1-8877-31d36042e51a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Fill Rate' = DIVIDE(SUM([QtySold_inv]),SUM([QtyOrder_inv]),BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f39bed5c-b213-4a70-867f-9f46e5ce26fa
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyBO =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[QtyBO_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[QtyBO_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 50484171-dda4-494b-9e56-bd10731a70ed
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Unit =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(InventoryTurnoverReport[Unit_inv]),
+			    "Purchase Unit", MAX(InventoryTurnoverReport[Unit_pur])
+			)
+		lineageTag: 55e0e6e6-99aa-44f8-9563-724296f264a4
+
+		changedProperty = Name
+
+	measure 'QtyOrder LY' =
+			
+			CALCULATE (
+			    [QtyOrder],
+			    REMOVEFILTERS ( InventoryTurnoverReport[FiscalYear] ),
+			    InventoryTurnoverReport[FiscalYear] = SELECTEDVALUE(InventoryTurnoverReport[FiscalYear]) - 1
+			)
+		lineageTag: 18607744-e8f4-48e1-b118-4c00bd4816c8
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QtyBO LY' =
+			
+			CALCULATE (
+			    [QtyBO],
+			    REMOVEFILTERS ( InventoryTurnoverReport[FiscalYear] ),
+			    InventoryTurnoverReport[FiscalYear] = SELECTEDVALUE(InventoryTurnoverReport[FiscalYear]) - 1
+			)
+		lineageTag: 760687f3-83fd-4f96-ab22-958b12bf72c6
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'SKU Count' = ```
+			
+			
+			    DISTINCTCOUNT(InventoryTurnoverReport[ItemNo])
+			
+			```
+		formatString: #,0
+		lineageTag: 98cf206d-2e0d-4c9d-b325-52ff7fd47a27
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Sellable Days' = DIVIDE(SUM(InventoryTurnoverReport[QtyEnd_inv])*28,SUM(InventoryTurnoverReport[AvgQtySold_inv]),0)
+		formatString: #,0.0
+		lineageTag: 0ae0b6cc-d645-44c8-801d-88600c41900b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Low Stock' = IF([Sellable Days]<=45,1,0)
+		formatString: 0
+		lineageTag: d9b7d1be-a8e0-4c3b-87f4-b8c1b1469126
+
+		changedProperty = Name
+
+	measure 'Date as of' = ```
+			
+			CALCULATE(MAX(InventoryTurnoverReport[EndDate]),
+			    REMOVEFILTERS(),
+			    InventoryTurnoverReport[Pick]=0
+			)
+			
+			```
+		formatString: General Date
+		lineageTag: 7821e000-c399-4e8c-89aa-e843ffa35de2
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Current Fiscal Order' = ```
+			CALCULATE(
+			    MAX(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    REMOVEFILTERS(),
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv]))
+			
+			```
+		formatString: 0
+		lineageTag: 1d55b339-f845-4062-b27d-aa62547b30c1
+
+		changedProperty = Name
+
+	measure 'Current Inventory' = ```
+			
+			VAR _CurrentOrder = [Current Fiscal Order]
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", CALCULATE(
+			    SUM(InventoryTurnoverReport[QtyEnd_inv]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    ),
+			    "Purchase Unit", CALCULATE(
+			    SUM(InventoryTurnoverReport[QtyEnd_pur]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    )
+			)
+			```
+		formatString: #,0.0
+		lineageTag: d2494140-cca5-4a07-95c1-e1918f8e90f8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Unit Cost' = ```
+			DIVIDE([Avg Inventory Cost],[Avg Inventory Qty],BLANK()) 
+			```
+		formatString: #,0.00
+		lineageTag: 29211310-fffa-4bc0-9c6c-60d65eea17d0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure OnPO =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[OnPO_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[OnPO_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 70ba23bd-4e39-4744-92b1-d905866b5d10
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Next Arrival Fiscal Order' =
+			CALCULATE(
+			    MIN(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    REMOVEFILTERS(InventoryTurnoverReport[Period]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[Pick]),
+			    NOT ISBLANK(InventoryTurnoverReport[OnPO_inv])
+			    )
+		formatString: 0
+		lineageTag: 2427f5b5-2c49-4961-99ec-72b81620bbc0
+
+		changedProperty = Name
+
+	measure 'Next Arrival' = ```
+			
+			VAR NextArrOrder = [Next Arrival Fiscal Order]
+			RETURN CALCULATE(
+			    MIN(InventoryTurnoverReport[NextArrival]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[Pick]),
+			    InventoryTurnoverReport[FiscalPeriodOrder]=NextArrOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[OnPO_inv])
+			    
+			)
+			```
+		lineageTag: 25743e4c-93fb-4ac5-831d-5f9472441832
+
+		changedProperty = Name
+
+	measure 'Next Arrival Qty' = ```
+			
+			VAR NextArrOrder = [Next Arrival Fiscal Order]
+			RETURN CALCULATE(
+			    [OnPO],
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[Pick]),
+			    InventoryTurnoverReport[FiscalPeriodOrder]=NextArrOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[OnPO_inv])
+			    
+			)
+			```
+		formatString: #,0.0
+		lineageTag: 6f41b254-7104-4a37-9d9e-578fb98b4fc4
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure EstQtyEnd =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[EstQtyEnd_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[EstQtyEnd_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 04075518-4018-4c47-ada2-d2dab0c76b36
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure AvgQtySold =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[AvgQtySold_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[AvgQtySold_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 5d96d0f9-f753-4449-8635-7e650e5eeab1
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Low Fill Rate' = IF([Fill Rate]<0.6,1,0)
+		formatString: 0
+		lineageTag: ccd9f573-09bb-408e-bf31-947b0176ec15
+
+		changedProperty = Name
+
+	measure 'Current Sellable Days' = ```
+			
+			VAR _CurrentOrder = [Current Fiscal Order]
+			RETURN
+			CALCULATE(
+			    DIVIDE(SUM(InventoryTurnoverReport[QtyEnd_inv])*28,SUM(InventoryTurnoverReport[AvgQtySold_inv]),0),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			)
+			```
+		formatString: #,0.0
+		lineageTag: 732b8c90-7fc0-4dc2-9bba-d31414b06a48
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'High Stock' = IF([Sellable Days]>=90,1,0)
+		formatString: 0
+		lineageTag: e3a02e60-37a7-4b69-8a8d-b69d1ca5ba70
+
+		changedProperty = Name
+
+	measure 'Current Lead Time' = ```
+			
+			VAR _CurrentOrder = [Current Fiscal Order]
+			RETURN
+			CALCULATE(
+			    MAX(InventoryTurnoverReport[LeadTime]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			)
+			```
+		formatString: 0
+		lineageTag: 155864e4-9983-449c-8dd7-103a04ce7670
+
+		changedProperty = Name
+
+	measure 'Current Avg Qty Sold' = ```
+			
+			VAR _CurrentOrder = [Current Fiscal Order]
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", CALCULATE(
+			    SUM(InventoryTurnoverReport[AvgQtySold_inv]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    ),
+			    "Purchase Unit", CALCULATE(
+			    SUM(InventoryTurnoverReport[AvgQtySold_pur]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    )
+			)
+			```
+		formatString: #,0.0
+		lineageTag: a2a7961e-a12c-4664-8527-894728a37dec
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure ReorderPointQty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", DIVIDE(SUM(InventoryTurnoverReport[AvgQtySold_inv]),28)*MAX(InventoryTurnoverReport[LeadTime])+SUM(InventoryTurnoverReport[AvgQtySold_inv]),
+			    "Purchase Unit", DIVIDE(SUM(InventoryTurnoverReport[AvgQtySold_pur]),28)*MAX(InventoryTurnoverReport[LeadTime])+SUM(InventoryTurnoverReport[AvgQtySold_pur])
+			)
+		formatString: #,0.0
+		lineageTag: b1450711-1774-4d49-ba38-3b5cde1dcdd6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Current Reorder Point Qty' = ```
+			
+			VAR _CurrentOrder = [Current Fiscal Order]
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", CALCULATE(
+			    DIVIDE(SUM(InventoryTurnoverReport[AvgQtySold_inv]),28)*MAX(InventoryTurnoverReport[LeadTime])+SUM(InventoryTurnoverReport[AvgQtySold_inv]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    ),
+			    "Purchase Unit", CALCULATE(
+			    DIVIDE(SUM(InventoryTurnoverReport[AvgQtySold_pur]),28)*MAX(InventoryTurnoverReport[LeadTime])+SUM(InventoryTurnoverReport[AvgQtySold_pur]),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    )
+			)
+			```
+		formatString: #,0.0
+		lineageTag: 6731cf37-0057-4944-97df-a47f8d26073c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Reorder Point' = IF([QtyEnd]+[Total On PO]<[ReorderPointQty],1,0)
+		formatString: 0
+		lineageTag: 08982b67-b783-416c-b498-94445abf27b3
+
+		changedProperty = Name
+
+	measure 'Total On PO' = ```
+			
+			
+			 CALCULATE(
+			    [OnPO],
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriod]),
+			    REMOVEFILTERS(InventoryTurnoverReport[Pick]),
+			    NOT ISBLANK(InventoryTurnoverReport[OnPO_inv])
+			    
+			)
+			```
+		formatString: #,0.0
+		lineageTag: 35f79f78-c979-48d4-b819-60be722236bf
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Current Inventory with Inbound Order' = [Current Inventory]+ [Total On PO]
+		formatString: #,0.0
+		lineageTag: f539c2a5-d85b-4edd-950a-eb024d75ed5c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'QtyEnd + Total Inbound' = [QtyEnd]+[Total On PO]
+		formatString: #,0.0
+		lineageTag: 4d597f32-22bb-4b9f-b81d-dcec6b172bb0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyForecast =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[Forecast_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[Forecast_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 80d0d80c-fbef-483a-aa75-c0b9e1c7e056
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtySoldLY =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReport[QtySoldLY_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReport[QtySoldLY_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 4938127b-c831-4bac-aba8-a9c9d9dca4ec
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Current Avg Qty Sold (7 days)' = ```
+			
+			VAR _CurrentOrder = [Current Fiscal Order]
+			RETURN
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", CALCULATE(
+			    DIVIDE(SUM(InventoryTurnoverReport[AvgQtySold_inv]),4,0),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    ),
+			    "Purchase Unit", CALCULATE(
+			    DIVIDE(SUM(InventoryTurnoverReport[AvgQtySold_pur]),4,0),   
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalYear]),
+			    REMOVEFILTERS(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    InventoryTurnoverReport[FiscalPeriodOrder] = _CurrentOrder,
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			    )
+			)
+			```
+		lineageTag: babff3c8-d257-4721-99c6-78aba10aea4f
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Current Fiscal Period' =
+			
+			CALCULATE(
+			    MAX(InventoryTurnoverReport[FiscalPeriodOrder]),
+			    REMOVEFILTERS(),
+			    NOT ISBLANK(InventoryTurnoverReport[QtyEnd_inv])
+			)
+		formatString: 0
+		lineageTag: 1cf14b96-8454-42e1-aac5-f82469aa613f
+
+		changedProperty = Name
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f4cdf0c1-78b1-4fe4-bb2b-68edec6b9f99
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(26)
+		lineageTag: 262b6d22-329a-4f61-923e-ab2b0f82bb5b
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2d283d28-b187-40bc-8dbc-9f916509ab8f
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyOrder_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 73cf9332-2ae7-4647-b1e5-a3c1fe0c41a4
+		sourceLineageTag: QtyOrder_inv
+		summarizeBy: sum
+		sourceColumn: QtyOrder_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyOrder_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f3008550-2568-46a3-ae5a-73d67a09084f
+		sourceLineageTag: QtyOrder_pur
+		summarizeBy: sum
+		sourceColumn: QtyOrder_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySold_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6ebb3cf6-21db-4ac7-a148-2e95adef862d
+		sourceLineageTag: QtySold_inv
+		summarizeBy: sum
+		sourceColumn: QtySold_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySold_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ac535548-4d1b-4e83-9f59-b492a5edef36
+		sourceLineageTag: QtySold_pur
+		summarizeBy: sum
+		sourceColumn: QtySold_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyBO_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 95cd5b75-7bf4-43fc-820f-198396420e6d
+		sourceLineageTag: QtyBO_inv
+		summarizeBy: sum
+		sourceColumn: QtyBO_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyBO_pur
+		dataType: double
+		formatString: #,0.0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6515ea65-0aba-4ff0-a48d-f7b260c23027
+		sourceLineageTag: QtyBO_pur
+		summarizeBy: sum
+		sourceColumn: QtyBO_pur
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyEnd_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 47627703-e935-4605-9f86-5a8c07a1f8a6
+		sourceLineageTag: QtyEnd_inv
+		summarizeBy: sum
+		sourceColumn: QtyEnd_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyEnd_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c6bbe01b-3d22-4f2b-97b5-6738c5fc74fe
+		sourceLineageTag: QtyEnd_pur
+		summarizeBy: sum
+		sourceColumn: QtyEnd_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Planner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0d285c33-0d0a-49f5-b454-ca7c8c2388e6
+		sourceLineageTag: Planner
+		summarizeBy: none
+		sourceColumn: Planner
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyStart_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 45e88f80-b414-4b05-b863-99456ceb4d4d
+		sourceLineageTag: QtyStart_inv
+		summarizeBy: sum
+		sourceColumn: QtyStart_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyStart_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: fb171357-f7bd-4b1c-aa8e-8f671d870199
+		sourceLineageTag: QtyStart_pur
+		summarizeBy: sum
+		sourceColumn: QtyStart_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9d141f5d-8e50-41ba-92b9-bf6a557dc90d
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8967ee4a-387a-4216-b0e9-c08452ca832b
+		sourceLineageTag: Subcategory
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ab538283-cc13-4e12-b11f-f747d5f3dba1
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f27210d8-69e9-4f33-bddc-b4d3052d91e1
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 7d2363f0-e66c-41f8-b880-25c50b21748e
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0b4b9812-6508-4fc1-89eb-580791359b2c
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(15)
+		lineageTag: 839e5f20-1096-4418-8c11-697850845992
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		changedProperty = DataType
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnPO_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f8f5d630-cfe2-417f-91ee-93f584ccbd28
+		sourceLineageTag: OnPO_inv
+		summarizeBy: sum
+		sourceColumn: OnPO_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnPO_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 12479350-f1e7-43d1-aad3-52f81574a457
+		sourceLineageTag: OnPO_pur
+		summarizeBy: sum
+		sourceColumn: OnPO_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NextArrival
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 09a5b610-2c2f-4da2-9768-2100a20af655
+		sourceLineageTag: NextArrival
+		summarizeBy: none
+		sourceColumn: NextArrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstQtyEnd_inv
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b79544e1-5bab-46c5-bda1-1ab6a6f69bfd
+		sourceLineageTag: EstQtyEnd_inv
+		summarizeBy: sum
+		sourceColumn: EstQtyEnd_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column EstQtyEnd_pur
+		dataType: double
+		formatString: 0
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4e6cf114-f2c6-46b9-80ba-dae396fb8ef7
+		sourceLineageTag: EstQtyEnd_pur
+		summarizeBy: sum
+		sourceColumn: EstQtyEnd_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgQtySold_inv
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: eca9bc85-f141-4164-93d4-1511fa51cfc2
+		sourceLineageTag: AvgQtySold_inv
+		summarizeBy: sum
+		sourceColumn: AvgQtySold_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgQtySold_pur
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: 3549a6ce-14e2-4d66-97f8-7d4c8db1703d
+		sourceLineageTag: AvgQtySold_pur
+		summarizeBy: sum
+		sourceColumn: AvgQtySold_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pick
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: fd2bb00e-565e-4d73-88ff-0679069a1697
+		sourceLineageTag: Pick
+		summarizeBy: none
+		sourceColumn: Pick
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column LeadTime
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d459efde-b7a8-4b8c-8d8b-b475d7e54530
+		sourceLineageTag: LeadTime
+		summarizeBy: sum
+		sourceColumn: LeadTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorCostType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 07968f8c-5bf2-4cac-b60e-1691b8ed3ee8
+		sourceLineageTag: VendorCostType
+		summarizeBy: none
+		sourceColumn: VendorCostType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0b2f499c-4ced-4540-b0f7-7998fb45e90e
+		sourceLineageTag: Vendor
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forecast_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 61dc33f3-73ae-486c-8170-5c70de3568fe
+		sourceLineageTag: Forecast_inv
+		summarizeBy: sum
+		sourceColumn: Forecast_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Forecast_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 4e076b15-2aa2-4cae-aff4-2f27073971a4
+		sourceLineageTag: Forecast_pur
+		summarizeBy: sum
+		sourceColumn: Forecast_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySoldLY_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 03e151b8-e9c2-4482-b624-54457457389c
+		sourceLineageTag: QtySoldLY_inv
+		summarizeBy: sum
+		sourceColumn: QtySoldLY_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySoldLY_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 2bd33f36-305b-4230-9b7b-60f3a3ac0683
+		sourceLineageTag: QtySoldLY_pur
+		summarizeBy: sum
+		sourceColumn: QtySoldLY_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 616b4e29-3fd2-412b-8836-d410395ec1ac
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column WithinLead
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 145fccdf-cbab-45fc-913d-a05af128f5dc
+		sourceLineageTag: WithinLead
+		summarizeBy: none
+		sourceColumn: WithinLead
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: date
+		lineageTag: 2e057265-ad1b-49fd-8bbf-e75104824dac
+		sourceLineageTag: EndDate
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PeriodDesc
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: 297b13dd-0cde-4aaf-ab21-252c0c99d50b
+		sourceLineageTag: PeriodDesc
+		summarizeBy: none
+		sourceColumn: PeriodDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a6395d54-0ffc-4dff-9ee8-3248fd4dee68
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 2350112e-19f3-4387-8562-cba4f01ea701
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_inv
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 531e0bbb-2120-410c-8987-ea6a0ea25389
+		sourceLineageTag: Unit_inv
+		summarizeBy: none
+		sourceColumn: Unit_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_pur
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7a109732-0a43-4d36-8074-3310f50f9783
+		sourceLineageTag: Unit_pur
+		summarizeBy: none
+		sourceColumn: Unit_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryTurnoverReport = entity
+		mode: directLake
+		source
+			entityName: InventoryTurnoverReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

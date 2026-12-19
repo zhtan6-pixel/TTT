@@ -1,0 +1,137 @@
+table BudgetFinByDept
+	lineageTag: ba83eb6e-e6b2-47b9-9829-c78fafa3f9e4
+	sourceLineageTag: [datamart].[BudgetFinByDept]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9f8ba457-bf8a-4471-b225-49b2435094b7
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: edabddb3-8b30-479e-9971-91586223eda3
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Budget Sales'
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 80df3fa5-c9d1-409f-a9fb-5f5716ab8d07
+		sourceLineageTag: Budget Sales
+		summarizeBy: sum
+		sourceColumn: Budget Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Budget Profit'
+		dataType: double
+		sourceProviderType: float
+		lineageTag: cae4df50-ca60-4bd8-bac8-bd3a525e374d
+		sourceLineageTag: Budget Profit
+		summarizeBy: sum
+		sourceColumn: Budget Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Department
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4e102587-1c07-4dcb-b924-97c120172451
+		sourceLineageTag: Department
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0efd291f-b620-403a-a2af-fc3814fd86d1
+		sourceLineageTag: Department Breakdown
+		summarizeBy: none
+		sourceColumn: Department Breakdown
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1f566fd1-1d8b-4fef-ae53-962044145dcc
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1b23034f-7ff5-40a5-a82c-d276e1c23b24
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department v2'
+		dataType: string
+		sourceProviderType: varchar(15)
+		lineageTag: d5c900df-714e-409b-b5e5-80b2dd866385
+		sourceLineageTag: Department v2
+		summarizeBy: none
+		sourceColumn: Department v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown v2'
+		dataType: string
+		sourceProviderType: varchar(15)
+		lineageTag: 030de4d3-00ea-4408-9afc-a15bfaa6e7ab
+		sourceLineageTag: Department Breakdown v2
+		summarizeBy: none
+		sourceColumn: Department Breakdown v2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Director v3'
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: a532aac3-0e4d-4c6d-9d01-92baa4d607a1
+		sourceLineageTag: Director v3
+		summarizeBy: none
+		sourceColumn: Director v3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Department Breakdown v3'
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 0241bfe4-dcf5-4004-ae88-676cc4057064
+		sourceLineageTag: Department Breakdown v3
+		summarizeBy: none
+		sourceColumn: Department Breakdown v3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BudgetFinByDept = entity
+		mode: directLake
+		source
+			entityName: BudgetFinByDept
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

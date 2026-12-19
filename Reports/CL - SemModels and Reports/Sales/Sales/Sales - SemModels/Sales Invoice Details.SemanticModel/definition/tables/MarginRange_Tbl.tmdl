@@ -1,0 +1,47 @@
+table MarginRange_Tbl
+	lineageTag: c9fc8f88-10fe-44b0-bced-7ded6afa180b
+
+	column Label
+		lineageTag: ff958e1d-4ed1-4392-88ba-40d2cbe6197e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min
+		lineageTag: 814ac5b6-f294-4675-977d-a312662101e7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Min]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Max
+		lineageTag: 3d52293c-2d08-442c-83cc-9b7c93a043ff
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Max]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition MarginRange_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Label", STRING,
+				    "Min", DOUBLE,
+				    "Max", DOUBLE,
+				    {
+				        {"Margin% < 15%", -9999999, 0.14},
+				        {"Margin% >= 15%", 0.15, 9999999}
+				    }
+				)
+
+	annotation PBI_Id = 845538669b3341de93e67253d3e1f4d2
+

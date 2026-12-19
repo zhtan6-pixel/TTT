@@ -1,0 +1,44 @@
+table ItemVendor
+	lineageTag: 7d4da8b0-e8b7-46f0-8b13-3c2e99c87cb4
+	sourceLineageTag: [datamart].[ItemVendor]
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 084ed011-bf75-4ade-a0dd-73b42ad66596
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f8c74975-525c-43f5-b6ce-9e07be5a1245
+		sourceLineageTag: Vendor
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rank By Vend'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 9c9de3cb-3c50-4a3e-b806-b873b871dfaf
+		sourceLineageTag: Rank By Vend
+		summarizeBy: sum
+		sourceColumn: Rank By Vend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ItemVendor = entity
+		mode: directLake
+		source
+			entityName: ItemVendor
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

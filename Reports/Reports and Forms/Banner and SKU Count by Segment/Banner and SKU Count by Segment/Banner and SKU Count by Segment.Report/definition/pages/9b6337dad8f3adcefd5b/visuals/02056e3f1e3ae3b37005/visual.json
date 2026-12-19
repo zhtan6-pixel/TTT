@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+    "name": "02056e3f1e3ae3b37005",
+    "position": {
+        "x": 389.26299456943366,
+        "y": 0,
+        "z": 4000,
+        "height": 66.5321955003879,
+        "width": 194.63149728471683,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "BannerAndSKUCountBySegment"
+                                        }
+                                    },
+                                    "Property": "Values"
+                                }
+                            },
+                            "queryRef": "BannerAndSKUCountBySegment.Values",
+                            "nativeQueryRef": "Values",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

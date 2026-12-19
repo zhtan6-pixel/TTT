@@ -1,0 +1,9 @@
+role 'All Retail'
+	modelPermission: read
+
+	tablePermission CustomerAgingReport = [Group] == "Asian" || [Group] == "Mainstream" || [Group] == "Seafood"
+
+	tablePermission CustomerAgingReportCreditHold = [Group] == "Asian" || [Group] == "Mainstream" || [Group] == "Seafood"
+
+	annotation PBI_Id = b2521f5fc7dd41a683b97641e0b9a7e7
+

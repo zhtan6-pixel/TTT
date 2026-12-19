@@ -1,0 +1,196 @@
+table Items
+	lineageTag: 3cac6b21-e505-4f8e-b88e-eb165c1e3214
+	sourceLineageTag: [datamart].[Items]
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9282f9a8-6718-4c8f-92d7-a524d9a78a2f
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sage Item'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 40146ddd-57ff-4b74-a1b8-85d54bbd01fc
+		sourceLineageTag: Sage Item
+		summarizeBy: none
+		sourceColumn: Sage Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Name'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 03f4c5c8-5ab7-484a-933b-466d694ec29b
+		sourceLineageTag: Item Name
+		summarizeBy: none
+		sourceColumn: Item Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d9479308-1f01-4560-ba67-95b06baad0de
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CW Item'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 31a85d78-c5b1-4d8d-8c53-c28a38911701
+		sourceLineageTag: CW Item
+		summarizeBy: sum
+		sourceColumn: CW Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sub-Category Code'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8b7893ca-8807-45aa-bea2-4e989fbd9ccc
+		sourceLineageTag: Sub-Category Code
+		summarizeBy: none
+		sourceColumn: Sub-Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 90e860ec-1a6d-48f9-ad50-0eec598a85d7
+		sourceLineageTag: Sub-Category
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category Code'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c7362cd7-5afe-4759-ad11-0b1b19e819cd
+		sourceLineageTag: Category Code
+		summarizeBy: none
+		sourceColumn: Category Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1390cab1-abc0-4397-a35d-9b852f593590
+		sourceLineageTag: Category
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Group'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d76bbf39-c1c0-4cf5-aa3b-8b41f82af9c4
+		sourceLineageTag: Item Group
+		summarizeBy: none
+		sourceColumn: Item Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 02178f95-4a12-4e13-9c89-65b2892573ee
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Storage Cond'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4343500a-f77e-40ab-9704-3222b4e35425
+		sourceLineageTag: Storage Cond
+		summarizeBy: none
+		sourceColumn: Storage Cond
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orig Country'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7d8468b4-d32d-4677-b99a-9cceb5df2083
+		sourceLineageTag: Orig Country
+		summarizeBy: none
+		sourceColumn: Orig Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column IOR
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4f616366-60e6-47e8-9cc3-3f650af469e2
+		sourceLineageTag: IOR
+		summarizeBy: none
+		sourceColumn: IOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemInfo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d89f95a8-e878-48d4-b9b8-9c102e83706f
+		sourceLineageTag: ItemInfo
+		summarizeBy: none
+		sourceColumn: ItemInfo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ti
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 7ab32140-f411-421f-aa23-e4179fdb69ed
+		sourceLineageTag: Ti
+		summarizeBy: sum
+		sourceColumn: Ti
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hi
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 7171645f-421d-41f3-826f-5b1b77541e32
+		sourceLineageTag: Hi
+		summarizeBy: sum
+		sourceColumn: Hi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inventory Planner'
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 061ecd91-a397-49e7-ae3b-ab275d90d726
+		sourceLineageTag: Inventory Planner
+		summarizeBy: none
+		sourceColumn: Inventory Planner
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Items = entity
+		mode: directLake
+		source
+			entityName: Items
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

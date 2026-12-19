@@ -1,0 +1,600 @@
+table InventoryTurnoverReportWeekly
+	lineageTag: f1cab40f-c2fb-4a67-a602-08fb9e41ed7a
+	sourceLineageTag: [master].[InventoryTurnoverReportWeekly]
+
+	measure QtySold_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[QtySold_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[QtySold_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 4b7fc8fd-88a5-46d8-ba5d-91d73e412844
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyStart_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[QtyStart_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[QtyStart_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 2a066fd0-264f-4fed-97a5-3304ad61bf43
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyEnd_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[QtyEnd_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[QtyEnd_pur])
+			)
+		formatString: #,0.0
+		lineageTag: d6d595a3-f2f4-46fd-8ed6-323c024035fb
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyOrder_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[QtyOrder_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[QtyOrder_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 165e526b-4414-4dea-864b-d7409822585a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtyBO_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[QtyBO_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[QtyBO_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 83aad81e-af43-48b1-86c6-a364061f5081
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure OnOrdered_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[OnOrdered_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[OnOrdered_pur])
+			)
+		formatString: #,0.0
+		lineageTag: a32a579b-e99c-4d4b-9c36-f27e5f9ff2ed
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Forecast_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[Forecast_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[Forecast_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 97526548-bf74-4154-9785-da354aa646b6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure EstQtyEnd_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[EstQtyEnd_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[EstQtyEnd_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 55a420cd-cbe9-4bdf-99b7-7ff0b1f7512c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure QtySoldLY_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[QtySoldLY_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[QtySoldLY_pur])
+			)
+		formatString: #,0.0
+		lineageTag: b327bac7-f9ba-4b2a-bbfb-86e551312081
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Current Fiscal Week' =
+			CALCULATE(
+			    MAX(InventoryTurnoverReportWeekly[FiscalWeek]),
+			    REMOVEFILTERS(),
+			    InventoryTurnoverReportWeekly[Pick]==0)
+		lineageTag: 0d916b55-1466-4179-9026-bc690d008816
+
+		changedProperty = Name
+
+	measure 'Current Fiscal Week Desc' =
+			CALCULATE(
+			    MAX(InventoryTurnoverReportWeekly[WeekDesc]),
+			    REMOVEFILTERS(),
+			    InventoryTurnoverReportWeekly[Pick]==0)
+		lineageTag: f9da48bb-0838-4fde-8888-0fc56c1ea0c9
+
+		changedProperty = Name
+
+	measure 'Fill Rate Weekly' = DIVIDE(SUM(InventoryTurnoverReportWeekly[QtySold_inv]),SUM(InventoryTurnoverReportWeekly[QtyOrder_inv]),BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: dea418fe-fe69-45fc-a089-887930ff6c2b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Sellable Days Weekly' = DIVIDE( [QtyEnd_Weekly]*28,[Current Avg Qty Sold],BLANK())
+		formatString: #,0.0
+		lineageTag: 00535c38-851a-4ad0-85da-e952cf3e0ffe
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Reorder Point Qty Weekly' = (MAX(InventoryTurnoverReport[LeadTime])+28) * DIVIDE([Current Avg Qty Sold],28,BLANK())
+		formatString: #,0.0
+		lineageTag: 58ea5753-78c2-41c2-9a04-7de87b909af5
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Warning Weekly' = ```
+			SWITCH(
+			    TRUE(),
+			    MAX(InventoryTurnoverReportWeekly[Pick])<0,"No Action",
+			    [EstQtyEnd_Weekly]<=[Current Avg Qty Sold], "Safety",
+			    [EstQtyEnd_Weekly]<=[Reorder Point Qty Weekly], "Reorder",
+			    "No Action"
+			)
+			
+			```
+		lineageTag: 3819a734-2f53-46a1-bc8e-fd4ef5f4b403
+
+		changedProperty = Name
+
+	measure OnHandandPO_Weekly =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportWeekly[OnHandandPO_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportWeekly[OnHandandPO_pur])
+			)
+		formatString: #,0.0
+		lineageTag: 45e97b1a-fd70-4057-a633-e6d6b4d51469
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a2a45aab-2d41-4006-83cc-b3c3c459e1ff
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6c1f3d20-896b-497f-a134-e55a96fb23bd
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(26)
+		lineageTag: b899dc09-691f-42b7-8504-22b0718fbaca
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeek
+		dataType: string
+		sourceProviderType: varchar(53)
+		lineageTag: f6e8cb62-2a15-41fd-8b92-87a98bc0d5e2
+		sourceLineageTag: FiscalWeek
+		summarizeBy: none
+		sourceColumn: FiscalWeek
+		sortByColumn: FiscalWeekOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalWeekOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c59a13e9-37a9-408f-b53f-d4d186f774f0
+		sourceLineageTag: FiscalWeekOrder
+		summarizeBy: none
+		sourceColumn: FiscalWeekOrder
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column WeekDesc
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: 67276247-5d6b-47df-8568-a0216542ac61
+		sourceLineageTag: WeekDesc
+		summarizeBy: none
+		sourceColumn: WeekDesc
+		sortByColumn: FiscalWeekOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a6927f63-7559-4dbd-9a8e-feb5f81b07a3
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fc01b438-74a6-45a8-9356-31772d171bcf
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyStart_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: d4d1b627-d122-4ee7-90b7-be91c626d44c
+		sourceLineageTag: QtyStart_inv
+		summarizeBy: sum
+		sourceColumn: QtyStart_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyStart_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a35cf2b2-393c-4447-9c9f-a31ff8a71a83
+		sourceLineageTag: QtyStart_pur
+		summarizeBy: sum
+		sourceColumn: QtyStart_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyEnd_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6813ce6d-d4c7-40c5-8add-89d79113a583
+		sourceLineageTag: QtyEnd_inv
+		summarizeBy: sum
+		sourceColumn: QtyEnd_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyEnd_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 975f2d47-913b-4183-89ab-e318f3fec114
+		sourceLineageTag: QtyEnd_pur
+		summarizeBy: sum
+		sourceColumn: QtyEnd_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySold_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 927971e9-f9ba-4515-be0e-bd443ffb19ba
+		sourceLineageTag: QtySold_inv
+		summarizeBy: sum
+		sourceColumn: QtySold_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySold_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f99336b0-4cda-4923-bb21-942fb5d2e5f2
+		sourceLineageTag: QtySold_pur
+		summarizeBy: sum
+		sourceColumn: QtySold_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyBO_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5d8352e8-a614-41d6-948a-25d17ba62e48
+		sourceLineageTag: QtyBO_inv
+		summarizeBy: sum
+		sourceColumn: QtyBO_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyBO_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: db7897b4-b3d9-407f-bee9-be15a7cbc530
+		sourceLineageTag: QtyBO_pur
+		summarizeBy: sum
+		sourceColumn: QtyBO_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyOrder_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a29b5524-11b8-4ad2-b5cd-83a20804994d
+		sourceLineageTag: QtyOrder_inv
+		summarizeBy: sum
+		sourceColumn: QtyOrder_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyOrder_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c715c971-1a6c-4796-a50b-a762ebdc682d
+		sourceLineageTag: QtyOrder_pur
+		summarizeBy: sum
+		sourceColumn: QtyOrder_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrdered_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 373054b1-dfd5-4aef-a40c-e37956212132
+		sourceLineageTag: OnOrdered_inv
+		summarizeBy: sum
+		sourceColumn: OnOrdered_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnOrdered_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 93a81afd-c96a-4007-9456-12c453f01f2b
+		sourceLineageTag: OnOrdered_pur
+		summarizeBy: sum
+		sourceColumn: OnOrdered_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NextArrival
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b926277c-7bdb-4484-b1af-a8489b998499
+		sourceLineageTag: NextArrival
+		summarizeBy: none
+		sourceColumn: NextArrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forecast_inv
+		dataType: double
+		sourceProviderType: float
+		lineageTag: fbd87d79-d9b3-425e-9021-451a3ca2e7ce
+		sourceLineageTag: Forecast_inv
+		summarizeBy: sum
+		sourceColumn: Forecast_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Forecast_pur
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 7df6fad8-5c1e-4bab-b982-17414882e856
+		sourceLineageTag: Forecast_pur
+		summarizeBy: sum
+		sourceColumn: Forecast_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstQtyEnd_inv
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 3c34d654-9c90-4d91-a0da-c3a11508422d
+		sourceLineageTag: EstQtyEnd_inv
+		summarizeBy: sum
+		sourceColumn: EstQtyEnd_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EstQtyEnd_pur
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 7fe033b6-35e0-44d7-bef7-021f945cf4a4
+		sourceLineageTag: EstQtyEnd_pur
+		summarizeBy: sum
+		sourceColumn: EstQtyEnd_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Pick
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 9cbdd7dc-d03f-4215-9db4-3259380b3aa1
+		sourceLineageTag: Pick
+		summarizeBy: none
+		sourceColumn: Pick
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column QtySoldLY_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1dc2ca09-dba9-4d53-a2c1-3ccb850df7a1
+		sourceLineageTag: QtySoldLY_inv
+		summarizeBy: sum
+		sourceColumn: QtySoldLY_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtySoldLY_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: aef5b4a7-6663-409b-a0a3-384d6e08d4ab
+		sourceLineageTag: QtySoldLY_pur
+		summarizeBy: sum
+		sourceColumn: QtySoldLY_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(40)
+		lineageTag: ac86f866-d2a1-460e-a789-2ba461c56e16
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+		sortByColumn: FiscalWeekOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyWeekly
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 10a5e6fe-dd37-4bee-876e-33bcfa1aded9
+		sourceLineageTag: KeyWeekly
+		summarizeBy: none
+		sourceColumn: KeyWeekly
+
+		annotation SummarizationSetBy = Automatic
+
+	column WithinLead
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fba87394-ed5b-47c6-bff8-bb12d4968102
+		sourceLineageTag: WithinLead
+		summarizeBy: none
+		sourceColumn: WithinLead
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column OnHandandPO_inv
+		dataType: double
+		sourceProviderType: float
+		lineageTag: d353a46f-8d12-41bc-982e-fd455b0061cb
+		sourceLineageTag: OnHandandPO_inv
+		summarizeBy: sum
+		sourceColumn: OnHandandPO_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OnHandandPO_pur
+		dataType: double
+		sourceProviderType: float
+		lineageTag: c36748b7-30fd-4f08-a23f-9ab00284e35b
+		sourceLineageTag: OnHandandPO_pur
+		summarizeBy: sum
+		sourceColumn: OnHandandPO_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition InventoryTurnoverReportWeekly = entity
+		mode: directLake
+		source
+			entityName: InventoryTurnoverReportWeekly
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

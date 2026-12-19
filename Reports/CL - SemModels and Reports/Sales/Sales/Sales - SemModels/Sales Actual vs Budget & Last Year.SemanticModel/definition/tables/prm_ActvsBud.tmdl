@@ -1,0 +1,63 @@
+table prm_ActvsBud
+	lineageTag: 26bc669a-5c1f-42ec-a025-2fe7cb806d1d
+
+	column prm_ActvsBud
+		lineageTag: 7b75930e-c2db-48fc-99a8-602acc35168b
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_ActvsBud Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_ActvsBud Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_ActvsBud Fields'
+		isHidden
+		lineageTag: 3d906e36-ad91-42da-8b1e-f15864a55661
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_ActvsBud Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_ActvsBud Order'
+		isHidden
+		formatString: 0
+		lineageTag: dc99a472-3e39-4d3b-86cb-9693f7e9dda5
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics =
+			
+			SWITCH(
+			    TRUE(),
+			    CONTAINSSTRING('prm_ActvsBud'[prm_ActvsBud], "NetSales"), "Net Sales",
+			    CONTAINSSTRING('prm_ActvsBud'[prm_ActvsBud], "NetProfit"), "Net Profit",
+			    CONTAINSSTRING('prm_ActvsBud'[prm_ActvsBud], "NetMargin%"), "Net Margin%",
+			    BLANK()
+			)
+		lineageTag: 89619914-cfe8-4e1e-8c46-b5daf81e57cb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_ActvsBud = calculated
+		mode: import
+		source =
+				{
+				    ("NetSales ACH.$", NAMEOF('Measures_ActvsBud'[NetSales ACH.$]), 0),
+				    ("NetProfit ACH.$", NAMEOF('Measures_ActvsBud'[NetProfit ACH.$]), 1),
+				    ("NetMargin% Target", NAMEOF('Measures_ActvsBud'[NetMargin% Target]), 2)
+				}
+
+	annotation PBI_Id = 66f5df1abdd24169a68fdcacf016841a
+

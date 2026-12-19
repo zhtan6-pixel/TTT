@@ -1,0 +1,58 @@
+table CustomerInformationTopItemImages
+	lineageTag: 0c596984-c770-4278-b626-dc60493a3be9
+	sourceLineageTag: [master].[CustomerInformationTopItemImages]
+
+	measure Image = IF (HASONEVALUE(CustomerInformationTopItemImages[ItemNo]),CONCATENATEX(CustomerInformationTopItemImages,CustomerInformationTopItemImages[ImgChopped],,CustomerInformationTopItemImages[Order],ASC))
+		lineageTag: 84c3d0dd-1100-41cb-9a02-06a875c42b37
+		dataCategory: ImageUrl
+
+		changedProperty = Name
+
+		changedProperty = DataCategory
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2fe5f119-cafa-4604-b748-3151c13135e4
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ImgChopped
+		dataType: string
+		isHidden
+		sourceProviderType: varchar(8000)
+		lineageTag: 7230f4b0-2c9c-429f-82a8-9173d400da6c
+		sourceLineageTag: ImgChopped
+		summarizeBy: none
+		sourceColumn: ImgChopped
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3f4b0367-bb98-4c53-b1da-07dffd33b4ce
+		sourceLineageTag: Order
+		summarizeBy: sum
+		sourceColumn: Order
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationTopItemImages = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationTopItemImages
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

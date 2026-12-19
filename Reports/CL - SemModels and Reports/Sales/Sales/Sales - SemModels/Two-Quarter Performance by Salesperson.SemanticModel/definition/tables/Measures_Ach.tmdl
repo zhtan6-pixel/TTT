@@ -1,0 +1,70 @@
+table Measures_Ach
+	lineageTag: 95c20f97-e71d-4a50-8c31-54eed1ad15b0
+
+	measure 'PTD-SalesACH.$' = [PTD-NetSales] - [CurrPeriod Budget NetSales]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f678871f-3e08-4c48-a52e-765b0df9afc2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'PTD-SalesACH.%' = IF( [PTD-NetSales] <> BLANK(), DIVIDE( [PTD-NetSales], [CurrPeriod Budget NetSales], BLANK()))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 00aa939d-265c-4921-8a06-209ba5108479
+
+	measure 'PTD-ProfitACH.$' = [PTD-NetProfit] - [CurrPeriod Budget NetProfit]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 32136fa1-b418-41d4-b665-7579df1dda7a
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'PTD-ProfitACH.%' = IF( [CurrPeriod Budget NetProfit] <> BLANK(), DIVIDE( [PTD-NetProfit], [CurrPeriod Budget NetProfit], BLANK()))
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: b89256df-1f95-44c4-ae87-cfaed0f429bc
+
+	measure PTD-Margin%Target = [PTD-NetMargin%] - [CurrPeriod Budget NetMargin%]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c937efa7-20ef-4677-9a62-815bc6d8e77b
+
+	measure 'SalesACH.$' = [NetSales] - [Budget NetSales]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d9ccb2d5-055c-4d4f-aba4-e7d35476a0b1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'SalesACH.%' = IF( [NetSales] <> BLANK(), DIVIDE( [NetSales], [Budget NetSales], BLANK()))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f41d32c5-9080-41a5-9ade-f8bf284303ff
+
+	measure 'ProfitACH.$' = [NetProfit] - [Budget NetProfit]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: b9ab8cbd-7e58-4892-b8a8-9a0e652c8957
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'ProfitACH.%' = IF( [NetProfit] <> BLANK(), DIVIDE( [NetProfit], [Budget NetProfit], BLANK()))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c96c06f0-6ada-4125-baee-ccd2dd7bcfd9
+
+		changedProperty = Name
+
+	measure Margin%Target = [NetMargin%] - [Budget NetMargin%]
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dd3d5d1c-2404-4a6b-a05b-5d09714d420b
+
+	column Value
+		formatString: 0
+		lineageTag: 19c75625-b8e4-4349-9d0d-af510d74f83f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_Ach = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = be0f86cbdd45450ebeb0c10d1ed67279
+

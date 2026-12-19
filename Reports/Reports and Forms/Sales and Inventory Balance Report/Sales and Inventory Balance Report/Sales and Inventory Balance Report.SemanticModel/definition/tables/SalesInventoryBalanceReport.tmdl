@@ -1,0 +1,999 @@
+table SalesInventoryBalanceReport
+	lineageTag: 107b189a-4eb7-485a-b75c-479883eb018a
+	sourceLineageTag: [master].[SalesInventoryBalanceReport]
+
+	measure AvgSalesAB =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[AvgSalesAB_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[AvgSalesAB_pur])
+			)
+		formatString: #,0.00
+		lineageTag: ce9af971-e24f-4924-b958-0c9b8b44555a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure ExternalInventBC =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[ExternalInventBC_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[ExternalInventBC_pur])
+			)
+		formatString: #,0
+		lineageTag: 98b43597-b68c-4153-bcec-0e9c21bd7064
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Incoming =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[Incoming_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[Incoming_pur])
+			)
+		formatString: #,0
+		lineageTag: 3ef5d2d6-431b-4732-a33e-a6f45df5d46b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure InternalInventBC =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[InternalInventBC_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[InternalInventBC_pur])
+			)
+		formatString: #,0
+		lineageTag: a7b0689d-6931-41b5-8318-1213befb1bd3
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure OnOrder =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[OnOrder_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[OnOrder_pur])
+			)
+		formatString: #,0
+		lineageTag: 0cee85a1-4ff8-471e-9aa0-44c8f304b644
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure NextArrivalQty =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[NextArrival_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[NextArrival_pur])
+			)
+		formatString: #,0
+		lineageTag: 10812154-dc22-488d-bbca-37bf8779b0af
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ColorFilterWest = IF(OR([MinimumQtyAB]>0 , [MinimumQtyBC]>0) ,"Yellow","No Color")
+		lineageTag: ce0e661e-7cdc-4881-8b36-fa49d1ea6749
+
+		changedProperty = Name
+
+	measure Unit =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", MAX(SalesInventoryBalanceReport[InvUnit]),
+			    "Purchase Unit", MAX(SalesInventoryBalanceReport[PurUnit])
+			)
+		lineageTag: 729c07ab-39f0-4efe-bc61-cc34e2af3153
+
+		changedProperty = Name
+
+	measure AvgSales =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[AvgSales_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[AvgSales_pur])
+			)
+		formatString: #,0.00
+		lineageTag: 372e146b-b580-4fc6-af9d-53be1d2feec4
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure ExternalInventON =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[ExternalInventON_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[ExternalInventON_pur])
+			)
+		formatString: #,0
+		lineageTag: 9c3cbf0c-3867-4fd9-946d-4b0918e309f1
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure InternalInventON =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[InternalInventON_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[InternalInventON_pur])
+			)
+		formatString: #,0
+		lineageTag: 4fe16741-ef4c-486f-8c65-9787848735f0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure InternalInventAB =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[InternalInventAB_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[InternalInventAB_pur])
+			)
+		formatString: #,0
+		lineageTag: 7f79f7a6-c1a8-4cae-9b01-aedcc459b76c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MinimumQtyAB = IF([AvgSalesAB]-[InternalInventAB]>0,[AvgSalesAB]-[InternalInventAB],0)
+		lineageTag: 9eb84ffd-3345-478b-b1cf-406c7b6515a4
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinimumQtyBC = IF([AvgSales]-[InternalInventBC]>0,[AvgSales]-[InternalInventBC],0)
+		lineageTag: 0f14c224-3ac9-4b45-998c-2783209fb757
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure MinimumQtyON = IF([AvgSales]-[InternalInventON]>0,[AvgSales]-[InternalInventON],0)
+		lineageTag: b364b597-f1fb-4e0f-b2bb-693bd6f96068
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LCLInventBC =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[LCLInventBC_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[LCLInventBC_pur])
+			)
+		formatString: #,0
+		lineageTag: ab3a1682-6a4f-4379-9986-a0a532325358
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ColorFilterEast = IF([MinimumQtyON]>0  ,"Yellow","No Color")
+		lineageTag: 2a7d8425-0bce-4e87-a613-78397e2ba08d
+
+		changedProperty = Name
+
+	measure 'AB Alert' = IF([MinimumQtyAB]>0  ,"Alert","")
+		lineageTag: 0a83f723-d101-418b-8f97-f726a10aa7a9
+
+		changedProperty = Name
+
+	measure 'BC Alert' = IF([MinimumQtyBC]>0  ,"Alert","")
+		lineageTag: aef12d91-c350-4062-8732-6e8fa166a3aa
+
+		changedProperty = Name
+
+	measure OnHand =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[Onhand3rd_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[Onhand3rd_pur])
+			)
+		formatString: #,0
+		lineageTag: eada75e9-f33a-44e9-ab63-5f3bf0f70d8a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure OnHand_main =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[Onhandmain_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[Onhandmain_pur])
+			)
+		formatString: #,0
+		lineageTag: 757c97fd-036b-460e-aad0-e0bdbd89effc
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure AvgSalesLCL =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[AvgSalesLCL_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[AvgSalesLCL_pur])
+			)
+		formatString: #,0.00
+		lineageTag: e6fbabfb-be75-4f8a-a1e7-2aa2a4342823
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure AvgSalesABLCL =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[AvgSalesLCLAB_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[AvgSalesLCLAB_pur])
+			)
+		formatString: #,0.00
+		lineageTag: b88b5904-2c06-4386-b73e-6fe6cc9dd9f7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure MinimumQtyBCLCL = IF([ForecastLCL]-[LCLInventBC]>0,[ForecastLCL]-[LCLInventBC],0)
+		lineageTag: ac0bfacb-82b5-4e38-8b27-7be447d9e544
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'BC Alert LCL' = IF([MinimumQtyBCLCL]>0  ,"Alert","")
+		lineageTag: 3e6990b1-8bde-4940-a4ff-5b1b3d1c2881
+
+		changedProperty = Name
+
+	measure LCLInventON =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[LCLInventON_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[LCLInventON_pur])
+			)
+		formatString: #,0
+		lineageTag: 8ceb501f-2c69-483b-ba7c-8dd27b267567
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure MinimumQtyONLCL = IF([ForecastLCL]-[LCLInventON]>0,[ForecastLCL]-[LCLInventON],0)
+		lineageTag: 4dc247b0-7710-43b9-954a-6bb3ba919788
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ON Alert LCL' = IF([MinimumQtyONLCL]>0  ,"Alert","")
+		lineageTag: 9c259dc4-f576-437b-affe-257339a9168a
+
+		changedProperty = Name
+
+	measure ForecastLCL =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(SalesInventoryBalanceReport[ForecastLCL_inv]),
+			    "Purchase Unit", SUM(SalesInventoryBalanceReport[ForecastLCL_pur])
+			)
+		formatString: #,0.00
+		lineageTag: 431b3576-c8ab-490e-ad83-f5338f96a93d
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Measure
+		lineageTag: d8685c89-ee95-47e8-bc08-325459d7e687
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column ItemSearchName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a03bf614-f8d5-4314-a9ed-9dd68664a435
+		sourceLineageTag: ItemSearchName
+		summarizeBy: none
+		sourceColumn: ItemSearchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2357eaee-a21b-42b3-855f-52b85a3cac74
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 489fe617-6801-481b-ae8b-ed277fd887c0
+		sourceLineageTag: ItemId
+		summarizeBy: none
+		sourceColumn: ItemId
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnOrder_inv
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6c79b332-e7cf-4f3b-8da9-1f2d48804c4f
+		sourceLineageTag: OnOrder_inv
+		summarizeBy: sum
+		sourceColumn: OnOrder_inv
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incoming_inv
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ecf4e140-20c3-41e4-8e0f-8ba476d9e5f7
+		sourceLineageTag: Incoming_inv
+		summarizeBy: sum
+		sourceColumn: Incoming_inv
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4093b4e8-644d-4dc3-9ea6-14fc0a220fe9
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnOrder_pur
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 33fc1d41-9f72-4bce-a2be-7fb2a1c9bc3d
+		sourceLineageTag: OnOrder_pur
+		summarizeBy: sum
+		sourceColumn: OnOrder_pur
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Incoming_pur
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ca6c22fb-bde8-4f51-8532-63be22a456c9
+		sourceLineageTag: Incoming_pur
+		summarizeBy: sum
+		sourceColumn: Incoming_pur
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurUnit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7605a0e7-a35c-4299-b9bf-ea895ae1b756
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgSales_inv
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 95f626de-6096-4fcc-89fa-d76b69855de6
+		sourceLineageTag: AvgSales_inv
+		summarizeBy: sum
+		sourceColumn: AvgSales_inv
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgSales_pur
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 98734799-f2d5-4433-81a5-bb22a82dd399
+		sourceLineageTag: AvgSales_pur
+		summarizeBy: sum
+		sourceColumn: AvgSales_pur
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomingTrans
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 20a6b269-62fa-4832-972d-44f96675ada6
+		sourceLineageTag: IncomingTrans
+		summarizeBy: none
+		sourceColumn: IncomingTrans
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryPlanner
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 23f5321e-8b81-43a8-b865-5763993a4447
+		sourceLineageTag: InventoryPlanner
+		summarizeBy: none
+		sourceColumn: InventoryPlanner
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextArrival
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1794cae2-9f7b-4d21-8898-0beb5b852a70
+		sourceLineageTag: NextArrival
+		summarizeBy: none
+		sourceColumn: NextArrival
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextArrival_inv
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c61bbc30-9bcc-475b-a19e-faa7f3759cfb
+		sourceLineageTag: NextArrival_inv
+		summarizeBy: sum
+		sourceColumn: NextArrival_inv
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextArrival_pur
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 0e800c08-1a63-44c2-920e-b36fa879a3fc
+		sourceLineageTag: NextArrival_pur
+		summarizeBy: sum
+		sourceColumn: NextArrival_pur
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 6dca5cd2-52db-4f29-aa69-ce47f74b12de
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternalInventBC_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 891659eb-932a-4418-aacb-b18e34f1ffc8
+		sourceLineageTag: InternalInventBC_inv
+		summarizeBy: sum
+		sourceColumn: InternalInventBC_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InternalInventAB_inv
+		dataType: double
+		formatString: 0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 1fba1131-fbba-4ffb-9168-186ff3f12109
+		sourceLineageTag: InternalInventAB_inv
+		summarizeBy: sum
+		sourceColumn: InternalInventAB_inv
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternalInventON_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e9fda883-6bc1-4d14-b471-8dbb1d27b057
+		sourceLineageTag: InternalInventON_inv
+		summarizeBy: sum
+		sourceColumn: InternalInventON_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExternalInventBC_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 3b11f3f0-e1e9-4840-b0e4-d586cb12c96a
+		sourceLineageTag: ExternalInventBC_inv
+		summarizeBy: sum
+		sourceColumn: ExternalInventBC_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExternalInventON_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 262f5848-549e-461c-abdc-9df478b55b8d
+		sourceLineageTag: ExternalInventON_inv
+		summarizeBy: sum
+		sourceColumn: ExternalInventON_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InternalInventBC_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b8450a07-1046-4e2e-ac8e-db5832b2d270
+		sourceLineageTag: InternalInventBC_pur
+		summarizeBy: sum
+		sourceColumn: InternalInventBC_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InternalInventAB_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: cd05fe36-2126-4050-83ce-b94077def907
+		sourceLineageTag: InternalInventAB_pur
+		summarizeBy: sum
+		sourceColumn: InternalInventAB_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InternalInventON_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 26c30d5d-3415-45ac-8d8b-6e70a8346742
+		sourceLineageTag: InternalInventON_pur
+		summarizeBy: sum
+		sourceColumn: InternalInventON_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExternalInventBC_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 0839aa81-1d4f-4cd8-9871-58360858e941
+		sourceLineageTag: ExternalInventBC_pur
+		summarizeBy: sum
+		sourceColumn: ExternalInventBC_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExternalInventON_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 15d0452d-89e7-4285-a7f1-ee8211d9d713
+		sourceLineageTag: ExternalInventON_pur
+		summarizeBy: sum
+		sourceColumn: ExternalInventON_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgSalesAB_inv
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: faca7a0e-0869-47b2-a1af-4af1079fa73f
+		sourceLineageTag: AvgSalesAB_inv
+		summarizeBy: sum
+		sourceColumn: AvgSalesAB_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgSalesAB_pur
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: 756522c4-fb0e-498f-a263-45c03e5af70b
+		sourceLineageTag: AvgSalesAB_pur
+		summarizeBy: sum
+		sourceColumn: AvgSalesAB_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PalletTi
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8b2d02d7-a1f8-4f7b-8af8-453274d406b0
+		sourceLineageTag: PalletTi
+		summarizeBy: none
+		sourceColumn: PalletTi
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column PalletHi
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ba9c505a-999b-42ca-9170-88fb53a4f8f5
+		sourceLineageTag: PalletHi
+		summarizeBy: none
+		sourceColumn: PalletHi
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column LCLInventBC_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9366df17-4066-4472-94a3-621bf2a8ae31
+		sourceLineageTag: LCLInventBC_inv
+		summarizeBy: sum
+		sourceColumn: LCLInventBC_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LCLInventBC_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 7834bf81-15a6-4972-b155-df7c217f59d6
+		sourceLineageTag: LCLInventBC_pur
+		summarizeBy: sum
+		sourceColumn: LCLInventBC_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6219cdfd-c151-4665-9b61-edb3f56c5b9f
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location_3rd
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bee60e07-571c-4815-a260-3fb6d0b291cf
+		sourceLineageTag: Location_3rd
+		summarizeBy: none
+		sourceColumn: Location_3rd
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchId_3rd
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: efc05613-731f-460e-9769-a33bdf0bc1d2
+		sourceLineageTag: BatchId_3rd
+		summarizeBy: none
+		sourceColumn: BatchId_3rd
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiry_3rd
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: fe8aea5f-5c84-420d-a936-876681a241ed
+		sourceLineageTag: Expiry_3rd
+		summarizeBy: none
+		sourceColumn: Expiry_3rd
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Onhand3rd_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8a38ab87-04bd-42ba-a7c8-356d9be6eb17
+		sourceLineageTag: Onhand3rd_inv
+		summarizeBy: sum
+		sourceColumn: Onhand3rd_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Onhand3rd_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: db187389-4bb5-403c-b5e4-d9572620eb7c
+		sourceLineageTag: Onhand3rd_pur
+		summarizeBy: sum
+		sourceColumn: Onhand3rd_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status_bc
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 712e6636-eea6-4444-a4dc-d154d9198424
+		sourceLineageTag: Status_bc
+		summarizeBy: none
+		sourceColumn: Status_bc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_on
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: e3e255c3-d2b8-442e-b22e-759f85225546
+		sourceLineageTag: Status_on
+		summarizeBy: none
+		sourceColumn: Status_on
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_ab
+		dataType: string
+		sourceProviderType: varchar(6)
+		lineageTag: 3e1a1d82-7b6e-4b38-9c1a-72472b86917c
+		sourceLineageTag: Status_ab
+		summarizeBy: none
+		sourceColumn: Status_ab
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgSalesLCLAB_inv
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: 1c4f0ac3-eb99-4442-a00e-0df53a5998dc
+		sourceLineageTag: AvgSalesLCLAB_inv
+		summarizeBy: sum
+		sourceColumn: AvgSalesLCLAB_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgSalesLCLAB_pur
+		dataType: double
+		sourceProviderType: numeric(38, 6)
+		lineageTag: af0ba4ae-377f-4014-bc23-fe63e256058b
+		sourceLineageTag: AvgSalesLCLAB_pur
+		summarizeBy: sum
+		sourceColumn: AvgSalesLCLAB_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgSalesLCL_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: df7eef19-58e3-4384-bf3e-5f334c8832c6
+		sourceLineageTag: AvgSalesLCL_inv
+		summarizeBy: sum
+		sourceColumn: AvgSalesLCL_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgSalesLCL_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c56065a8-ee27-465d-862c-aff3378892eb
+		sourceLineageTag: AvgSalesLCL_pur
+		summarizeBy: sum
+		sourceColumn: AvgSalesLCL_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Location_main
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 67c4c4fb-f5a0-4b04-98c9-d70b9d1e960a
+		sourceLineageTag: Location_main
+		summarizeBy: none
+		sourceColumn: Location_main
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchId_main
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c63d7b24-4252-4824-aa58-9d5173d84049
+		sourceLineageTag: BatchId_main
+		summarizeBy: none
+		sourceColumn: BatchId_main
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiry_main
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: a0254610-d43c-41c0-b68f-2d2a3fb4d2d9
+		sourceLineageTag: Expiry_main
+		summarizeBy: none
+		sourceColumn: Expiry_main
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Onhandmain_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: fc14a994-b768-4270-9f00-8dd59c1c882a
+		sourceLineageTag: Onhandmain_inv
+		summarizeBy: sum
+		sourceColumn: Onhandmain_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Onhandmain_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: ce778127-c482-4f33-a462-36fd10212e7f
+		sourceLineageTag: Onhandmain_pur
+		summarizeBy: sum
+		sourceColumn: Onhandmain_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LCLInventON_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: da4e0c85-4eb3-4f4c-8372-457a1c4dd01a
+		sourceLineageTag: LCLInventON_inv
+		summarizeBy: sum
+		sourceColumn: LCLInventON_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LCLInventON_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: fcce055d-0a53-4815-9df0-83bce2451195
+		sourceLineageTag: LCLInventON_pur
+		summarizeBy: sum
+		sourceColumn: LCLInventON_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastLCL_inv
+		dataType: double
+		sourceProviderType: float
+		lineageTag: c52f7236-fc29-4a81-9faa-ca7d1f76d475
+		sourceLineageTag: ForecastLCL_inv
+		summarizeBy: sum
+		sourceColumn: ForecastLCL_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastLCL_pur
+		dataType: double
+		sourceProviderType: float
+		lineageTag: a4594598-41aa-4031-8ea2-d53d74e830f8
+		sourceLineageTag: ForecastLCL_pur
+		summarizeBy: sum
+		sourceColumn: ForecastLCL_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition SalesInventoryBalanceReport = entity
+		mode: directLake
+		source
+			entityName: SalesInventoryBalanceReport
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,48 @@
+table 'Sales Rep View As (periodic)'
+	lineageTag: aa580555-4478-43df-875a-edfb65a66115
+
+	column 'Sales Rep View As (periodic)'
+		lineageTag: e8059eec-8904-46f0-b47e-b6c09f44cf53
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Sales Rep View As (periodic) Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Sales Rep View As (periodic) Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep View As (periodic) Fields'
+		isHidden
+		lineageTag: 266fa89b-2936-42b0-817b-cc7391284c44
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Sales Rep View As (periodic) Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep View As (periodic) Order'
+		isHidden
+		formatString: 0
+		lineageTag: d00ca52c-cf96-4a48-a8fc-b478ff89c87a
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales Rep View As (periodic)' = calculated
+		mode: import
+		source =
+				{
+				    ("SalesRep by Invoice", NAMEOF('CustomerAgingReportPeriodic'[SalesRep_invoice]), 0),
+				    ("SalesRep by Order", NAMEOF('CustomerAgingReportPeriodic'[SalesRep_order]), 1)
+				}
+
+	annotation PBI_Id = c6fc6de190f344b79f5a614c2c2fa8c2
+

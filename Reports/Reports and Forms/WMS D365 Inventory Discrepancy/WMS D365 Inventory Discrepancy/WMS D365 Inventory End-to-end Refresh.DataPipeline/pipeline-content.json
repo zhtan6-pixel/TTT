@@ -1,0 +1,180 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "InvokePipeline",
+                "typeProperties": {
+                    "parameters": {},
+                    "waitOnCompletion": true,
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "pipelineId": "4c80eb4d-21fd-45fa-b44b-0c5bb628d75b",
+                    "operationType": "InvokeFabricPipeline"
+                },
+                "externalReferences": {
+                    "connection": "863dd806-5854-43dc-a5ec-23dfc6458538"
+                },
+                "policy": {
+                    "timeout": "0.0:16:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "WMS Sync Prod",
+                "dependsOn": [
+                    {
+                        "activity": "Products",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "1498c1d7-8b3e-49a5-bf5f-6297f740db10",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Inventory on hand",
+                "dependsOn": []
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "df4446b2-fa5b-433d-88d1-28477b0f670c",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Inventory Batches",
+                "dependsOn": [
+                    {
+                        "activity": "Inventory on hand",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "99eb1d88-f920-46b4-8394-f40451d64db9",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Products",
+                "dependsOn": [
+                    {
+                        "activity": "Inventory Batches",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "1faf81bf-bbd0-b645-468d-f5354794ff28",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "WMS D365 Inventory Discrepancy",
+                "dependsOn": [
+                    {
+                        "activity": "WMS Sync Prod",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "PBISemanticModelRefresh",
+                "typeProperties": {
+                    "method": "POST",
+                    "groupId": "40954703-5d4a-4ba0-a4b5-284c8857d90f",
+                    "datasetId": "6e5ba793-c68e-4d4b-aebd-56e80aa894e0",
+                    "commitMode": "Transactional",
+                    "waitOnCompletion": true,
+                    "operationType": "SemanticModelRefresh"
+                },
+                "externalReferences": {
+                    "connection": "d47a38a8-8f35-4aea-9a76-9fb311ee2722"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "WMS D365 Inventory Discrepancy Semantic",
+                "dependsOn": [
+                    {
+                        "activity": "WMS D365 Inventory Discrepancy",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "Office365Email",
+                "typeProperties": {
+                    "body": "<p>@{pipeline().PipelineName}</p>\n<p>Pipeline ID : @{pipeline().Pipeline}</p>",
+                    "to": "jessica.hu@thlfoods.com;derek.chan@thlfoods.com",
+                    "subject": "WMS D365 Inventory WMS Sync Timeout"
+                },
+                "externalReferences": {
+                    "connection": "d4bac3f9-d7c5-4d0b-b12e-8d2b8a09c146"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "WMS_Sync_Timeout",
+                "dependsOn": [
+                    {
+                        "activity": "WMS Sync Prod",
+                        "dependencyConditions": [
+                            "Skipped"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

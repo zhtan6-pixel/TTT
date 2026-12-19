@@ -1,0 +1,1319 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+    "displayName": "CYvsBud",
+    "name": "c8b86073c566cd6bdd6c",
+    "options": {
+        "targetVisualNames": []
+    },
+    "explorationState": {
+        "version": "1.11",
+        "activeSection": "79602a6504f19b2680a2",
+        "filters": {
+            "byExpr": [
+                {
+                    "name": "ddbde3d8c42e1f88dc52",
+                    "type": "Categorical",
+                    "filter": {
+                        "Version": 2,
+                        "From": [
+                            {
+                                "Name": "c",
+                                "Entity": "Calendar",
+                                "Type": 0
+                            }
+                        ],
+                        "Where": [
+                            {
+                                "Condition": {
+                                    "Not": {
+                                        "Expression": {
+                                            "In": {
+                                                "Expressions": [
+                                                    {
+                                                        "Column": {
+                                                            "Expression": {
+                                                                "SourceRef": {
+                                                                    "Source": "c"
+                                                                }
+                                                            },
+                                                            "Property": "Key"
+                                                        }
+                                                    }
+                                                ],
+                                                "Values": [
+                                                    [
+                                                        {
+                                                            "Literal": {
+                                                                "Value": "null"
+                                                            }
+                                                        }
+                                                    ]
+                                                ]
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    "expression": {
+                        "Column": {
+                            "Expression": {
+                                "SourceRef": {
+                                    "Entity": "Calendar"
+                                }
+                            },
+                            "Property": "Key"
+                        }
+                    },
+                    "howCreated": 1
+                }
+            ]
+        },
+        "sections": {
+            "79602a6504f19b2680a2": {
+                "visualContainers": {
+                    "9fd9050d9c75bbb0bbb5": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "8f7260993180893cac31",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "032a978a5590e3ad8ac0",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Week"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "98266e10831e0113b7e3",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_LY"
+                                                }
+                                            },
+                                            "Property": "LY Net Sales"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "a1162347e9403070b717",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "clusteredColumnChart",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 1,
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    }
+                                },
+                                {
+                                    "Direction": 1,
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Week"
+                                        }
+                                    }
+                                }
+                            ],
+                            "activeProjections": {
+                                "Category": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    }
+                                ]
+                            },
+                            "projections": {
+                                "Y": [
+                                    {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_LY"
+                                                }
+                                            },
+                                            "Property": "LY Net Sales"
+                                        }
+                                    },
+                                    {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    }
+                                ],
+                                "Category": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    },
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Week"
+                                        }
+                                    }
+                                ]
+                            },
+                            "parameters": {
+                                "Y": [
+                                    {
+                                        "expr": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "prm_LYMetrics"
+                                                    }
+                                                },
+                                                "Property": "prm_LYMetrics"
+                                            }
+                                        },
+                                        "index": 0,
+                                        "length": 1
+                                    },
+                                    {
+                                        "expr": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "prm_CYMetrics"
+                                                    }
+                                                },
+                                                "Property": "prm_CYMetrics"
+                                            }
+                                        },
+                                        "index": 1,
+                                        "length": 1
+                                    }
+                                ]
+                            },
+                            "display": {
+                                "mode": "hidden"
+                            }
+                        }
+                    },
+                    "3e95b1291479cb9ddfea": {
+                        "singleVisual": {
+                            "visualType": "textbox",
+                            "objects": {}
+                        }
+                    },
+                    "fbb91d8ed78b337bec68": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "731169ab32b000052038",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Metrics_Tbl"
+                                                }
+                                            },
+                                            "Property": "Metrics"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "general": [
+                                        {
+                                            "properties": {
+                                                "filter": {
+                                                    "filter": {
+                                                        "Version": 2,
+                                                        "From": [
+                                                            {
+                                                                "Name": "m",
+                                                                "Entity": "Metrics_Tbl",
+                                                                "Type": 0
+                                                            }
+                                                        ],
+                                                        "Where": [
+                                                            {
+                                                                "Condition": {
+                                                                    "In": {
+                                                                        "Expressions": [
+                                                                            {
+                                                                                "Column": {
+                                                                                    "Expression": {
+                                                                                        "SourceRef": {
+                                                                                            "Source": "m"
+                                                                                        }
+                                                                                    },
+                                                                                    "Property": "Metrics"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "Values": [
+                                                                            [
+                                                                                {
+                                                                                    "Literal": {
+                                                                                        "Value": "'Net Sales'"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "selection": [
+                                        {
+                                            "properties": {
+                                                "strictSingleSelect": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "true"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Metrics_Tbl"
+                                                }
+                                            },
+                                            "Property": "Metrics"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "2119c78b3f6c888f75bb": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "aae7cf55e60459d28b30",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Department"
+                                                }
+                                            },
+                                            "Property": "Department"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "selection": [
+                                        {
+                                            "properties": {
+                                                "strictSingleSelect": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "false"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Department"
+                                                }
+                                            },
+                                            "Property": "Department"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "6d2143464510d7c83c23": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "5d8989241cd76c0cbaed",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Division"
+                                                }
+                                            },
+                                            "Property": "Division"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "selection": [
+                                        {
+                                            "properties": {
+                                                "strictSingleSelect": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "false"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Division"
+                                                }
+                                            },
+                                            "Property": "Division"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "6060578992f63ee51881": {
+                        "singleVisual": {
+                            "visualType": "shape",
+                            "objects": {}
+                        }
+                    },
+                    "d421dac60aae11c733b5": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "2de77c7f7d85ca30cc01",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "SalesByDeptCat"
+                                                }
+                                            },
+                                            "Property": "Category"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "selection": [
+                                        {
+                                            "properties": {
+                                                "strictSingleSelect": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "false"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "SalesByDeptCat"
+                                                }
+                                            },
+                                            "Property": "Category"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "2b426808759131ad600b": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "467f9d04774b9602aa0b",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Division"
+                                                }
+                                            },
+                                            "Property": "Division"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "221d4abb705395a0add5",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "donutChart",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 2,
+                                    "Expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    }
+                                }
+                            ],
+                            "activeProjections": {
+                                "Category": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Division"
+                                                }
+                                            },
+                                            "Property": "Division"
+                                        }
+                                    }
+                                ]
+                            },
+                            "projections": {
+                                "Category": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Division"
+                                                }
+                                            },
+                                            "Property": "Division"
+                                        }
+                                    }
+                                ],
+                                "Y": [
+                                    {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    }
+                                ]
+                            },
+                            "parameters": {
+                                "Category": [
+                                    {
+                                        "expr": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "prm_Dims"
+                                                    }
+                                                },
+                                                "Property": "prm_Dims"
+                                            }
+                                        },
+                                        "index": 0,
+                                        "length": 1
+                                    }
+                                ],
+                                "Y": [
+                                    {
+                                        "expr": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "prm_CYMetrics"
+                                                    }
+                                                },
+                                                "Property": "prm_CYMetrics"
+                                            }
+                                        },
+                                        "index": 0,
+                                        "length": 1
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "5328e6997c99eaa2f565": {
+                        "singleVisual": {
+                            "visualType": "shape",
+                            "objects": {}
+                        }
+                    },
+                    "a81e631be84e0f3558db": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "a0357e4563580d30d77b",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Dims_Tbl"
+                                                }
+                                            },
+                                            "Property": "Value"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "slicer",
+                            "objects": {
+                                "merge": {
+                                    "general": [
+                                        {
+                                            "properties": {
+                                                "filter": {
+                                                    "filter": {
+                                                        "Version": 2,
+                                                        "From": [
+                                                            {
+                                                                "Name": "d",
+                                                                "Entity": "Dims_Tbl",
+                                                                "Type": 0
+                                                            }
+                                                        ],
+                                                        "Where": [
+                                                            {
+                                                                "Condition": {
+                                                                    "In": {
+                                                                        "Expressions": [
+                                                                            {
+                                                                                "Column": {
+                                                                                    "Expression": {
+                                                                                        "SourceRef": {
+                                                                                            "Source": "d"
+                                                                                        }
+                                                                                    },
+                                                                                    "Property": "Value"
+                                                                                }
+                                                                            }
+                                                                        ],
+                                                                        "Values": [
+                                                                            [
+                                                                                {
+                                                                                    "Literal": {
+                                                                                        "Value": "'1/ Division'"
+                                                                                    }
+                                                                                }
+                                                                            ]
+                                                                        ]
+                                                                    }
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "data": [
+                                        {
+                                            "properties": {
+                                                "mode": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "'Dropdown'"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ],
+                                    "selection": [
+                                        {
+                                            "properties": {
+                                                "strictSingleSelect": {
+                                                    "expr": {
+                                                        "Literal": {
+                                                            "Value": "true"
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "activeProjections": {
+                                "Values": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Dims_Tbl"
+                                                }
+                                            },
+                                            "Property": "Value"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "f61aa253c381988e648d": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "76f752ce19b0c527e0c3",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "cardVisual",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 2,
+                                    "Expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "b91507b08ad59b529826": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "9b388b1de181bc8eed40",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Profit"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "cardVisual",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 2,
+                                    "Expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Profit"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "f66a78aa898f1b1c6f55": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "35672db9c59b02a19a50",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Margin%"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "cardVisual",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 2,
+                                    "Expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Margin%"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "16b1d2f26267c11365ca": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "4e0b13e7604663c56352",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Quantity Sold"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "cardVisual",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 2,
+                                    "Expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Quantity Sold"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "7e84225ec0f9c360a152": {
+                        "filters": {
+                            "byExpr": [
+                                {
+                                    "name": "4d016bc2b30affc97f5f",
+                                    "type": "Advanced",
+                                    "filter": {
+                                        "Version": 2,
+                                        "From": [
+                                            {
+                                                "Name": "m",
+                                                "Entity": "Metrics_Tbl",
+                                                "Type": 0
+                                            }
+                                        ],
+                                        "Where": [
+                                            {
+                                                "Condition": {
+                                                    "And": {
+                                                        "Left": {
+                                                            "Not": {
+                                                                "Expression": {
+                                                                    "Comparison": {
+                                                                        "ComparisonKind": 0,
+                                                                        "Left": {
+                                                                            "Column": {
+                                                                                "Expression": {
+                                                                                    "SourceRef": {
+                                                                                        "Source": "m"
+                                                                                    }
+                                                                                },
+                                                                                "Property": "Metrics"
+                                                                            }
+                                                                        },
+                                                                        "Right": {
+                                                                            "Literal": {
+                                                                                "Value": "'Rebates'"
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Not": {
+                                                                "Expression": {
+                                                                    "Comparison": {
+                                                                        "ComparisonKind": 0,
+                                                                        "Left": {
+                                                                            "Column": {
+                                                                                "Expression": {
+                                                                                    "SourceRef": {
+                                                                                        "Source": "m"
+                                                                                    }
+                                                                                },
+                                                                                "Property": "Metrics"
+                                                                            }
+                                                                        },
+                                                                        "Right": {
+                                                                            "Literal": {
+                                                                                "Value": "'Quantity Sold'"
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Metrics_Tbl"
+                                                }
+                                            },
+                                            "Property": "Metrics"
+                                        }
+                                    },
+                                    "howCreated": 1
+                                },
+                                {
+                                    "name": "f4913684154d2c3048a2",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "80df55d0abc34500d10d",
+                                    "type": "Categorical",
+                                    "expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Week"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "dd3a0f00c50121d98145",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "FinBud Net Sales"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                },
+                                {
+                                    "name": "bde7a57554c2449a0255",
+                                    "type": "Advanced",
+                                    "expression": {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    },
+                                    "howCreated": 0
+                                }
+                            ]
+                        },
+                        "singleVisual": {
+                            "visualType": "areaChart",
+                            "objects": {},
+                            "orderBy": [
+                                {
+                                    "Direction": 1,
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    }
+                                },
+                                {
+                                    "Direction": 1,
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Week"
+                                        }
+                                    }
+                                }
+                            ],
+                            "activeProjections": {
+                                "Category": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    }
+                                ]
+                            },
+                            "projections": {
+                                "Y": [
+                                    {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "FinBud Net Sales"
+                                        }
+                                    },
+                                    {
+                                        "Measure": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Measures_CY"
+                                                }
+                                            },
+                                            "Property": "CY Net Sales"
+                                        }
+                                    }
+                                ],
+                                "Category": [
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Period"
+                                        }
+                                    },
+                                    {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "Calendar"
+                                                }
+                                            },
+                                            "Property": "Week"
+                                        }
+                                    }
+                                ]
+                            },
+                            "parameters": {
+                                "Y": [
+                                    {
+                                        "expr": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "prm_Budget"
+                                                    }
+                                                },
+                                                "Property": "prm_Budget"
+                                            }
+                                        },
+                                        "index": 0,
+                                        "length": 1
+                                    },
+                                    {
+                                        "expr": {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Entity": "prm_CYMetrics"
+                                                    }
+                                                },
+                                                "Property": "prm_CYMetrics"
+                                            }
+                                        },
+                                        "index": 1,
+                                        "length": 1
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "f8281f588ed2471edf9e": {
+                        "singleVisual": {
+                            "visualType": "actionButton",
+                            "objects": {}
+                        }
+                    },
+                    "fe5951d118629e857f53": {
+                        "singleVisual": {
+                            "visualType": "actionButton",
+                            "objects": {}
+                        }
+                    }
+                },
+                "visualContainerGroups": {
+                    "38ae0cf7ba193008208a": {
+                        "isHidden": false
+                    }
+                }
+            }
+        },
+        "objects": {
+            "merge": {
+                "outspacePane": [
+                    {
+                        "properties": {
+                            "expanded": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "false"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

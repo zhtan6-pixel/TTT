@@ -1,0 +1,289 @@
+table kpiSalesIncentiveBySalesRep
+	lineageTag: 0ac6c85c-c774-460d-a3f4-9bd480eb2475
+	sourceLineageTag: [datamart].[kpiSalesIncentiveBySalesRep]
+
+	measure 'Sales Profit by Rep' = ```
+			
+			
+			CALCULATE(
+			
+			    SUM(
+			
+			        'kpiSalesIncentiveBySalesRep'[SalesProfitBeforeMMBC]
+			
+			    ),
+			
+			    'kpiSalesIncentiveBySalesRep'[ProfitDataStatus] = "Valid"
+			
+			)
+			 
+			```
+		lineageTag: 8dc6cf94-2a86-44be-94a2-814826a3e211
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Incentive Revenue by Rep' =
+			
+			CALCULATE(
+			   SUM(
+			       'kpiSalesIncentiveBySalesRep'[AllocatedSalesAmount]
+			   ),
+			   'kpiSalesIncentiveBySalesRep'[ProfitDataStatus] = "Valid"
+			)
+		lineageTag: 2ca3b4bb-e2bf-4d85-9a57-2cc04cf9b2d5
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Profit Margin by Rep %' =
+			
+			DIVIDE(
+			   [Sales Profit by Rep],
+			   [Sales Incentive Revenue by Rep]
+			)
+		lineageTag: 76b483aa-9fd5-4ef8-b377-84237343b248
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Budget Achieved %' = DIVIDE([Sales Revenue], kpiFactSalesBudget[Sales Budget])
+		lineageTag: a16ee005-4a9e-4896-af64-46638837d87e
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvoiceNumber
+		dataType: string
+		lineageTag: c81eb9f7-27c6-402e-9538-101f17a3c1fe
+		sourceLineageTag: InvoiceNumber
+		summarizeBy: none
+		sourceColumn: InvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 50d1d291-aa09-4cd3-9be8-db4953772a14
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 595ebc9b-a1c8-4bb5-acd1-fac6f80ecf34
+		sourceLineageTag: FiscalPeriodKey
+		summarizeBy: count
+		sourceColumn: FiscalPeriodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrder
+		dataType: string
+		lineageTag: 0f5b6c4b-ec2a-40d0-a1fe-912753f7018b
+		sourceLineageTag: SalesOrder
+		summarizeBy: none
+		sourceColumn: SalesOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: string
+		lineageTag: 750f39dc-69e0-4ab5-b55c-86cde97682f1
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		lineageTag: eca6bc3d-686e-4df5-ba89-a5497932124e
+		sourceLineageTag: BatchID
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: f35726fb-d2a5-4e05-a1f0-b97994c19505
+		sourceLineageTag: SiteID
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnit
+		dataType: string
+		lineageTag: eec2c34c-33ee-4f8c-b1da-ecbf65e75ab1
+		sourceLineageTag: InventoryUnit
+		summarizeBy: none
+		sourceColumn: InventoryUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseUnit
+		dataType: string
+		lineageTag: e7ec6747-e2b5-4e69-82f3-f631c6c16a9a
+		sourceLineageTag: PurchaseUnit
+		summarizeBy: none
+		sourceColumn: PurchaseUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchToInvFactor
+		dataType: double
+		lineageTag: 6e929a7c-0a86-4cb1-8cf2-9d919f22565f
+		sourceLineageTag: PurchToInvFactor
+		summarizeBy: sum
+		sourceColumn: PurchToInvFactor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedQtyInv
+		dataType: double
+		lineageTag: 6f6398c6-0010-432f-a4b1-76e48b25cc06
+		sourceLineageTag: AllocatedQtyInv
+		summarizeBy: sum
+		sourceColumn: AllocatedQtyInv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedQtyPur
+		dataType: double
+		lineageTag: 6d8f8be7-cc86-4f3a-8c22-25ea3cca0585
+		sourceLineageTag: AllocatedQtyPur
+		summarizeBy: sum
+		sourceColumn: AllocatedQtyPur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllocatedSalesAmount
+		dataType: double
+		lineageTag: d744ac41-ab91-4383-ba14-3d452cc58e6d
+		sourceLineageTag: AllocatedSalesAmount
+		summarizeBy: sum
+		sourceColumn: AllocatedSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BottomPrice
+		dataType: double
+		lineageTag: c5fed68b-fcee-45f8-9567-911624449a4d
+		sourceLineageTag: BottomPrice
+		summarizeBy: sum
+		sourceColumn: BottomPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BottomPriceCost
+		dataType: double
+		lineageTag: 98c6aa27-c12c-426b-bb6f-d2b2d275c9c2
+		sourceLineageTag: BottomPriceCost
+		summarizeBy: sum
+		sourceColumn: BottomPriceCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesProfitBeforeMMBC
+		dataType: double
+		lineageTag: 1e0f1c00-027e-4f3e-9da0-a08ded873661
+		sourceLineageTag: SalesProfitBeforeMMBC
+		summarizeBy: sum
+		sourceColumn: SalesProfitBeforeMMBC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProfitDataStatus
+		dataType: string
+		lineageTag: d5dacbd9-0c40-45c9-85df-bdb9fdf91d74
+		sourceLineageTag: ProfitDataStatus
+		summarizeBy: none
+		sourceColumn: ProfitDataStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonID
+		dataType: string
+		lineageTag: 7a6b85b7-5ae7-4389-a57a-e45762241333
+		sourceLineageTag: SalespersonID
+		summarizeBy: none
+		sourceColumn: SalespersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonMatchStatus
+		dataType: string
+		lineageTag: 76d59ec4-9062-4d0e-b643-b3c8375ddb48
+		sourceLineageTag: SalespersonMatchStatus
+		summarizeBy: none
+		sourceColumn: SalespersonMatchStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 4c819518-7816-4d1c-b77c-e20957fc7df4
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerAccount
+		dataType: string
+		lineageTag: 626c4bf3-4022-4393-a3b5-f0ea821e2cbb
+		sourceLineageTag: CustomerAccount
+		summarizeBy: none
+		sourceColumn: CustomerAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceCustomerName
+		dataType: string
+		lineageTag: 3815b434-fde9-429f-94b8-89a28693ba3d
+		sourceLineageTag: InvoiceCustomerName
+		summarizeBy: none
+		sourceColumn: InvoiceCustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerMatchStatus
+		dataType: string
+		lineageTag: fd500da8-4233-48e7-a9b2-702bd3b4824b
+		sourceLineageTag: CustomerMatchStatus
+		summarizeBy: none
+		sourceColumn: CustomerMatchStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiSalesIncentiveBySalesRep = entity
+		mode: directLake
+		source
+			entityName: kpiSalesIncentiveBySalesRep
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

@@ -1,0 +1,43 @@
+table SalesManagers
+	lineageTag: 903df405-1375-4477-9635-a5cb55d0f858
+	sourceLineageTag: [datamart].[SalesManagers]
+
+	column 'Sales Manager'
+		dataType: string
+		sourceProviderType: varchar(13)
+		lineageTag: 95fd0526-bc00-4166-b588-8670369ff5f6
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: 72237145-4191-4304-9b22-604289288f27
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Division
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: 05faef64-789f-4f14-b3b5-d8d1741daacf
+		sourceLineageTag: Division
+		summarizeBy: none
+		sourceColumn: Division
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SalesManagers = entity
+		mode: directLake
+		source
+			entityName: SalesManagers
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

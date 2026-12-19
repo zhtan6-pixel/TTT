@@ -1,0 +1,15 @@
+role 'Joey Zhao'
+	modelPermission: read
+
+	tablePermission CustomerAgingReport = [SalesRep] == "Joey Zhao" || [SalesRep] == "Wyman Zhu" || [SalesRep] == "Paris Chan"
+
+	tablePermission CustomerInformationCustomers = [SalesRep] == "Joey Zhao" || [SalesRep] == "Wyman Zhu" || [SalesRep] == "Paris Chan"
+
+	tablePermission CustomerInformationInvoices = [Salesperson] == "Joey Zhao" || [Salesperson] == "Paris Chan" || [Salesperson] == "Wyman Zhu"
+
+	tablePermission CustomerInformationSO = [SalesRep] == "Wyman Zhu" || [SalesRep] == "Joey Zhao" || [SalesRep] == "Paris Chan"
+
+	tablePermission CustomerPurchasedItemReport = [SalesRep] == "Wyman Zhu" || [SalesRep] == "Joey Zhao" || [SalesRep] == "Paris Chan"
+
+	annotation PBI_Id = 253ddc4918fb4bf8b310551c8e389aa3
+

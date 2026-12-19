@@ -1,0 +1,167 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "99eb1d88-f920-46b4-8394-f40451d64db9",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Products",
+                "dependsOn": []
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "a8683d53-f5ca-451c-810b-452c742430a0",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Products UPC",
+                "dependsOn": [
+                    {
+                        "activity": "Products",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "2db68c98-2103-458a-97dc-751f323a1265",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Products Channel and Cuisine",
+                "dependsOn": [
+                    {
+                        "activity": "Products UPC",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "4b9e9f73-fe26-4254-bd98-4ea5b9a4bd15",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Product Price List",
+                "dependsOn": [
+                    {
+                        "activity": "Products Channel and Cuisine",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "31a8fcd2-4443-4da9-a2cf-173febb4278d",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Product Images",
+                "dependsOn": [
+                    {
+                        "activity": "Product Price List",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "2f0f890c-b2a4-ae89-45f6-fa7b67914933",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Product Catalog",
+                "dependsOn": [
+                    {
+                        "activity": "Product Images",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "PBISemanticModelRefresh",
+                "typeProperties": {
+                    "method": "POST",
+                    "groupId": "40954703-5d4a-4ba0-a4b5-284c8857d90f",
+                    "datasetId": "63522d05-7464-4863-a411-ee2e98641045",
+                    "commitMode": "Transactional",
+                    "waitOnCompletion": true,
+                    "operationType": "SemanticModelRefresh"
+                },
+                "externalReferences": {
+                    "connection": "12c82587-ff68-4262-ae55-858e18f7692a"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Product Catalog Semantic",
+                "dependsOn": [
+                    {
+                        "activity": "Product Catalog",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

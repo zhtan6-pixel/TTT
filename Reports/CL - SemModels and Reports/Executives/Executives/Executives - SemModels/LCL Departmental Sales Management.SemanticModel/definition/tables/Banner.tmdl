@@ -1,0 +1,48 @@
+table Banner
+	lineageTag: 7b5de55b-b50e-48b6-b7c1-3be77f54203b
+
+	column Seq
+		formatString: 0
+		lineageTag: 64ea855a-ee43-4049-a563-857ba13ba292
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		lineageTag: 6ee583eb-2cd0-42a7-880f-ff72fbd887dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Banner]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Banner = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Banner", STRING,
+				    {
+				        {1 ,"FANTUAN"},
+				        {2 ,"GFS"},
+				        {3 ,"GOODFOOD"},
+				        {4 ,"LOBLAW"},
+				        {5 ,"PARKLAND"},
+				        {6 ,"SDM"},
+				        {7 ,"SOJA"},
+				        {8 ,"SYSCO"},
+				        {9 ,"T&T"},
+				        {10 ,"T&T-SUSHI"},
+				        {11 ,"OTHERS"},
+				        {12 ,"NonProfit"}
+				    }
+				)
+				
+				
+				```
+
+	annotation PBI_Id = c7a842c4a64942be970133997ab9e0d1
+

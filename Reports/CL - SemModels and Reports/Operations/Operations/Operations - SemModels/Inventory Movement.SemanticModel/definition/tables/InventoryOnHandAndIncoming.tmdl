@@ -1,0 +1,70 @@
+table InventoryOnHandAndIncoming
+	lineageTag: 8108eab1-9676-45c1-9c8e-dc5de5a3243e
+	sourceLineageTag: [datamart].[InventoryOnHandAndIncoming]
+
+	column Key
+		dataType: string
+		lineageTag: 5a5177e4-3e66-48dd-8c5b-c4614a62f2b2
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: da15a48d-f2bb-41b8-a2b5-458929e2ce65
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		lineageTag: bf3be05e-9964-415e-8bd0-5578114c58eb
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnHand
+		dataType: double
+		lineageTag: 3534433e-f2e6-4e4a-9f15-9ff29fea6e27
+		sourceLineageTag: OnHand
+		summarizeBy: sum
+		sourceColumn: OnHand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Incoming
+		dataType: double
+		lineageTag: 3a72373e-0b2a-49ab-9be7-0b728e96a697
+		sourceLineageTag: Incoming
+		summarizeBy: sum
+		sourceColumn: Incoming
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c653b90-2beb-405b-8180-698684a7e595
+		sourceLineageTag: Flag
+		summarizeBy: sum
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryOnHandAndIncoming = entity
+		mode: directLake
+		source
+			entityName: InventoryOnHandAndIncoming
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

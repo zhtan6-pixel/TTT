@@ -1,0 +1,41 @@
+table Exp_Tbl
+	lineageTag: 57346a69-dace-4410-bbe6-0727b227f29b
+
+	column Bucket
+		lineageTag: a8cdafb5-c532-40f8-934d-4cfa628691fc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bucket]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lable
+		lineageTag: 1abb5baf-f56a-49d4-92f6-daa23ed17f68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Lable]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Exp_Tbl = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Bucket", STRING,
+				    "Lable", STRING,
+				    {
+				        {"1/ Expired over 180", "Expired"},
+				        {"2/ Expired 91-180", "Expired"},
+				        {"3/ Expired 31-90 days", "Expired"},
+				        {"4/ Expired in 30 days", "Expired"},
+				        {"5/ Expires in 30 days", "Expires"},
+				        {"7/ Expires 31-90 days", "Expires"},
+				        {"8/ Expires 91-180 days", "Expires"},
+				        {"9/ More than 180 days", "Expires"} 
+				    }
+				)
+				```
+
+	annotation PBI_Id = 0a3d279e529b469c8ce948a5b0b15cfd
+

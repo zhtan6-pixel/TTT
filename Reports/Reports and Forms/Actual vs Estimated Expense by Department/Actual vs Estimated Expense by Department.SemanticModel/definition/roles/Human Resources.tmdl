@@ -1,0 +1,7 @@
+role 'Human Resources'
+	modelPermission: read
+
+	tablePermission ActualEstimateExpenseByDepartment = [DepartmentMgt] == "Human Resources" || [DepartmentMgt] == "Human Resources - Payroll" || [DepartmentMgt] == "Legal & Compliance" || [DepartmentMgt] == "Administration"
+
+	annotation PBI_Id = 213ce3ca2de345e8ad83b8c94500ba55
+

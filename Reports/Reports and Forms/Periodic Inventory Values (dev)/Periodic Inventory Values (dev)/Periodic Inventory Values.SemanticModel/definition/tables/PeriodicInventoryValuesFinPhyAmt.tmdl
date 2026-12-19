@@ -1,0 +1,292 @@
+table PeriodicInventoryValuesFinPhyAmt
+	lineageTag: d4ff7ae7-c850-46f8-848b-e20c66a9a947
+	sourceLineageTag: [master].[PeriodicInventoryValuesFinPhyAmt]
+
+	measure 'Financial Qty' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(PeriodicInventoryValuesFinPhyAmt[FinancialQty_inv]),
+			    "Purchase Unit", SUM(PeriodicInventoryValuesFinPhyAmt[FinancialQty_pur])
+			)
+		lineageTag: 09b17bb8-553f-490e-a527-bc187e50b785
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Physical Qty' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(PeriodicInventoryValuesFinPhyAmt[PhysicalQty_inv]),
+			    "Purchase Unit", SUM(PeriodicInventoryValuesFinPhyAmt[PhysicalQty_pur])
+			)
+		lineageTag: 2f8b746c-4760-4ce1-98ee-49e878cc1223
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Qty' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(PeriodicInventoryValuesFinPhyAmt[TotalQty_inv]),
+			    "Purchase Unit", SUM(PeriodicInventoryValuesFinPhyAmt[TotalQty_pur])
+			)
+		lineageTag: b3ac91a4-6f18-4f4f-bc07-a699b6532636
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Unit Cost' = DIVIDE(SUM(PeriodicInventoryValuesFinPhyAmt[TotalAmt]),[Total Qty],BLANK())
+		formatString: #,0.00
+		lineageTag: cee83da8-6e0b-44cc-8959-98d685b381d6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d4fe743b-707f-483e-a390-8505d879480e
+		sourceLineageTag: FiscalYear
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(26)
+		lineageTag: 08f947e6-ba5f-4b92-bfaa-0527971190c9
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3ec73a41-451b-4e14-899d-9b0bf6090183
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodStartDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 5ba838f9-8e87-47bc-b036-15cecb4b18eb
+		sourceLineageTag: PeriodStartDate
+		summarizeBy: none
+		sourceColumn: PeriodStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodEndDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: b457a976-202b-4aa1-8d97-4a3f0ee95372
+		sourceLineageTag: PeriodEndDate
+		summarizeBy: none
+		sourceColumn: PeriodEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0b9efb2b-5cec-41fd-8b32-3a5fccb3c230
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e73d4213-2498-4921-991b-770e2fabbe28
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2b62b103-1d06-40b5-9297-9b86767a34e6
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocType
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: d0d120f5-f465-4ffa-8ebc-3371d5fc01fd
+		sourceLineageTag: LocType
+		summarizeBy: none
+		sourceColumn: LocType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 06bf3282-430b-4d30-960f-d31c82e400af
+		sourceLineageTag: Loc
+		summarizeBy: none
+		sourceColumn: Loc
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAsOf
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 42465121-6106-4c31-b73c-8988e62ca23f
+		sourceLineageTag: DateAsOf
+		summarizeBy: none
+		sourceColumn: DateAsOf
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialQty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 0843fb05-7a9f-403d-bea4-90bacbdb98f4
+		sourceLineageTag: FinancialQty_inv
+		summarizeBy: sum
+		sourceColumn: FinancialQty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FinancialQty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9f36252d-cba5-48b0-8032-ff6308f5fad9
+		sourceLineageTag: FinancialQty_pur
+		summarizeBy: sum
+		sourceColumn: FinancialQty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FinancialAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a3aca0d6-ba81-4a64-b32c-4ee86a28335d
+		sourceLineageTag: FinancialAmt
+		summarizeBy: sum
+		sourceColumn: FinancialAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhysicalQty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6ff50b8c-a2e5-432e-a3c8-00f519ac1cef
+		sourceLineageTag: PhysicalQty_inv
+		summarizeBy: sum
+		sourceColumn: PhysicalQty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PhysicalQty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 96c201aa-0435-48ee-98bf-d4ec5422d89c
+		sourceLineageTag: PhysicalQty_pur
+		summarizeBy: sum
+		sourceColumn: PhysicalQty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PhysicalAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 489d9458-3198-4d61-9b4e-d9dd6b8e1dd8
+		sourceLineageTag: PhysicalAmt
+		summarizeBy: sum
+		sourceColumn: PhysicalAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalQty_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a46de1a2-8c11-4f7d-a7cc-4ca38a3b7735
+		sourceLineageTag: TotalQty_inv
+		summarizeBy: sum
+		sourceColumn: TotalQty_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalQty_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b6623222-b159-4a0a-a2cb-6b7bcab764ab
+		sourceLineageTag: TotalQty_pur
+		summarizeBy: sum
+		sourceColumn: TotalQty_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalAmt
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 50c050bc-08ae-4bb6-b202-e0051687e3d1
+		sourceLineageTag: TotalAmt
+		summarizeBy: sum
+		sourceColumn: TotalAmt
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PeriodicInventoryValuesFinPhyAmt = entity
+		mode: directLake
+		source
+			entityName: PeriodicInventoryValuesFinPhyAmt
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

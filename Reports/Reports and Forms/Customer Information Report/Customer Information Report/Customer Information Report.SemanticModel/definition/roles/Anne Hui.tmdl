@@ -1,0 +1,15 @@
+role 'Anne Hui'
+	modelPermission: read
+
+	tablePermission CustomerInformationCustomers = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	tablePermission CustomerInformationInvoices = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	tablePermission CustomerAgingReport = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	tablePermission CustomerInformationSO = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	tablePermission CustomerPurchasedItemReport = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	annotation PBI_Id = 4248d387aaa047adaf4e8c2c0140f6ec
+

@@ -1,0 +1,372 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+    "name": "1a45d0056501360a9c72",
+    "position": {
+        "x": 10.557620817843866,
+        "y": 130.65055762081784,
+        "z": 6000,
+        "height": 413.0669144981413,
+        "width": 1401.5241635687732,
+        "tabOrder": 6000
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeekly"
+                                        }
+                                    },
+                                    "Property": "FiscalYear"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeekly.FiscalYear",
+                            "nativeQueryRef": "FiscalYear"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeekly"
+                                        }
+                                    },
+                                    "Property": "FiscalPeriod"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeekly.FiscalPeriod",
+                            "nativeQueryRef": "FiscalPeriod"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Week"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Week",
+                            "nativeQueryRef": "Week"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Site",
+                            "nativeQueryRef": "Site"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Team"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Team",
+                            "nativeQueryRef": "Team"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "SalesManager"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.SalesManager",
+                            "nativeQueryRef": "SalesManager"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReport"
+                                        }
+                                    },
+                                    "Property": "Planner"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReport.Planner",
+                            "nativeQueryRef": "Planner"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReport"
+                                        }
+                                    },
+                                    "Property": "Item"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReport.Item",
+                            "nativeQueryRef": "Item"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Actual Weekly"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Actual Weekly",
+                            "nativeQueryRef": "Actual",
+                            "displayName": "Actual"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                        }
+                                    },
+                                    "Property": "Demand Weekly"
+                                }
+                            },
+                            "queryRef": "InventoryTurnoverReportWeeklyDemand.Demand Weekly",
+                            "nativeQueryRef": "Demand",
+                            "displayName": "Demand"
+                        },
+                        {
+                            "field": {
+                                "NativeVisualCalculation": {
+                                    "Language": "dax",
+                                    "Expression": "[Actual] - [Demand]",
+                                    "Name": "Variance"
+                                }
+                            },
+                            "queryRef": "select",
+                            "nativeQueryRef": "Variance"
+                        },
+                        {
+                            "field": {
+                                "NativeVisualCalculation": {
+                                    "Language": "dax",
+                                    "Expression": "FORMAT(DIVIDE([Actual], [Demand],0), \"0.00%\")",
+                                    "Name": "Achieved %"
+                                }
+                            },
+                            "queryRef": "select1",
+                            "nativeQueryRef": "Achieved %"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "InventoryTurnoverReportWeeklyDemand"
+                                    }
+                                },
+                                "Property": "Actual Weekly"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "columnHeaders": [
+                {
+                    "properties": {}
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "289.1253896354964D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "InventoryTurnoverReport.Item"
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "95357280aee34d647fd1",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "Week"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "bbe1f4b303611e68dcfb",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeekly"
+                            }
+                        },
+                        "Property": "FiscalYear"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "015459ca76322c0d03c1",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeekly"
+                            }
+                        },
+                        "Property": "FiscalPeriod"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "137635af92fa8e79b04e",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "Actual Weekly"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "dbb2d34e1f1b28bb57a1",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "Demand Weekly"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "3b749226a363f9e1d545",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "Site"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "8a8a30c2906c01ced00d",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "Team"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "03459767de5cce561ef2",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReportWeeklyDemand"
+                            }
+                        },
+                        "Property": "SalesManager"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "d876db7b3b0cb2be5037",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReport"
+                            }
+                        },
+                        "Property": "Planner"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "6f6daecf82e858a913a9",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "InventoryTurnoverReport"
+                            }
+                        },
+                        "Property": "Item"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

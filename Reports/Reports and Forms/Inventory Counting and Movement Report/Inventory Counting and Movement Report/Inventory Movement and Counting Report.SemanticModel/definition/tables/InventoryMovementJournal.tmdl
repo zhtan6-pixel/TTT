@@ -1,0 +1,261 @@
+table InventoryMovementJournal
+	lineageTag: de3dd9e1-c449-4c6f-9978-d60521c82c17
+	sourceLineageTag: [master].[InventoryMovementJournal]
+
+	column Voucher
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 165c4132-5f48-4f7c-917f-7cec5a2c584b
+		sourceLineageTag: Voucher
+		summarizeBy: none
+		sourceColumn: Voucher
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostPrice
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f524476c-eeb7-47d9-a4ed-cc0dbe431da4
+		sourceLineageTag: CostPrice
+		summarizeBy: sum
+		sourceColumn: CostPrice
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostAmount
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 8d4cf517-efff-4a23-a602-2ef9795eced3
+		sourceLineageTag: CostAmount
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 605da5fb-a8dd-4f64-bc0a-aede440d9eec
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e4b1ac3b-4cb2-4939-aae3-ad54169e10a7
+		sourceLineageTag: Warehouse
+		summarizeBy: none
+		sourceColumn: Warehouse
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 173eda10-67d7-4014-8de3-da198c7c72c8
+		sourceLineageTag: BatchNum
+		summarizeBy: none
+		sourceColumn: BatchNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 23e85402-57e2-4c16-b220-55d33347c89f
+		sourceLineageTag: LotId
+		summarizeBy: none
+		sourceColumn: LotId
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(25)
+		lineageTag: cc8b3521-b40e-4cb4-977d-91c5ae225188
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalPeriodOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 781276b7-8bd9-46c7-93e4-5297521faece
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: none
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = SummarizeBy
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column TransDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: 4a8dfdc1-07bb-461d-a3d6-696b0580cc1d
+		sourceLineageTag: TransDate
+		summarizeBy: none
+		sourceColumn: TransDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Qty
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 9964180c-8c11-4d5c-8967-c7838d5ceb45
+		sourceLineageTag: Qty
+		summarizeBy: sum
+		sourceColumn: Qty
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c553c49f-cff9-4559-bb5e-76899c33e109
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalNum
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 65cf0027-f594-44ed-92db-5963d5f21af8
+		sourceLineageTag: JournalNum
+		summarizeBy: none
+		sourceColumn: JournalNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 79eb33eb-6906-470c-af84-36a8f59e4adc
+		sourceLineageTag: JournalName
+		summarizeBy: none
+		sourceColumn: JournalName
+
+		annotation SummarizationSetBy = Automatic
+
+	column JournalDesc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7d7ebfaf-e519-406a-875d-f38621512e1d
+		sourceLineageTag: JournalDesc
+		summarizeBy: none
+		sourceColumn: JournalDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostedDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		sourceProviderType: datetime2
+		lineageTag: a85a97f2-48a2-4055-b854-b707109be47e
+		sourceLineageTag: PostedDate
+		summarizeBy: none
+		sourceColumn: PostedDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column PostedBy
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ed40f266-8024-4b67-8021-645b5b6c65c6
+		sourceLineageTag: PostedBy
+		summarizeBy: none
+		sourceColumn: PostedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column OffsetAccount
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d0d5363d-d20a-4e0b-924f-c2a002d9970e
+		sourceLineageTag: OffsetAccount
+		summarizeBy: none
+		sourceColumn: OffsetAccount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickSeq
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 789b16b2-62ec-4a94-bd29-dcb4261ca3e2
+		sourceLineageTag: PickSeq
+		summarizeBy: none
+		sourceColumn: PickSeq
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 270bfe2d-d5d1-4bcf-a2e9-ffd55261623c
+		sourceLineageTag: ItemGroup
+		summarizeBy: none
+		sourceColumn: ItemGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5d0b9b09-8114-4321-9fe2-970f55d960a3
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b220f11e-aed7-4479-a13c-5659d34bc35c
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryMovementJournal = entity
+		mode: directLake
+		source
+			entityName: InventoryMovementJournal
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

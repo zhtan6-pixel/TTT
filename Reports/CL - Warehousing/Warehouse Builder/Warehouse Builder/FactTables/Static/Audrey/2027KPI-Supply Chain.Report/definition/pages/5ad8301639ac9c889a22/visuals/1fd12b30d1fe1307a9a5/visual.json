@@ -1,0 +1,73 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "1fd12b30d1fe1307a9a5",
+    "position": {
+        "x": 499.94486735287427,
+        "y": 0,
+        "z": 2,
+        "height": 75.16653600060697,
+        "width": 225.49960800182092,
+        "tabOrder": 2
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "Sites"
+                                        }
+                                    },
+                                    "Property": "Site"
+                                }
+                            },
+                            "queryRef": "Sites.Site",
+                            "nativeQueryRef": "Site",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "parentGroupName": "db7afc1fc24b2d11cf15",
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "41129a89f90b1b36a163",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "Sites"
+                            }
+                        },
+                        "Property": "Site"
+                    }
+                },
+                "type": "Categorical"
+            }
+        ]
+    }
+}

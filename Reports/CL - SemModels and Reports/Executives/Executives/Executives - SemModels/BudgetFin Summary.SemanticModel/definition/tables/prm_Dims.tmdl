@@ -1,0 +1,49 @@
+table prm_Dims
+	lineageTag: b0c20fef-15f9-4996-a6c0-38b74f37a642
+
+	column prm_Dims
+		lineageTag: c11928f0-1203-456a-b61b-94e8058101ec
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'prm_Dims Order'
+
+		relatedColumnDetails
+			groupByColumn: 'prm_Dims Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims Fields'
+		isHidden
+		lineageTag: 5efcd6d8-7214-476e-893a-3aaaf88b64b8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'prm_Dims Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'prm_Dims Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1ce3a051-278c-4cb8-a53a-37130f1206ff
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition prm_Dims = calculated
+		mode: import
+		source =
+				{
+				    ("Division", NAMEOF('BudgetFinSummary'[Division]), 0),
+				    ("Banner", NAMEOF('BudgetFinSummary'[Banner]), 1),
+				    ("MarketByMgr", NAMEOF('SalesManagers'[Team]), 2)
+				}
+
+	annotation PBI_Id = 8aafc56bcb9a47e5ac5ac1066078384c
+

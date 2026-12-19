@@ -1,0 +1,137 @@
+table InventoryPerformance
+	lineageTag: 95ac2ce5-faad-440f-868d-275a39183291
+	sourceLineageTag: [datamart].[InventoryPerformance]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: ebf5aa9e-44df-465d-8529-f72a36e8d404
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d5f29541-3042-4367-99ee-1d5265717a61
+		sourceLineageTag: Item
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 022408e5-0665-4983-bf51-1cb4523e9b96
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7cbd7a0d-e225-4380-86a0-6764001f34ca
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e8315d03-a563-4be1-8650-d0fec1ea6c0c
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Profit'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: a9e2b246-42a1-4cff-89b4-9198bc365485
+		sourceLineageTag: Gross Profit
+		summarizeBy: sum
+		sourceColumn: Gross Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: e5af5336-8caa-4bb4-ab87-1eeb0568bf6f
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 468aeac1-32cd-4723-a5fa-484227689c98
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Sold'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 69bd1569-1fac-4fcf-b066-9c4464f61412
+		sourceLineageTag: Qty Sold
+		summarizeBy: sum
+		sourceColumn: Qty Sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty Ordered'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: f7e7f5d3-8e89-4776-8332-4bc35226109d
+		sourceLineageTag: Qty Ordered
+		summarizeBy: sum
+		sourceColumn: Qty Ordered
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Qty OnPO'
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: c606072d-8b6e-4538-9c8b-ab2127354289
+		sourceLineageTag: Qty OnPO
+		summarizeBy: sum
+		sourceColumn: Qty OnPO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition InventoryPerformance = entity
+		mode: directLake
+		source
+			entityName: InventoryPerformance
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

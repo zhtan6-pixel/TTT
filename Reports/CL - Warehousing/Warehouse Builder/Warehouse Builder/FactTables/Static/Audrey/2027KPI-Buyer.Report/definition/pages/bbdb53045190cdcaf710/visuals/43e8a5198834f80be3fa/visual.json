@@ -1,0 +1,82 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name": "43e8a5198834f80be3fa",
+    "position": {
+        "x": 346.6453523908035,
+        "y": 37.55324650900371,
+        "z": 4000,
+        "height": 98.42148087876322,
+        "width": 279.64198535394627,
+        "tabOrder": 4000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "DimFiscalPeriod"
+                                        }
+                                    },
+                                    "Property": "fiscalmonth"
+                                }
+                            },
+                            "queryRef": "DimFiscalPeriod.fiscalmonth",
+                            "nativeQueryRef": "fiscalmonth",
+                            "active": true
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Dropdown'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {}
+                }
+            ]
+        },
+        "syncGroup": {
+            "groupName": "fiscalmonth",
+            "fieldChanges": true,
+            "filterChanges": true
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "7840bc6c801db7670048",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "DimFiscalPeriod"
+                            }
+                        },
+                        "Property": "fiscalmonth"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

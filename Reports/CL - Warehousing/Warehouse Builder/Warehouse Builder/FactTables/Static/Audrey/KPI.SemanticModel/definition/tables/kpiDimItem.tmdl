@@ -1,0 +1,66 @@
+table kpiDimItem
+	lineageTag: 276cd8c2-084a-43cd-bb66-3ee75b01f726
+	sourceLineageTag: [datamart].[kpiDimItem]
+
+	column ItemID
+		dataType: string
+		lineageTag: 4df03c76-f65e-4883-bb8b-d60ed1ba08b0
+		sourceLineageTag: ItemID
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 1bd04735-35d2-4af2-a0fd-fe370beba40e
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryUnit
+		dataType: string
+		lineageTag: ac1c009f-bb45-4498-b46c-a440da587315
+		sourceLineageTag: InventoryUnit
+		summarizeBy: none
+		sourceColumn: InventoryUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseUnit
+		dataType: string
+		lineageTag: 0a632233-1d8f-4f52-9c31-f7e31f4f0839
+		sourceLineageTag: PurchaseUnit
+		summarizeBy: none
+		sourceColumn: PurchaseUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataQualityStatus
+		dataType: string
+		lineageTag: 3d93f210-ba56-4b56-ae60-f12bafb43a08
+		sourceLineageTag: DataQualityStatus
+		summarizeBy: none
+		sourceColumn: DataQualityStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceRowCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 84f34b1c-c18e-4ed5-9a57-1f66a9a86d7c
+		sourceLineageTag: SourceRowCount
+		summarizeBy: sum
+		sourceColumn: SourceRowCount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpiDimItem = entity
+		mode: directLake
+		source
+			entityName: kpiDimItem
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

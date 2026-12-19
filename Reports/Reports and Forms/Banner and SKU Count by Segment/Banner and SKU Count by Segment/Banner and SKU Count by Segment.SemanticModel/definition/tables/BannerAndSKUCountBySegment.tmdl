@@ -1,0 +1,133 @@
+table BannerAndSKUCountBySegment
+	lineageTag: 557045f6-f6f8-4651-9786-9a4a82a7c525
+	sourceLineageTag: [master].[BannerAndSKUCountBySegment]
+
+	measure 'Date as of' =
+			
+			CALCULATE(
+			    MAX(BannerAndSKUCountBySegment[DateAsOf]),
+			    ALL(BannerAndSKUCountBySegment)
+			)
+		formatString: yyyy-mm-dd
+		lineageTag: 1de411a5-951e-4f4c-9cd1-141b94f4f90c
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ba8c4b96-e4ca-4435-b6ff-ef126284cebd
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(26)
+		lineageTag: 0fc86c25-245f-47eb-804b-7c930fffd757
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+		sortByColumn: FiscalOrder
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: de7057f1-09ba-4eb9-bcaa-8fb372d11788
+		sourceLineageTag: FiscalOrder
+		summarizeBy: sum
+		sourceColumn: FiscalOrder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAsOf
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0a92d760-d516-4888-a566-430544844320
+		sourceLineageTag: DateAsOf
+		summarizeBy: none
+		sourceColumn: DateAsOf
+
+		annotation SummarizationSetBy = Automatic
+
+	column Values
+		dataType: string
+		sourceProviderType: varchar(12)
+		lineageTag: 97a5da1c-0f94-465f-b9f6-ebc25f1e2d55
+		sourceLineageTag: Values
+		summarizeBy: none
+		sourceColumn: Values
+
+		annotation SummarizationSetBy = Automatic
+
+	column '1-LCL Group'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3ee5b330-bb6e-4e31-b70f-7fc1ebf9bf47
+		sourceLineageTag: 1-LCL Group
+		summarizeBy: sum
+		sourceColumn: 1-LCL Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column '2-Retail Others'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 083cc30c-5fb6-44b0-a063-2c250240e5bc
+		sourceLineageTag: 2-Retail Others
+		summarizeBy: sum
+		sourceColumn: 2-Retail Others
+
+		annotation SummarizationSetBy = Automatic
+
+	column '3-Food Service'
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0d086269-7540-40af-b9f6-374f9557d7e3
+		sourceLineageTag: 3-Food Service
+		summarizeBy: sum
+		sourceColumn: 3-Food Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6800257c-ecd0-4887-af2c-c9181f107272
+		sourceLineageTag: Total
+		summarizeBy: sum
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BannerAndSKUCountBySegment = entity
+		mode: directLake
+		source
+			entityName: BannerAndSKUCountBySegment
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

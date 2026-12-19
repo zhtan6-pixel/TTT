@@ -1,0 +1,70 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+    "name": "06058e1be9f9e34bf90e",
+    "position": {
+        "x": 642.7840909090909,
+        "y": 316.02272727272725,
+        "z": 14001,
+        "height": 266.9318181818182,
+        "width": 587.5568181818181,
+        "tabOrder": 14001
+    },
+    "visual": {
+        "visualType": "donutChart",
+        "query": {
+            "queryState": {
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer Tariff CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer Tariff CAD",
+                            "nativeQueryRef": "Buyer Tariff CAD"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "KPI Measure"
+                                        }
+                                    },
+                                    "Property": "Buyer MMBC CAD"
+                                }
+                            },
+                            "queryRef": "KPI Measure.Buyer MMBC CAD",
+                            "nativeQueryRef": "Buyer MMBC CAD"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "KPI Measure"
+                                    }
+                                },
+                                "Property": "Buyer Tariff CAD"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

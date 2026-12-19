@@ -1,0 +1,113 @@
+table ItemSearchReportPrice
+	lineageTag: 24643b94-0231-49c1-9cc4-5f3443f05a9d
+	sourceLineageTag: [master].[ItemSearchReportPrice]
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(16)
+		lineageTag: 1987c159-1ce9-4807-a7fc-f68016c63428
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriceList
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2b8e8b2f-77f8-4d10-bd4f-7c366fe59fc4
+		sourceLineageTag: PriceList
+		summarizeBy: none
+		sourceColumn: PriceList
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6cb5c562-770a-40c0-b2b3-db409a4ad431
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: dae42eb7-a3ef-423c-99d3-4df126058467
+		sourceLineageTag: Price
+		summarizeBy: none
+		sourceColumn: Price
+
+		changedProperty = FormatString
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b9b5ddf8-6783-4c0a-8b94-1bba38c8c9d9
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column FromDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: d0ecc290-bb11-41c7-b6cf-299250315228
+		sourceLineageTag: FromDate
+		summarizeBy: none
+		sourceColumn: FromDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column ToDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceProviderType: datetime2
+		lineageTag: a3763876-55f9-4343-a317-ed8f3e78c0c6
+		sourceLineageTag: ToDate
+		summarizeBy: none
+		sourceColumn: ToDate
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column BottomPrice
+		dataType: double
+		formatString: #,0.00
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 23ad41af-bb1a-43ba-80e8-55f9851149e4
+		sourceLineageTag: BottomPrice
+		summarizeBy: none
+		sourceColumn: BottomPrice
+
+		changedProperty = SummarizeBy
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = User
+
+	partition ItemSearchReportPrice = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportPrice
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

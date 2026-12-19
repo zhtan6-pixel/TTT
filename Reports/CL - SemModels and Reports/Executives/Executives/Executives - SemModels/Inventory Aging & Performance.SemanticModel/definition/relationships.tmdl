@@ -1,0 +1,46 @@
+relationship a2fcf3df-fbb8-ed2f-c107-3b6f7a5fd5d6
+	fromColumn: InventoryAgingByBatch.Item
+	toColumn: Items.Item
+
+relationship 4fdb4ea7-ec58-4ec5-4e32-2dc2679c2ead
+	fromColumn: InventoryAgingByBatch.Location
+	toColumn: Locations.Location
+
+relationship 4b2e7102-d5c6-cb7a-adef-a49bc5baf9c4
+	fromColumn: InventoryAgingByBatch.Site
+	toColumn: Site.Site
+
+relationship 8fdd4e79-49e5-44c8-3f23-26d71f26d47a
+	fromColumn: InventoryAgingByBatch.Bucket
+	toColumn: Exp_Tbl.Bucket
+
+relationship 2fcecbba-7ea7-cce1-43d3-5f4d3f97b4f1
+	fromColumn: InventoryAgingByBatch.Key
+	toColumn: 2PrdCalendar.Key
+
+relationship 77c2bbbc-7942-6715-0122-11efa37fcb77
+	fromColumn: InventoryPerformance.Item
+	toColumn: Items.Item
+
+relationship 88b037c1-f652-de46-505e-13e4f305ffd2
+	fromColumn: InventoryPerformance.Key
+	toColumn: 2PrdCalendar.Key
+
+relationship 4d46ef69-c2fc-8ee9-6be7-0533fe20313a
+	fromColumn: InventoryPerformance.Location
+	toColumn: Locations.Location
+
+relationship 5df6f896-40fb-2732-0af3-06634967da8d
+	fromColumn: InventoryPerformance.Site
+	toColumn: Site.Site
+
+relationship 8b809641-11c7-aafe-6472-552b09f806f3
+	fromColumn: prm_Metrics.Metrics
+	toColumn: Metrics_Tbl.Metrics
+
+relationship 58488c03-4a84-61d7-64f7-0ef653869447
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: prm_Dims.Dims
+	toColumn: Dims_Tbl.Dims
+

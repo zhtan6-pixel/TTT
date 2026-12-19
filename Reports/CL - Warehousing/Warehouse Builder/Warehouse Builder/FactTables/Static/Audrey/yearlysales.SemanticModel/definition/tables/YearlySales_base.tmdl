@@ -1,0 +1,333 @@
+table YearlySales_base
+	lineageTag: d6ca6290-c8ec-4c9b-99cc-aee98b853d25
+	sourceLineageTag: [datamart].[YearlySales_base]
+
+	measure TotalGrossSales =
+			
+			SUM(YearlySales_base[Gross Sales])
+		lineageTag: a29c4f9a-4b6d-4d1e-ba76-f6ad0562a714
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Rebates' = ```
+			
+			SUM(YearlySales_base[Rebates])
+			+ SUM(YearlySales_base[Add Rebates])
+			
+			```
+		lineageTag: b25d92b8-95eb-4001-a570-2f8c178386fa
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Deduction GL' =
+			
+			SUM(YearlySales_base[Sales Misc])
+			+ SUM(YearlySales_base[Sales Disc])
+			+ SUM(YearlySales_base[Deal Sheet])
+		lineageTag: 1b2411fe-6858-499b-aa09-e992d1f45cc7
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Cost' = SUM(YearlySales_base[Cost])+SUM(YearlySales_base[Cost Variance])
+		lineageTag: c8ca23ff-829d-45a6-9823-93df8a09b484
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales' = [TotalGrossSales]-[Net Rebates]-[Sales Deduction GL]
+		lineageTag: c9c42e96-39b4-4b8f-8f06-91086a966efc
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Profit' = [TotalGrossSales]-[Net Rebates]-[Sales Deduction GL]-[Net Cost]
+		lineageTag: 982a7413-3e52-461c-9184-a3d6f6b5907d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Margin% = DIVIDE([Net Profit],[Net Sales])
+		lineageTag: b7e0ef27-63d2-4364-a20b-ab63156c9780
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales %' =
+			
+			DIVIDE(
+			    [TotalGrossSales],
+			    CALCULATE(
+			        [TotalGrossSales],
+			        ALL(YearlySales_Base[Banner])
+			    )
+			)
+		lineageTag: 6cd888c4-ce9e-4b60-a839-f18b7005fdb3
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total A&P Support' =
+			
+			SUM(AdvertisingAndPromotionSupport_Agg[AP_Support])
+		lineageTag: aa5ec442-34d7-4551-b873-a95d2be50c8e
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Allocated A&P Support' =
+			
+			[Sales %] * [Total A&P Support]
+		lineageTag: 586eb667-4d05-4916-a892-c0f8aba981df
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Profit Allocated' =
+			
+			[Net Profit]
+			+
+			[Allocated A&P Support]
+		lineageTag: 145d4348-00cc-49e4-8349-cb9f1c6abd48
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margin % Allocated' =
+			
+			DIVIDE(
+			    [Net Profit Allocated],
+			    [Net Sales]
+			)
+		lineageTag: b413f9c9-f7c5-43d1-a1cb-d3ead5db3bb9
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accountnum
+		dataType: string
+		lineageTag: 398a191a-c80b-4634-a6fc-4229eaead4cc
+		sourceLineageTag: accountnum
+		summarizeBy: none
+		sourceColumn: accountnum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Unit'
+		dataType: string
+		lineageTag: 278611a9-6b5e-49ab-ae8b-a8f90ce948c0
+		sourceLineageTag: Business Unit
+		summarizeBy: none
+		sourceColumn: Business Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Banner
+		dataType: string
+		lineageTag: cfd2c97b-01cf-47b7-9b92-ee4af0aaa767
+		sourceLineageTag: Banner
+		summarizeBy: none
+		sourceColumn: Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Market
+		dataType: string
+		lineageTag: f60cd245-9cf7-489b-9c40-b824e918c4b9
+		sourceLineageTag: Market
+		summarizeBy: none
+		sourceColumn: Market
+
+		annotation SummarizationSetBy = Automatic
+
+	column industry
+		dataType: string
+		lineageTag: 6c887bd6-3cff-46d9-bf8a-c245f54dbd04
+		sourceLineageTag: industry
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column lineofbusinessid
+		dataType: string
+		lineageTag: d8744932-c556-48c0-b438-007b2db10638
+		sourceLineageTag: lineofbusinessid
+		summarizeBy: none
+		sourceColumn: lineofbusinessid
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmentid
+		dataType: string
+		lineageTag: 98bede4f-8ea3-4bfb-af6b-c5386100d65e
+		sourceLineageTag: segmentid
+		summarizeBy: none
+		sourceColumn: segmentid
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsegment
+		dataType: string
+		lineageTag: 29fc1d2d-1373-4dbf-abae-ccae9d877026
+		sourceLineageTag: subsegment
+		summarizeBy: none
+		sourceColumn: subsegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: c66e23ba-0512-4c7c-8438-441c71de7252
+		sourceLineageTag: Type
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Manager'
+		dataType: string
+		lineageTag: dbd8108f-af6f-4b1b-836c-c7c30c008841
+		sourceLineageTag: Sales Manager
+		summarizeBy: none
+		sourceColumn: Sales Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: 58d90c70-ddca-4789-827f-c0e39d99c99a
+		sourceLineageTag: Salesperson
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		formatString: 0
+		lineageTag: e5cb68ef-6192-4dd7-8383-06c86b4857e6
+		sourceLineageTag: Period
+		summarizeBy: sum
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		lineageTag: 4fcb6abc-fac6-4467-83ec-6006b44284d8
+		sourceLineageTag: Gross Sales
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Rebates
+		dataType: double
+		lineageTag: 195764d7-880f-4119-bccd-27dd9e5f2116
+		sourceLineageTag: Rebates
+		summarizeBy: sum
+		sourceColumn: Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cost
+		dataType: double
+		lineageTag: 5177eafc-410f-4e01-a1c5-65469b3ba960
+		sourceLineageTag: Cost
+		summarizeBy: sum
+		sourceColumn: Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost Variance'
+		dataType: double
+		lineageTag: 0fb74627-96f8-4af6-abd3-8f160d090eeb
+		sourceLineageTag: Cost Variance
+		summarizeBy: sum
+		sourceColumn: Cost Variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Add Rebates'
+		dataType: double
+		lineageTag: b096d452-7fe0-469f-813c-28744dfa6ea5
+		sourceLineageTag: Add Rebates
+		summarizeBy: sum
+		sourceColumn: Add Rebates
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Misc'
+		dataType: double
+		lineageTag: 4b85c899-8f1c-403b-b9e0-d6cfebb45f03
+		sourceLineageTag: Sales Misc
+		summarizeBy: sum
+		sourceColumn: Sales Misc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Disc'
+		dataType: double
+		lineageTag: 01d7916d-27d6-4188-a969-ca3496660179
+		sourceLineageTag: Sales Disc
+		summarizeBy: sum
+		sourceColumn: Sales Disc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Deal Sheet'
+		dataType: double
+		lineageTag: 3a159381-b70e-43ca-9351-aec3bb230d5e
+		sourceLineageTag: Deal Sheet
+		summarizeBy: sum
+		sourceColumn: Deal Sheet
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalespersonPeriodKey
+		dataType: string
+		lineageTag: 9894d6b6-5b59-4c03-a469-1a4e76d36504
+		sourceLineageTag: SalespersonPeriodKey
+		summarizeBy: none
+		sourceColumn: SalespersonPeriodKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition YearlySales_base = entity
+		mode: directLake
+		source
+			entityName: YearlySales_base
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

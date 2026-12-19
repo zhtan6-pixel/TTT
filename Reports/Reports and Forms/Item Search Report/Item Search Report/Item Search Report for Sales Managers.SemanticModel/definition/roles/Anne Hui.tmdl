@@ -1,0 +1,9 @@
+role 'Anne Hui'
+	modelPermission: read
+
+	tablePermission ItemSearchReportSales = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	tablePermission ItemSearchReportSO = [SalesManager] == "Anne Hui" && [SalesManager] == "Calvin Liu"
+
+	annotation PBI_Id = d3f9cb7925584c2ba51ec4d49dfa4074
+

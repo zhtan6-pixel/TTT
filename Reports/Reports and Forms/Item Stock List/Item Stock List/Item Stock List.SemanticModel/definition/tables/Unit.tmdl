@@ -1,0 +1,37 @@
+table Unit
+	lineageTag: fa927d63-5838-4585-96de-735daea7d924
+
+	column Unit
+		lineageTag: d7abcddd-9db0-4431-9e6c-e01bfe6fbf96
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unit]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		isHidden
+		formatString: 0
+		lineageTag: a3982f90-da3a-4e4c-8c4b-f1ad3c064b81
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Unit = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Unit", STRING,
+				    "Order", INTEGER,
+				    {
+				        { "Inventory Unit", 2 },
+				        { "Purchase Unit", 1 }
+				    }
+				)
+
+	annotation PBI_Id = b397e86269a9452c96beb8d7150f1685
+

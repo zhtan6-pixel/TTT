@@ -1,0 +1,584 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+    "name": "4a4c1c209c860634d11d",
+    "position": {
+        "x": 6.363636363636363,
+        "y": 99.99999999999999,
+        "z": 1,
+        "height": 620,
+        "width": 1261.8181818181818,
+        "tabOrder": 1
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemsPriceList"
+                                        }
+                                    },
+                                    "Property": "Price List"
+                                }
+                            },
+                            "queryRef": "ItemsPriceList.Price List",
+                            "nativeQueryRef": "Price Group",
+                            "displayName": "Price Group"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemsPriceList"
+                                        }
+                                    },
+                                    "Property": "Item"
+                                }
+                            },
+                            "queryRef": "ItemsPriceList.Item",
+                            "nativeQueryRef": "Item"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemsPriceList"
+                                        }
+                                    },
+                                    "Property": "ItemDesc"
+                                }
+                            },
+                            "queryRef": "ItemsPriceList.ItemDesc",
+                            "nativeQueryRef": "Description",
+                            "displayName": "Description"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemsPriceList"
+                                        }
+                                    },
+                                    "Property": "Unit"
+                                }
+                            },
+                            "queryRef": "ItemsPriceList.Unit",
+                            "nativeQueryRef": "UOM",
+                            "displayName": "UOM"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemsPriceList"
+                                        }
+                                    },
+                                    "Property": "Amount"
+                                }
+                            },
+                            "queryRef": "Sum(ItemsPriceList.Amount)",
+                            "nativeQueryRef": "Current Price",
+                            "displayName": "Current Price"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "ItemsBottomPrice"
+                                        }
+                                    },
+                                    "Property": "_BottomPrice"
+                                }
+                            },
+                            "queryRef": "ItemsBottomPrice._BottomPrice",
+                            "nativeQueryRef": "Bottom Price",
+                            "displayName": "Bottom Price"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesInvoiceDetails"
+                                        }
+                                    },
+                                    "Property": "Sales Amount (past 180 days)"
+                                }
+                            },
+                            "queryRef": "SalesInvoiceDetails.Sales Amount (past 180 days)",
+                            "nativeQueryRef": "Sales Amt (180 days)",
+                            "displayName": "Sales Amt (180 days)"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesInvoiceDetails"
+                                        }
+                                    },
+                                    "Property": "Qty (past 180 days)"
+                                }
+                            },
+                            "queryRef": "SalesInvoiceDetails.Qty (past 180 days)",
+                            "nativeQueryRef": "Qty (180 days)",
+                            "displayName": "Qty (180 days)"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesInvoiceDetails"
+                                        }
+                                    },
+                                    "Property": "Avg Unit Cost (past 180 days)"
+                                }
+                            },
+                            "queryRef": "SalesInvoiceDetails.Avg Unit Cost (past 180 days)",
+                            "nativeQueryRef": "Unit Cost (180 days)",
+                            "displayName": "Unit Cost (180 days)"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesInvoiceDetails"
+                                        }
+                                    },
+                                    "Property": "Avg Price (Last Period)"
+                                }
+                            },
+                            "queryRef": "SalesInvoiceDetails.Avg Price (Last Period)",
+                            "nativeQueryRef": "Avg Price (Last Period)"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "SalesInvoiceDetails"
+                                        }
+                                    },
+                                    "Property": "Margin (past 14 days)"
+                                }
+                            },
+                            "queryRef": "SalesInvoiceDetails.Margin (past 14 days)",
+                            "nativeQueryRef": "Margin (14 days)",
+                            "displayName": "Margin (14 days)"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Column": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "ItemsPriceList"
+                                    }
+                                },
+                                "Property": "Price List"
+                            }
+                        },
+                        "direction": "Ascending"
+                    }
+                ]
+            }
+        },
+        "objects": {
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "9D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "9D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "columnWidth": [
+                {
+                    "properties": {
+                        "value": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "317.14587974637D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "ItemsPriceList.ItemDesc"
+                    }
+                }
+            ],
+            "total": [
+                {
+                    "properties": {
+                        "totals": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "visualHeader": [
+                {
+                    "properties": {
+                        "showVisualInformationButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showVisualWarningButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showVisualErrorButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showDrillRoleSelector": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showDrillUpButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showDrillToggleButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showDrillDownLevelButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showDrillDownExpandButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showPinButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showFocusModeButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "showSeeDataLayoutToggleButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showOptionsMenu": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showFilterRestatementButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showCommentButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showCopyVisualImageButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "showSetAlertButton": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "86366a6b892a4bbc090e",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemsPriceList"
+                            }
+                        },
+                        "Property": "Price List"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "af0df57142d44761e544",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemsPriceList"
+                            }
+                        },
+                        "Property": "Item"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "591fefcbeca2d57bad42",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Qty (past 180 days)"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "193bb48352904c0cafb2",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Sales Amount (past 180 days)"
+                    }
+                },
+                "type": "Advanced",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "s",
+                            "Entity": "SalesInvoiceDetails",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "Not": {
+                                    "Expression": {
+                                        "Comparison": {
+                                            "ComparisonKind": 0,
+                                            "Left": {
+                                                "Measure": {
+                                                    "Expression": {
+                                                        "SourceRef": {
+                                                            "Source": "s"
+                                                        }
+                                                    },
+                                                    "Property": "Sales Amount (past 180 days)"
+                                                }
+                                            },
+                                            "Right": {
+                                                "Literal": {
+                                                    "Value": "null"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "f11278518acf2ef4795e",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Avg Unit Cost (past 180 days)"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "f0ba8d228fe886dd3288",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Avg Price (Last Period)"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "427457f636043e675929",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "SalesInvoiceDetails"
+                            }
+                        },
+                        "Property": "Margin (past 14 days)"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "c696042737f1b844fd06",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemsBottomPrice"
+                            }
+                        },
+                        "Property": "_BottomPrice"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "6e127b223dfe6934b8c0",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemsPriceList"
+                            }
+                        },
+                        "Property": "Unit"
+                    }
+                },
+                "type": "Categorical"
+            },
+            {
+                "name": "7be76a53b6636ac4b399",
+                "field": {
+                    "Measure": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemsPriceList"
+                            }
+                        },
+                        "Property": "ItemDesc"
+                    }
+                },
+                "type": "Advanced"
+            },
+            {
+                "name": "eda2de683ae0defd1540",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "ItemsPriceList"
+                            }
+                        },
+                        "Property": "Amount"
+                    }
+                },
+                "type": "Advanced"
+            }
+        ]
+    }
+}

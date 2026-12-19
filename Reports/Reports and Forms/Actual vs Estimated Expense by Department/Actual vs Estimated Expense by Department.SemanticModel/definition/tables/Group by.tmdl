@@ -1,0 +1,49 @@
+table 'Group by'
+	lineageTag: ad11be84-7100-4229-893c-1dd9a3e887c9
+
+	column 'Group by'
+		lineageTag: eb823760-3106-4308-8c5e-4374becffab7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Group by Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Group by Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Group by Fields'
+		isHidden
+		lineageTag: 9049bffa-7979-4f6f-8cc3-deac05d34e18
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Group by Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Group by Order'
+		isHidden
+		formatString: 0
+		lineageTag: 43205b9d-ede1-4c6a-bc42-de339c83d35e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Group by' = calculated
+		mode: import
+		source =
+				{
+				    ("Category", NAMEOF('ActualEstimateExpenseByDepartment'[Category]), 1),
+				    ("Department", NAMEOF('ActualEstimateExpenseByDepartment'[Department]), 0),
+				    ("Main Account", NAMEOF('ActualEstimateExpenseByDepartment'[MainAccount]), 2)
+				}
+
+	annotation PBI_Id = e9d27953ddeb420fa1b03055d31b144a
+

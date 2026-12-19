@@ -1,0 +1,192 @@
+table InventoryTurnoverReportFillRate
+	lineageTag: 3a9c63e7-64c1-4fa1-b616-7907fee2cb79
+	sourceLineageTag: [master].[InventoryTurnoverReportFillRate]
+
+	measure QtyBOfillrate =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportFillRate[QtyBO_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportFillRate[QtyBO_pur])
+			)
+		lineageTag: d9e325a6-f739-43e9-8733-4f84f2a0461f
+
+		changedProperty = Name
+
+	measure QtyOrderFillRate =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportFillRate[QtyOrder_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportFillRate[QtyOrder_pur])
+			)
+		lineageTag: 50aeb2af-a2bf-42e5-ad40-f1d0f9b92f46
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 75300035-8146-40b1-bb18-000f0dd05759
+		sourceLineageTag: FiscalYear
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(27)
+		lineageTag: 259e734c-00ef-4d2a-8788-f89b128ab61a
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9a717852-305c-414a-86c2-7571df057b60
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: sum
+		sourceColumn: FiscalPeriodOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 632c5670-8e64-4607-b5ea-55e2e7122049
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bfadd6dc-0bec-4f33-89f5-8b512ebcd556
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 87784afb-d03f-40c2-a752-189873f4ac77
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyShipped_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 43969c3c-021e-4791-b67b-62faca4ed031
+		sourceLineageTag: QtyShipped_inv
+		summarizeBy: sum
+		sourceColumn: QtyShipped_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyBO_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 5f6c0d17-a393-484b-b37e-ef5bec1b0fca
+		sourceLineageTag: QtyBO_inv
+		summarizeBy: sum
+		sourceColumn: QtyBO_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyOrder_inv
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: b02854b7-4e6d-4227-8304-c3590ab157a9
+		sourceLineageTag: QtyOrder_inv
+		summarizeBy: sum
+		sourceColumn: QtyOrder_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FillRatePct
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: decimal(18, 4)
+		lineageTag: acb31476-76b5-4a2e-a9de-5717135e32e2
+		sourceLineageTag: FillRatePct
+		summarizeBy: sum
+		sourceColumn: FillRatePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column InventoryKey
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4bf88d97-6059-4723-bd64-2102504e72d6
+		sourceLineageTag: InventoryKey
+		summarizeBy: none
+		sourceColumn: InventoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f6a22d1e-2f07-4f17-833e-3edc2b2fe065
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtyBO_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: 6a2504ec-3d92-4244-9307-65e8b7769de7
+		sourceLineageTag: QtyBO_pur
+		summarizeBy: sum
+		sourceColumn: QtyBO_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QtyOrder_pur
+		dataType: double
+		sourceProviderType: decimal(38, 6)
+		lineageTag: cd5fdb69-67a1-46eb-8de7-251c9ad88a1a
+		sourceLineageTag: QtyOrder_pur
+		summarizeBy: sum
+		sourceColumn: QtyOrder_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition InventoryTurnoverReportFillRate = entity
+		mode: directLake
+		source
+			entityName: InventoryTurnoverReportFillRate
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

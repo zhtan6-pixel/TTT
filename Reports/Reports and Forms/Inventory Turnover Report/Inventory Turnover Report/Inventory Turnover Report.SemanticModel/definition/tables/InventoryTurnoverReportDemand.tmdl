@@ -1,0 +1,227 @@
+table InventoryTurnoverReportDemand
+	lineageTag: 4f8558c6-304e-4de8-a1ed-b009cbbd8d9b
+	sourceLineageTag: [master].[InventoryTurnoverReportDemand]
+
+	measure Demand =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportDemand[Demand_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportDemand[Demand_pur])
+			)
+		formatString: #,0.0
+		lineageTag: aa27f4f0-17b1-4e2f-a612-e523da2492d0
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Actual =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportDemand[Actual_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportDemand[Actual_pur])
+			)
+		formatString: #,0.0
+		lineageTag: d61a9bdf-6dfa-42cb-b488-410b2f690fe7
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure Forecast =
+			
+			SWITCH(
+			    SELECTEDVALUE(Unit[Unit]),
+			    "Inventory Unit", SUM(InventoryTurnoverReportDemand[Demand_inv]),
+			    "Purchase Unit", SUM(InventoryTurnoverReportDemand[Demand_pur])
+			)
+		lineageTag: 67281e5e-9b1e-4a34-9ef4-94da49a2d4dc
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Variance = [Actual]-[Demand]
+		lineageTag: ae1ca5bd-380a-4224-8588-c5bbdd789f26
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Achieved% = DIVIDE([Actual],[Demand],0)
+		lineageTag: fadba1b0-f332-4f74-a93b-52c64b900530
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Demand Shortfall' = VAR Gap=[Demand]-[Actual] RETURN IF(Gap>0,Gap,BLANK())
+		lineageTag: 8adbda16-53c3-4fda-8cf5-442e925788a5
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2f218363-a973-44f6-b629-c9ba6d315e84
+		sourceLineageTag: FiscalYear
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column FiscalPeriod
+		dataType: string
+		sourceProviderType: varchar(41)
+		lineageTag: 1c06090c-d5ff-4353-812c-80339a27ef6d
+		sourceLineageTag: FiscalPeriod
+		summarizeBy: none
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriodOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ce5a637e-ee1d-4a43-b8c9-ae9df1f0f5a4
+		sourceLineageTag: FiscalPeriodOrder
+		summarizeBy: none
+		sourceColumn: FiscalPeriodOrder
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(17)
+		lineageTag: 12c3687f-cf97-4ee3-8739-4c12dd2efd66
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3966a8c4-8235-41c9-b21c-c53a36bd00a1
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 97b5cad6-21af-4e62-8896-7f461c1a2abb
+		sourceLineageTag: Site
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9cd08b94-25d5-4027-83c9-d3de624ba45a
+		sourceLineageTag: Team
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesManager
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d3a56876-7556-492c-87cf-903b24fa8f68
+		sourceLineageTag: SalesManager
+		summarizeBy: none
+		sourceColumn: SalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demand_inv
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 78c76773-699e-40ba-9b2e-500b99db6b72
+		sourceLineageTag: Demand_inv
+		summarizeBy: sum
+		sourceColumn: Demand_inv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Demand_pur
+		dataType: double
+		sourceProviderType: float
+		lineageTag: adef890b-9902-4d01-82b8-685d76dc80d4
+		sourceLineageTag: Demand_pur
+		summarizeBy: sum
+		sourceColumn: Demand_pur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3461b767-4185-4d32-b368-3e7636e6f056
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual_inv
+		dataType: double
+		formatString: 0
+		sourceProviderType: float
+		lineageTag: c97091fd-934b-42d9-8bbe-c3f063502fd5
+		sourceLineageTag: Actual_inv
+		summarizeBy: sum
+		sourceColumn: Actual_inv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actual_pur
+		dataType: double
+		formatString: 0
+		sourceProviderType: float
+		lineageTag: 88f84fe7-668d-4949-b36e-f12a06eb8750
+		sourceLineageTag: Actual_pur
+		summarizeBy: sum
+		sourceColumn: Actual_pur
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeySalesManager
+		dataType: string
+		sourceProviderType: varchar(200)
+		lineageTag: 9dfc4258-fa21-4846-ac44-98e43626277a
+		sourceLineageTag: KeySalesManager
+		summarizeBy: none
+		sourceColumn: KeySalesManager
+
+		annotation SummarizationSetBy = Automatic
+
+	partition InventoryTurnoverReportDemand = entity
+		mode: directLake
+		source
+			entityName: InventoryTurnoverReportDemand
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,72 @@
+table ArrivalCheckBarcode
+	lineageTag: d0b23309-eb3f-4754-b239-7df5e6208089
+	sourceLineageTag: [master].[ArrivalCheckBarcode]
+
+	measure Image = IF (HASONEVALUE(ArrivalCheckBarcode[ordernumber]),CONCATENATEX(ArrivalCheckBarcode,ArrivalCheckBarcode[barcode],,ArrivalCheckBarcode[order],ASC))
+		lineageTag: 336cfb10-2665-4b1b-adf1-c21d78e66124
+		dataCategory: ImageUrl
+
+		changedProperty = Name
+
+		changedProperty = DataCategory
+
+	column ordertype
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a67b85c7-6dee-4643-9c0a-744046310d8c
+		sourceLineageTag: ordertype
+		summarizeBy: none
+		sourceColumn: ordertype
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordernumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 65a40ecd-2a64-4be8-87c0-cd33909d59db
+		sourceLineageTag: ordernumber
+		summarizeBy: none
+		sourceColumn: ordernumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column barcode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f5d89e7e-dd67-4ae4-a185-f6092b1b0119
+		sourceLineageTag: barcode
+		summarizeBy: none
+		sourceColumn: barcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column order
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3d30c9bf-5ab7-4892-ac6b-e9db89091c59
+		sourceLineageTag: order
+		summarizeBy: sum
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+	column key
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e0077202-6366-441e-82be-8ea7445ee0a9
+		sourceLineageTag: key
+		summarizeBy: none
+		sourceColumn: key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ArrivalCheckBarcode = entity
+		mode: directLake
+		source
+			entityName: ArrivalCheckBarcode
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

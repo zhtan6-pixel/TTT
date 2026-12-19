@@ -1,0 +1,88 @@
+table ItemSearchReportUOM
+	lineageTag: 93881c53-031b-4f90-aef8-f946e31091d3
+	sourceLineageTag: [master].[ItemSearchReportUOM]
+
+	column ItemNo
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a6ad68c4-9d90-4094-adf1-f94eb1530781
+		sourceLineageTag: ItemNo
+		summarizeBy: none
+		sourceColumn: ItemNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bdd91c66-1c9d-4fb0-bf68-36769ae12380
+		sourceLineageTag: Unit
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Factor
+		dataType: int64
+		sourceProviderType: decimal(38, 16)
+		lineageTag: dc264b5a-389f-4a28-bf33-10fcfea114c8
+		sourceLineageTag: Factor
+		summarizeBy: none
+		sourceColumn: Factor
+
+		changedProperty = DataType
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InvUnit
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5273fcbf-e01d-4e1c-8106-6c21030ea740
+		sourceLineageTag: InvUnit
+		summarizeBy: none
+		sourceColumn: InvUnit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column PurUnit
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c20133ab-a48d-4b26-82cc-090cade900e6
+		sourceLineageTag: PurUnit
+		summarizeBy: none
+		sourceColumn: PurUnit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column SalesUnit
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e8cca584-177f-468f-a6e6-78c18fe65f0b
+		sourceLineageTag: SalesUnit
+		summarizeBy: none
+		sourceColumn: SalesUnit
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	partition ItemSearchReportUOM = entity
+		mode: directLake
+		source
+			entityName: ItemSearchReportUOM
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

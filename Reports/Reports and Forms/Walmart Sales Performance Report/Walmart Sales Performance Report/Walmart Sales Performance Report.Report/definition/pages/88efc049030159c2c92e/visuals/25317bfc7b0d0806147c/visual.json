@@ -1,0 +1,190 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+    "name": "25317bfc7b0d0806147c",
+    "position": {
+        "x": 314.75562451512803,
+        "y": 0,
+        "z": 2000,
+        "height": 64.23584173778123,
+        "width": 196.9899146625291,
+        "tabOrder": 2000
+    },
+    "visual": {
+        "visualType": "slicer",
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "WalmartSalesPerformanceInvoices"
+                                        }
+                                    },
+                                    "Property": "DateOrder"
+                                }
+                            },
+                            "queryRef": "WalmartSalesPerformanceInvoices.DateOrder",
+                            "nativeQueryRef": "Date (Month-Day)",
+                            "active": true,
+                            "displayName": "Date (Month-Day)"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "data": [
+                {
+                    "properties": {
+                        "numericStart": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "201D"
+                                }
+                            }
+                        },
+                        "numericEnd": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "228D"
+                                }
+                            }
+                        },
+                        "mode": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Between'"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "header": [
+                {
+                    "properties": {
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "fontFamily": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'wf_standard-font, helvetica, arial, sans-serif'"
+                                }
+                            }
+                        },
+                        "textSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "pendingChangesIcon": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "general": [
+                {
+                    "properties": {
+                        "filter": {
+                            "filter": {
+                                "Version": 2,
+                                "From": [
+                                    {
+                                        "Name": "w",
+                                        "Entity": "WalmartSalesPerformanceInvoices",
+                                        "Type": 0
+                                    }
+                                ],
+                                "Where": [
+                                    {
+                                        "Condition": {
+                                            "And": {
+                                                "Left": {
+                                                    "Comparison": {
+                                                        "ComparisonKind": 2,
+                                                        "Left": {
+                                                            "Column": {
+                                                                "Expression": {
+                                                                    "SourceRef": {
+                                                                        "Source": "w"
+                                                                    }
+                                                                },
+                                                                "Property": "DateOrder"
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Literal": {
+                                                                "Value": "201D"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "Right": {
+                                                    "Comparison": {
+                                                        "ComparisonKind": 4,
+                                                        "Left": {
+                                                            "Column": {
+                                                                "Expression": {
+                                                                    "SourceRef": {
+                                                                        "Source": "w"
+                                                                    }
+                                                                },
+                                                                "Property": "DateOrder"
+                                                            }
+                                                        },
+                                                        "Right": {
+                                                            "Literal": {
+                                                                "Value": "228D"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

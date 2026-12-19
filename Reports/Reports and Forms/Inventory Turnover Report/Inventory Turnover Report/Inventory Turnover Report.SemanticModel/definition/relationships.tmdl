@@ -1,0 +1,25 @@
+relationship 85fce18e-1879-71ef-cd27-385b2e8c17da
+	crossFilteringBehavior: bothDirections
+	fromColumn: InventoryTurnoverReportDemand.Key
+	toColumn: InventoryTurnoverReport.Key
+
+relationship da157552-5a7f-0ca1-31da-137de192671f
+	fromColumn: InventoryTurnoverReportWeekly.Key
+	toColumn: InventoryTurnoverReport.Key
+
+relationship 1beadd88-e05a-69fb-fcae-950b61379dcb
+	fromColumn: InventoryTurnoverReportWeeklyDemand.KeyWeekly
+	toColumn: InventoryTurnoverReportWeekly.KeyWeekly
+
+relationship 57ef7dec-f0b3-9e97-fd9c-24d11e58244e
+	fromColumn: InventoryTurnoverReportWeeklyOnOrdered.KeyWeekly
+	toColumn: InventoryTurnoverReportWeekly.KeyWeekly
+
+relationship ad328f0b-4cc4-bc32-915a-af108d8cd3db
+	fromColumn: InventoryTurnoverReportFillRate.SalesManager
+	toColumn: DimSalesManager.SalesManager
+
+relationship 06d03ba6-508b-b742-ea46-032d85e10233
+	fromColumn: InventoryTurnoverReportDemand.SalesManager
+	toColumn: DimSalesManager.SalesManager
+

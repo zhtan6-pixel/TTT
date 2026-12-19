@@ -1,0 +1,9 @@
+role 'Anne Hui'
+	modelPermission: read
+
+	tablePermission CustomerAgingReport = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	tablePermission CustomerAgingReportCreditHold = [SalesManager] == "Anne Hui" || [SalesManager] == "Calvin Liu"
+
+	annotation PBI_Id = 73f0ce9d8a1f4fee84e9c45a71e50127
+

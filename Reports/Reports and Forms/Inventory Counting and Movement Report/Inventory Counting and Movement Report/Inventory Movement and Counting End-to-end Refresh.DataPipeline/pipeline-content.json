@@ -1,0 +1,125 @@
+{
+    "properties": {
+        "activities": [
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "1498c1d7-8b3e-49a5-bf5f-6297f740db10",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "On-Hand Inventory",
+                "dependsOn": []
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "a5c604c8-ec5a-4f34-848e-92ad1e4fe20c",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Integrations Counting Journal",
+                "dependsOn": [
+                    {
+                        "activity": "Inventory Journal",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "0da63efe-dffa-4e9c-bcc3-9487990cc7cc",
+                    "workspaceId": "d73eb3f3-afa9-4ba8-82ff-a5e57c213928",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Inventory Journal",
+                "dependsOn": [
+                    {
+                        "activity": "On-Hand Inventory",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "TridentNotebook",
+                "typeProperties": {
+                    "notebookId": "d4b3efd8-4b22-a16e-4da7-7222b323e491",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "sessionTag": "HCSession1"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Inventory Movement and Counting Report",
+                "dependsOn": [
+                    {
+                        "activity": "Integrations Counting Journal",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": "PBISemanticModelRefresh",
+                "typeProperties": {
+                    "method": "POST",
+                    "groupId": "40954703-5d4a-4ba0-a4b5-284c8857d90f",
+                    "datasetId": "ebde7401-efac-4903-94f5-6eb5dde3cd55",
+                    "commitMode": "Transactional",
+                    "waitOnCompletion": true,
+                    "operationType": "SemanticModelRefresh"
+                },
+                "externalReferences": {
+                    "connection": "12c82587-ff68-4262-ae55-858e18f7692a"
+                },
+                "policy": {
+                    "timeout": "0.0:10:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureInput": false,
+                    "secureOutput": false
+                },
+                "name": "Inventory Movement and Counting Report Semantic",
+                "dependsOn": [
+                    {
+                        "activity": "Inventory Movement and Counting Report",
+                        "dependencyConditions": [
+                            "Completed"
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,135 @@
+table Measures_PTD
+	lineageTag: 944653f9-e003-457f-a93c-dc8d0853ab7b
+
+	measure PTD-Rebates = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('PTDSales'[Rebates]),
+			    CALCULATE(SUM('PTDSales'[Rebates]), FILTER('PTDSales', 'PTDSales'[Clearance Loc] = 0))
+			)
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 336be4bb-27ac-4de0-a5bd-9f39e204d4ae
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure PTD-NetSales = [PTD-GrossSales] - [PTD-Rebates]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0d79fd93-81da-41a9-b31f-dc7ba04336fc
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure PTD-NetProfit = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			VAR PTDCost =
+			    IF(
+			        UserOpt = "Included", SUM('PTDSales'[Cost]),
+			        CALCULATE(SUM('PTDSales'[Cost]), FILTER('PTDSales', 'PTDSales'[Clearance Loc] = 0))
+			    )
+			
+			RETURN
+			[PTD-NetSales] - PTDCost - [PTD-CostVariance]
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: be8a7d77-df86-4d52-8953-4eb3f7ada058
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure PTD-GrossSales = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('PTDSales'[Gross Sales]),
+			    CALCULATE(SUM('PTDSales'[Gross Sales]), FILTER('PTDSales', 'PTDSales'[Clearance Loc] = 0))
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 219df3e7-fa4b-44e6-a335-be4c8afe0791
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure PTD-NetMargin% = DIVIDE( [PTD-NetProfit], [PTD-NetSales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f6802da3-aba9-464b-aa85-a6ff2a130e46
+
+	measure 'CurrPeriod Budget NetSales' = ```
+			
+			VAR CurrPeriod = MAX('PTDCalendar'[Period])
+			
+			RETURN
+			CALCULATE(
+			    SUM('2QBudgetS'[Budget Sales]),
+			    FILTER(
+			        '2QCalendar',
+			        '2QCalendar'[Period] = CurrPeriod
+			    ),
+			    REMOVEFILTERS('2QCalendar'[Week]),
+			    REMOVEFILTERS('PTDCalendar'[Date])
+			)
+			
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 295ab652-b64b-4387-8fd9-cd521593eb03
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CurrPeriod Budget NetProfit' =
+			
+			VAR CurrPeriod = MAX('PTDCalendar'[Period])
+			
+			RETURN
+			CALCULATE(
+			    SUM('2QBudgetS'[Budget Profit]),
+			    FILTER(
+			        '2QCalendar',
+			        '2QCalendar'[Period] = CurrPeriod
+			    ),
+			    REMOVEFILTERS('2QCalendar'[Week]),
+			    REMOVEFILTERS('PTDCalendar'[Date])
+			)
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a4dd9212-05fe-4be4-ae36-cf58bfca3013
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'CurrPeriod Budget NetMargin%' = DIVIDE( [CurrPeriod Budget NetProfit], [CurrPeriod Budget NetSales], BLANK() )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dda43159-2a2a-46eb-838f-90f65f3622a9
+
+	measure PTD-CostVariance = ```
+			
+			VAR UserOpt = SELECTEDVALUE('ClearanceLocOption_Tbl'[Option]) 
+			
+			RETURN
+			IF(
+			    UserOpt = "Included", SUM('PTDSales'[Cost Var]),
+			    CALCULATE(SUM('PTDSales'[Cost Var]), FILTER('PTDSales', 'PTDSales'[Clearance Loc] = 0))
+			)
+			```
+		lineageTag: 33902671-2e22-4c57-8eaa-921b54521af6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		formatString: 0
+		lineageTag: a3bd4b1e-371e-4767-b91d-06c9596ff202
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measures_PTD = calculated
+		mode: import
+		source = GENERATESERIES(1, 1)
+
+	annotation PBI_Id = 4f0453c8cb5a4e748aadd8cbe545eeab
+

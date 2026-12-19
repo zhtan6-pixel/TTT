@@ -1,0 +1,46 @@
+table 'Director v3'
+	lineageTag: 6d05b34b-3dd8-4b9d-ada1-ab3feed3f644
+
+	column Seq
+		formatString: 0
+		lineageTag: 87a3107d-5f83-4ad5-b803-336a0c0385f1
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dirv3
+		lineageTag: c756a087-5956-4388-baa4-8cc34c7d7b98
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dirv3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Director v3'
+		lineageTag: 38e1502b-e9d6-4fb3-88ac-5701931da2e1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Director v3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Director v3' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Dirv3", STRING,
+				    "Director v3", STRING,
+				    {
+				        {1 ,"Kenneth Look", "1/ Kenneth"},
+				        {2 ,"Anne Hui", "2/ Anne"},
+				        {3 ,"Eric Yuen", "3/ Eric"},
+				        {4 ,"Others", "4/ Others"}
+				    }
+				)
+
+	annotation PBI_Id = 7c434526c84948bcb0271a87fc6d50f0
+

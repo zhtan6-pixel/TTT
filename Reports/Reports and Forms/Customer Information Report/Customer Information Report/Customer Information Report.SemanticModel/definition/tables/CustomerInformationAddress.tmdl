@@ -1,0 +1,154 @@
+table CustomerInformationAddress
+	lineageTag: 506cf6dd-fca1-4cce-b64e-c03bce2caed3
+	sourceLineageTag: [master].[CustomerInformationAddress]
+
+	column CustomerCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 014f05db-7e86-497f-8568-bcb9a3e4c5ec
+		sourceLineageTag: CustomerCode
+		summarizeBy: none
+		sourceColumn: CustomerCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationId
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 14cbecd5-ec3c-49e9-9f60-57eb5c5bd665
+		sourceLineageTag: LocationId
+		summarizeBy: none
+		sourceColumn: LocationId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primary
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1d88ef93-dba6-42f6-a729-5eb51ee71b2b
+		sourceLineageTag: Primary
+		summarizeBy: sum
+		sourceColumn: Primary
+
+		annotation SummarizationSetBy = Automatic
+
+	column Roles
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f6195a7d-9a42-42b0-a932-d057f70c3c10
+		sourceLineageTag: Roles
+		summarizeBy: none
+		sourceColumn: Roles
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5eecf800-cf4d-48bf-8a67-fc7dac8a1cdf
+		sourceLineageTag: Desc
+		summarizeBy: none
+		sourceColumn: Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Street
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: eaee676c-09d7-47ef-9bde-a5ca36a04f0c
+		sourceLineageTag: Street
+		summarizeBy: none
+		sourceColumn: Street
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryEmail
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 04ee7c7a-16e1-4e21-9567-ce117755819f
+		sourceLineageTag: PrimaryEmail
+		summarizeBy: none
+		sourceColumn: PrimaryEmail
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryPhone
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4d1a6e5b-9350-4c74-b3a7-b21f4c28575f
+		sourceLineageTag: PrimaryPhone
+		summarizeBy: none
+		sourceColumn: PrimaryPhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 22d4ef53-f322-4b23-b015-0411ea9dd46b
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 065f368b-69ba-401d-be77-26f8a7892f45
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zipcode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: acd590ae-3b89-4c8c-87c7-831d92265f0c
+		sourceLineageTag: Zipcode
+		summarizeBy: none
+		sourceColumn: Zipcode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTax
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ba80c385-1ca9-4bc3-b956-9c9271bd4b04
+		sourceLineageTag: SalesTax
+		summarizeBy: none
+		sourceColumn: SalesTax
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOW
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f79c448b-1e48-4f6b-9868-e5abbb04c2e2
+		sourceLineageTag: DOW
+		summarizeBy: none
+		sourceColumn: DOW
+
+		annotation SummarizationSetBy = Automatic
+
+	column Route
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dd457780-0427-4c03-8755-d8d180894a71
+		sourceLineageTag: Route
+		summarizeBy: none
+		sourceColumn: Route
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustomerInformationAddress = entity
+		mode: directLake
+		source
+			entityName: CustomerInformationAddress
+			schemaName: master
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

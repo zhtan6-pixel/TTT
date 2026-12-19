@@ -1,0 +1,43 @@
+table Metrics_Tbl
+	lineageTag: 397646c9-fa47-431f-b7d1-658328c7cddb
+
+	column Seq
+		formatString: 0
+		lineageTag: 5ccafda3-2422-41d4-b3ad-c917b8d56fbc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Seq]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metrics
+		lineageTag: 3deed53a-dc2b-4a5a-a4dd-c954cde93ec6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metrics]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Metrics_Tbl = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Seq", INTEGER,
+				    "Metrics", STRING,
+				    {
+				        {1, "Net Sales"},
+				        {2, "Net Profit"},
+				        {3 ,"Net Margin%"},
+				        {4, "Gross Sales"},
+				        {5, "Gross Profit"},
+				        {6 ,"Gross Margin%"},
+				        {7, "Net Cost"},
+				        {8, "Cogs"},
+				        {9 ,"Cost Variance"},
+				        {10, "Rebates"}
+				    }
+				)
+
+	annotation PBI_Id = 74e14783315543c6960ef891921b9e2e
+

@@ -1,0 +1,87 @@
+table CalendarFull
+	lineageTag: c59a33a6-ad35-41c6-a77a-fb91242bf165
+	sourceLineageTag: [datamart].[CalendarFull]
+
+	column Key
+		dataType: string
+		lineageTag: 3c4e1786-24be-4f1e-a6ec-d2a68ab7ff34
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		dataType: string
+		lineageTag: 9860bd6f-a501-45bf-ab97-cbadee1c8d48
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ca77dc8e-c229-451d-afd6-a3430b674fcd
+		sourceLineageTag: Year
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		lineageTag: f8b257f5-23aa-4a1e-9fe4-b1095196889f
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		lineageTag: f01a20f5-1ebc-4b7b-b052-b0cff891d476
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c22aaa89-d501-4909-8874-975345bc468b
+		sourceLineageTag: Week Start
+		summarizeBy: none
+		sourceColumn: Week Start
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week End'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 01620bf8-feba-419e-aeb4-5811a3f4eb3e
+		sourceLineageTag: Week End
+		summarizeBy: none
+		sourceColumn: Week End
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearToFiscWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 751fa7e8-e3c2-4c87-bb51-a82faee38eae
+		sourceLineageTag: YearToFiscWeek
+		summarizeBy: sum
+		sourceColumn: YearToFiscWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CalendarFull = entity
+		mode: directLake
+		source
+			entityName: CalendarFull
+			schemaName: datamart
+			expressionSource: 'DirectLake - Reporting'
+

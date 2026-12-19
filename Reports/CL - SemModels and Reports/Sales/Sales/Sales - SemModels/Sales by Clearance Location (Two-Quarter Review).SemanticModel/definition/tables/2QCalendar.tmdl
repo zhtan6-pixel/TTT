@@ -1,0 +1,74 @@
+table 2QCalendar
+	lineageTag: 15d7d8a3-e180-45bf-ad79-992301bea6a5
+	sourceLineageTag: [datamart].[2QCalendar]
+
+	column Key
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: d098194f-7406-40e1-8ce5-4356fd0f7b66
+		sourceLineageTag: Key
+		summarizeBy: none
+		sourceColumn: Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: string
+		sourceProviderType: char
+		lineageTag: 64d848fe-da42-4275-a9f8-0e23d8eff33f
+		sourceLineageTag: Year
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: string
+		sourceProviderType: varchar(4)
+		lineageTag: e1153f04-53c8-4fa4-be26-0ed265857cfe
+		sourceLineageTag: Period
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: string
+		sourceProviderType: varchar(2)
+		lineageTag: b02449e9-bdf7-49f8-b659-cdcb21279f38
+		sourceLineageTag: Week
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrPeriodFilter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 933dc342-2a89-48f0-94a3-82b05ec81a15
+		sourceLineageTag: CurrPeriodFilter
+		summarizeBy: sum
+		sourceColumn: CurrPeriodFilter
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearPeriod
+		dataType: string
+		sourceProviderType: varchar(9)
+		lineageTag: 138362d0-ee27-47d2-81b4-5f0ae4734a23
+		sourceLineageTag: YearPeriod
+		summarizeBy: none
+		sourceColumn: YearPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 2QCalendar = entity
+		mode: directLake
+		source
+			entityName: 2QCalendar
+			schemaName: datamart
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
